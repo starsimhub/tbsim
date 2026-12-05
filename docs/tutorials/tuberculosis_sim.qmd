@@ -69,6 +69,8 @@ The same model also runs with agents, which lets people be connected by a contac
 
 Since there is a network, the simulation runs with agents.
 
+To compare agents with an ODE, or to calibrate as an ODE and then run as agents, give the ODE the same network (`solver='ode'`): the per-contact `beta` then carries over unchanged. Converting a `beta` calibrated with homogeneous mixing is needed only to reuse an existing calibration. It matters most with few contacts, long steps, and a model near threshold, since a contact transmits at most once in a step. For K contacts per person and a step D (in years), the per-contact `beta` is b = −ln(1 − `beta`·D/K)/D. Each reinfection risk (`rr_reinfection_*`) and `trans_asymp` converts as rr′ = −ln(1 − rr·`beta`·D/K)/(b·D); the result is close to the homogeneous ODE but not exact.
+
 ```{python}
 def make_tb():
     """ Create an agent-based TB simulation """
