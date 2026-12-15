@@ -2,7 +2,7 @@
 
 All notable changes to the codebase are documented in this file.
 
-## Version 1.0.0 (2026-12-10)
+## Version 1.0.0 (2026-12-15)
 - Moving to Starsim v4, where a model declared as states and transitions runs as an ODE, as a stochastic compartmental model, or as agents. This is a breaking release: most of the API has changed.
 - **`tbsim.TB` is declared** (`tbsim/tb.py`): the LSHTM model as states and transitions, which as an ODE is the reference ODE (`compartmental/lshtm_ode.R`) to within 1e-4, and as agents runs with networks and demographics. People who are no longer infected are in `cleared`, `recovered`, or `treated`, which differ in their risk of reinfection (in place of a per-agent relative risk). Optional: front-loaded progression (`k_latent`, with a remote latent stage, in place of `k_asy`/`k_non`), relapse after treatment (`p_relapse`), and waning protection (`dur_reinfection_protection`). Parameters are `ss.par`s, so they can be fitted with `sim.fit()`. `TBS`, `BaseTB`, `choice2d`, and the per-agent `rr_*` arrays are gone: interventions and comorbidities act on the model's transitions instead. `tb.current_state()` (Starsim's) gives each agent's state as a number.
 - **Interventions are Starsim v4 products and deliveries**, so they run under every solver: `tbsim.care(tb)` (seeking care, testing, and starting treatment) in place of `HealthSeekingBehavior`, `DxDelivery`, and `TxDelivery`; `tbsim.Xpert()`, `OralSwab()`, `FujiLAM()`, `CAD()`, and `tbsim.test()` (an `ss.Diagnostic` with a sensitivity for each state, by age); `tbsim.regimen('dots')` (the model's treatment parameters for a regimen) in place of `Tx` and its subclasses; `tbsim.TPT()` and `tbsim.BCG()` (products acting on progression, recovery, and TB mortality) in place of `TPTTx`, `BCGVx`, and their deliveries; `ss.change()` in place of `BetaByYear`.
@@ -22,6 +22,7 @@ All notable changes to the codebase are documented in this file.
 - `DwellTime`'s Kaplan-Meier plot computes the curve itself, so `lifelines` is no longer a dependency.
 - Raised minimum Starsim dependency to `>=4.0`.
 - `tbsim.care()` takes `who=` (who seeks care) in place of `eligible=`, as Starsim's deliveries do; likewise `tbsim.contact_tracing(when=)` (was `on=`). `Malnutrition` no longer takes `beta` and `init_prev`, which it never used, nor records `people_alive` (the sim's `alive` does).
+- TBsim is released on PyPI (`pip install tbsim`). A release is made by the "Release TBsim" workflow (or `docs/release`), which tags it, publishes it to PyPI, and publishes the docs; the docs are now published for each release rather than on each push to `main`.
 
 ## Version 0.10.4 (2026-11-01)
 - Require Starsim below 4 (`starsim<4`), since this version does not run on Starsim 4.

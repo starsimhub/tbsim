@@ -16,17 +16,17 @@ TBsim also models **drug resistance**: `tbsim.TB(drugs=['RIF', 'INH'])` has a st
 
 ### Installation
 
-TBsim is not yet released on PyPI, so you need to install from source:
+Install TBsim from PyPI:
+```bash
+pip install tbsim
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/starsimhub/tbsim.git
-   cd tbsim
-   ```
-2. Install the required packages:
-   ```bash
-   pip install -e .
-   ```
+Or, to develop it, clone the repository and install it in editable mode:
+```bash
+git clone https://github.com/starsimhub/tbsim.git
+cd tbsim
+pip install -e .
+```
 
 ## Project structure
 
