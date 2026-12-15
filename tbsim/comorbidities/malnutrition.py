@@ -10,23 +10,21 @@ from scipy.stats import norm
 import tbsim
 from tbsim import DATADIR
 
-__all__ = ["Malnutrition", "TB_Nutrition_Connector"]
+__all__ = ['Malnutrition', 'nutrition_effects', 'supplementation_rr', 'lonnroth_bmi_rr', 'ones_rr', 'compute_relsus']
 
 
 class Malnutrition(ss.Disease):
     """
-    Malnutrition disease model for tuberculosis simulation studies.
+    Malnutrition: each person's weight and height, and their micronutrient status (written as code, so agents only)
 
-    Tracks anthropometric measurements (weight, height) using the LMS
-    (Lambda-Mu-Sigma) method and simulates effects of nutritional interventions
-    on growth and development.
-
-    Uses Cole's LMS method for growth reference curves and implements random
-    walk processes for weight percentile evolution.
+    Tracks anthropometric measurements (weight, height) using Cole's LMS
+    (Lambda-Mu-Sigma) method for growth reference curves, with a random walk
+    in each person's weight percentile. Its effects on TB are modifiers: see
+    `tbsim.nutrition_effects()`.
 
     Args:
-        pars (dict, optional): Parameter overrides ('beta', 'init_prev')
-        **kwargs: Additional keyword arguments passed to ss.Disease
+        weight_sd (float): SD of the yearly change in weight percentile (the random walk's step is `weight_sd*sqrt(dt)`, with `dt` in years)
+        kwargs (dict): passed to `ss.Disease`, e.g. `name=`
 
     States:
         receiving_macro (bool): Whether individual receives macronutrient supplementation
@@ -35,19 +33,11 @@ class Malnutrition(ss.Disease):
         weight_percentile (float): Weight percentile (0-1), evolves over time
         micro (float): Micronutrient status z-score, evolves over time
 
-    Example
-    -------
-    ::
+    Example::
 
-        import starsim as ss
-        import tbsim
-        from tbsim.comorbidities.malnutrition import Malnutrition, TB_Nutrition_Connector
-
-        tb   = tbsim.TB(name='tb')
-        mn   = Malnutrition(name='malnutrition')
-        conn = TB_Nutrition_Connector()
-        sim  = ss.Sim(diseases=[tb, mn], connectors=conn,
-                      pars=dict(start='2000', stop='2020'))
+        tb = tbsim.TB()
+        effects = tbsim.nutrition_effects(tb, rr_activation=tbsim.lonnroth_bmi_rr)
+        sim = ss.Sim(tb, diseases=tbsim.Malnutrition(), connectors=effects, solver='abm')
         sim.run()
 
     **References:**
@@ -56,14 +46,11 @@ class Malnutrition(ss.Disease):
     """
 
     def __init__(self, pars=None, **kwargs):
-        """Initialize with default malnutrition parameters; override via ``pars``."""
-        super().__init__(**kwargs)
+        super().__init__()
         self.define_pars(
-            beta = 1.0,         # Transmission rate  - TODO: Check if there is one
-            init_prev = 0.001,  # Initial prevalence
+            weight_sd = 0.035, # SD of the yearly change in weight percentile (about 0.01 a month)
         )
         self.update_pars(pars, **kwargs)
-
         anthro_path = os.path.join(DATADIR, 'anthropometry.csv')
         self.LMS_data = pd.read_csv(anthro_path).set_index('Sex')
 
@@ -74,15 +61,13 @@ class Malnutrition(ss.Disease):
             ss.FloatArr('weight_percentile', default=ss.uniform(0.0, 1.0)),
             ss.FloatArr('micro', default=ss.uniform(0.0, 1.0)),
         )
-        self.dweight = ss.normal(loc=0, scale=self.dweight_scale)
-
+        self.dweight = ss.normal(mean=0, std=self.dweight_scale)
         return
 
     @staticmethod
     def dweight_scale(self, sim, uids):
-        """Scale parameter for weight change distribution: 0.01 * time_index."""
-        std = np.full(len(uids), fill_value=0.01*self.ti)
-        return std
+        """Scale parameter for weight change distribution: a random walk, so the SD grows with the square root of the step"""
+        return self.pars.weight_sd * np.sqrt(self.t.dt_year)
 
     def weight(self, uids=None):
         """Calculate weight (kg) from weight percentiles using LMS method."""
@@ -90,7 +75,8 @@ class Malnutrition(ss.Disease):
 
     def height(self, uids=None):
         """Calculate height (cm) from height percentiles using LMS method."""
-        return self.lms(self.height_percentile, uids, 'Height')
+        height = self.lms(self.height_percentile, uids, 'Height')
+        return np.where(np.isnan(height), self.lms(self.height_percentile, uids, 'Length'), height) # Height starts at 24 months; Length covers younger ages
 
     def lms(self, percentile, uids=None, metric='Weight'):
         """
@@ -131,10 +117,6 @@ class Malnutrition(ss.Disease):
 
         return ret
 
-    def set_initial_states(self, sim):
-        """Set initial state values (placeholder for future correlated weight/height)."""
-        return
-
     def step(self):
         """Update weight percentiles via random walk each time step."""
         uids = self.sim.people.auids
@@ -143,89 +125,60 @@ class Malnutrition(ss.Disease):
 
         return
 
-    def init_results(self):
-        """Initialize results tracking."""
-        super().init_results()
-        self.define_results(
-            ss.Result(name='people_alive', dtype=float, label='People alive'),
-        )
 
-    def update_results(self):
-        """Record proportion of individuals alive at this time step."""
-        super().update_results()
-        ti = self.sim.ti
-        alive = self.sim.people.alive
-        n_agents = self.sim.pars['n_agents']
-        self.results.people_alive[ti] = np.count_nonzero(alive)/n_agents
-
-        return
+def supplementation_rr(tb, mn, uids, rate_ratio=0.5):
+    """ Risk ratio from supplementation: `rate_ratio` for those receiving both macro- and micronutrients, else 1 """
+    rr = np.ones(len(uids))
+    rr[mn.receiving_macro[uids] & mn.receiving_micro[uids]] = rate_ratio
+    return rr
 
 
-class TB_Nutrition_Connector(ss.Connector):
+def lonnroth_bmi_rr(tb, mn, uids, scale=2, slope=3, bmi50=25):
+    """ Sigmoid BMI-based risk ratio, following the log-linear relationship of Lonnroth et al. """
+    bmi = 10_000 * mn.weight(uids) / mn.height(uids)**2
+    x = -0.05*(bmi-15) + 2
+    x0 = -0.05*(bmi50-15) + 2
+    return scale / (1+10**(-slope * (x-x0)))
+
+
+def ones_rr(tb, mn, uids):
+    """ Neutral risk ratios (no effect) """
+    return np.ones(len(uids))
+
+
+def compute_relsus(tb, mn, uids):
+    """ Relative susceptibility: 2 if micronutrient status is below 0.2, else 1 """
+    rel_sus = np.ones(len(uids))
+    rel_sus[mn.micro[uids] < 0.2] = 2
+    return rel_sus
+
+
+def nutrition_effects(tb, rr_activation=ones_rr, rr_clearance=ones_rr, rel_sus=compute_relsus, malnutrition='malnutrition'):
     """
-    Connector between TB and Malnutrition disease models.
+    The effects of nutrition on TB, as modifiers (pass them to the sim as `connectors`; agents only)
 
-    Modifies TB transition rates based on nutritional status:
-    - Activation risk ratio: how malnutrition affects latent-to-active TB
-    - Clearance risk ratio: how malnutrition affects TB recovery
-    - Relative susceptibility: how malnutrition affects new TB infection risk
+    Each effect is a function `(tb, mn, uids) -> one value per agent`, e.g. `lonnroth_bmi_rr` or `supplementation_rr`.
 
     Args:
-        pars (dict, optional): Override functions for 'rr_activation_func',
-            'rr_clearance_func', 'relsus_func'
-        **kwargs: Additional keyword arguments passed to ss.Connector
+        tb (`tbsim.TB`): the TB model
+        rr_activation (func): the multiplier on progression from latent infection to active TB
+        rr_clearance (func): the multiplier on recovery from non-infectious TB
+        rel_sus (func): the multiplier on susceptibility to infection
+        malnutrition (str): the name of the malnutrition module
+
+    Example::
+
+        tb = tbsim.TB()
+        sim = ss.Sim(tb, diseases=tbsim.Malnutrition(), connectors=tbsim.nutrition_effects(tb, rr_activation=tbsim.lonnroth_bmi_rr), solver='abm')
     """
-
-    def __init__(self, pars=None, **kwargs):
-        """Initialize with pluggable risk-ratio and relative-susceptibility functions."""
-        super().__init__(label='TB-Malnutrition')
-        self.define_pars(
-            rr_activation_func = self.ones_rr,
-            rr_clearance_func = self.ones_rr,
-            relsus_func = self.compute_relsus,
-        )
-        self.update_pars(pars, **kwargs)
-
-        return
-
-    @staticmethod
-    def supplementation_rr(tb, mn, uids, rate_ratio=0.5):
-        """Risk ratio based on supplementation: rate_ratio for those receiving both macro+micro, else 1."""
-        rr = np.ones_like(uids)
-        rr[mn.receiving_macro[uids] & mn.receiving_micro[uids]] = rate_ratio
-        return rr
-
-    @staticmethod
-    def lonnroth_bmi_rr(tb, mn, uids, scale=2, slope=3, bmi50=25):
-        """Sigmoid BMI-based risk ratio following Lonnroth et al. log-linear relationship."""
-        bmi = 10_000 * mn.weight(uids) / mn.height(uids)**2
-        x = -0.05*(bmi-15) + 2
-        x0 = -0.05*(bmi50-15) + 2
-        rr = scale / (1+10**(-slope * (x-x0)))
-        return rr
-
-    @staticmethod
-    def ones_rr(tb, mn, uids):
-        """Neutral risk ratios (all ones, no effect)."""
-        return np.ones_like(uids)
-
-    @staticmethod
-    def compute_relsus(tb, mn, uids):
-        """Relative susceptibility: 2x if micronutrient status < 0.2, else 1x."""
-        rel_sus = np.ones_like(uids)
-        rel_sus[mn.micro[uids] < 0.2] = 2
-        return rel_sus
-
-    def step(self):
-        """Apply nutritional effects to TB transition rates each time step."""
-        tb = tbsim.get_tb(self.sim)
-        mn = self.sim.diseases['malnutrition']
-
-        uids = tb.infected.uids
-        tb.rr_activation[uids] *= self.pars.rr_activation_func(tb, mn, uids)
-        tb.rr_clearance[uids] *= self.pars.rr_clearance_func(tb, mn, uids)
-
-        uids = (~tb.infected).uids
-        tb.rel_sus[uids] = self.pars.relsus_func(tb, mn, uids)
-
-        return
+    def per_agent(func):
+        def value(sim):
+            uids = sim.people.auids
+            return func(sim.diseases[tb.name], sim.diseases[malnutrition], uids)
+        return value
+    return [
+        ss.modify(tb.latent_asy, multiply=per_agent(rr_activation), name='nutrition_latent_asy'),
+        ss.modify(tb.latent_non, multiply=per_agent(rr_activation), name='nutrition_latent_non'),
+        ss.modify(tb.recovery, multiply=per_agent(rr_clearance), name='nutrition_recovery'),
+        ss.modify(tb.rel_sus, multiply=per_agent(rel_sus), name='nutrition_rel_sus'),
+    ]

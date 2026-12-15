@@ -5,17 +5,19 @@ Test TBsim analyzers
 import numpy as np
 import sciris as sc
 import starsim as ss
+import starsim.library as ssl
 import tbsim
 import pytest
 
 
 def make_sim(n_agents=1000, interventions=None, **kwargs):
-    """Create and return a tbsim.Sim with HSB and optional interventions."""
+    """Create and return a tbsim.Sim with optional interventions."""
     sim = tbsim.Sim(
+        tb=tbsim.TB(init=dict(infection=0.30)),
         n_agents=n_agents,
         interventions=interventions,
-        sim_pars=dict(start='2000-01-01', stop='2005-12-31'),
-        tb_pars=dict(init_prev=0.30),
+        start='2000-01-01',
+        stop='2005-12-31',
         **kwargs
     )
     return sim
@@ -28,10 +30,11 @@ def test_householdstats():
     hh_ids = np.arange(50)
     ages = [sc.strjoin(np.random.randint(1, 70, np.random.randint(2, 6))) for _ in hh_ids]
     dhs = sc.dataframe(hh_id=hh_ids, ages=ages)
-    net = ss.library.HouseholdNet(dhs_data=dhs, dynamic=False)
+    net = ssl.HouseholdNet(dhs_data=dhs, dynamic=False)
     az = tbsim.HouseholdStats(save_at=['2001-01-01', '2004-01-01'])
-    sim = make_sim(analyzers=az, networks=net, copy_inputs=False)
+    sim = make_sim(analyzers=az, networks=net)
     sim.run()
+    az = sim.analyzers[0]
 
     # Documented results are present and sensible
     n_bins = len(az.age_bins) - 1

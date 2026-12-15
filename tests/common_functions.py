@@ -41,7 +41,7 @@ def make_net(pars = None):
     # Define network parameters
     if pars is None: 
         pars = dict(
-            n_contacts=ss.poisson(lam=5),  # Number of contacts per agent
+            n_contacts=ss.poisson(mean=5),  # Number of contacts per agent
             dur=0,  # Duration of contacts
             # Add any other default parameters here
         )
@@ -55,7 +55,7 @@ def make_births(pars = None):
     # Define births parameters
     if pars is None: 
         pars = dict(
-            birth_rate=15,  # Birth rate
+            birth_rate=0.015,  # Birth rate (15 per 1,000)
             # Add any other default parameters here
         )
     return ss.Births(pars=pars)
@@ -68,7 +68,7 @@ def make_deaths(pars = None):
     # Define deaths parameters
     if pars is None: 
         pars = dict(
-            death_rate=15,  # Death rate
+            death_rate=0.015,  # Death rate (15 per 1,000)
             # Add any other default parameters here
         )
     return ss.Deaths(pars=pars)
@@ -84,14 +84,12 @@ def make_intervention(pars = None):
 
 def make_hiv(pars = None):
     """
-    Set up the HIV intervention with default parameters.
+    Set up the HIV model with default parameters.
     """
     # Define HIV parameters
-    if pars is None: 
-        pars = dict(
-            # Add any default parameters here
-        )
-    return ss.HIV(pars=pars)  # Placeholder for the actual HIV class
+    if pars is None:
+        pars = dict(incidence=0.01, art_start=0.2)
+    return tbsim.HIV(pars=pars)
 
 def make_cnn(pars = None):
     """

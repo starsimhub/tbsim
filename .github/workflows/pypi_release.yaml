@@ -1,0 +1,54 @@
+name: Publish TBsim to PyPI
+
+# For a version tag: builds the wheel and sdist, tests the wheel, and publishes them if that passes. This is the only workflow that publishes.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch: # For release.yaml, which runs it on the new tag; run by hand from a branch, it only builds and tests
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - name: Build the wheel and sdist
+      run: |
+        python -m pip install build
+        python -m build
+    - name: Install the wheel and run the tests against it
+      run: |
+        python -m pip install dist/*.whl -r tests/requirements.txt
+        mv tbsim tbsim_source # So the tests import the installed wheel, not the checkout
+        cd tests
+        python -c "import tbsim; print(tbsim.__file__, tbsim.__version__)"
+        SCIRIS_BACKEND=agg pytest test_*.py -n auto --ignore=manual
+    - uses: actions/upload-artifact@v4
+      with:
+        name: dist
+        path: dist/
+
+  publish-to-pypi:
+    name: Publish TBsim
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') # If run by hand from a branch, only build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/tbsim
+    permissions:
+      id-token: write
+    steps:
+    - uses: actions/download-artifact@v4
+      with:
+        name: dist
+        path: dist/
+    - name: Publish distribution 📦 to PyPI
+      uses: pypa/gh-action-pypi-publish@release/v1

@@ -1,0 +1,30 @@
+name: Release TBsim
+
+# Releases the version in tbsim/version.py, with the same script as from the command line (docs/release), so with the same checks. Run by hand from main.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release, to confirm (e.g. 1.0.1); must match tbsim/version.py on main
+        required: true
+
+permissions:
+  contents: write # To create the tag and the release
+  actions: write # To start the workflows below
+
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and release
+        run: docs/release <<< "$VERSION"
+      - name: Publish to PyPI and update the docs # A tag created by a workflow doesn't start others, so start them here
+        run: |
+          gh workflow run pypi_release.yaml --ref "v$VERSION"
+          gh workflow run publish_docs.yaml --ref "v$VERSION"

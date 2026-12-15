@@ -1,9 +1,11 @@
 name: Publish TBsim docs
 
+# Publishes the docs for each release (started by release.yaml), or when run by hand
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+' # Not pre-releases, which aren't what pip installs, so leave the docs alone
 
 permissions:
   contents: write

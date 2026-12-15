@@ -10,16 +10,15 @@ do_plot = False
 
 def make_msim():
     pars = dict(dt=ss.days(14), start=ss.date('2000-01-01'), stop=ss.date('2002-12-31'), verbose=0)
-    tb_pars = dict(init_prev=0.2, beta=ss.peryear(1.0))
     sims = [
         ss.Sim(label=label, n_agents=300,
-               diseases=tbsim.TB(name='tb', pars=tb_pars),
-               networks=ss.RandomNet(pars=dict(n_contacts=ss.poisson(lam=5), dur=30)),
+               diseases=tbsim.TB(beta=1.0, init=dict(infection=0.2)),
+               networks=ss.RandomNet(pars=dict(n_contacts=ss.poisson(mean=5), dur=30)),
                pars=pars)
         for label in ('Scenario A', 'Scenario B', 'Scenario C')
     ]
     msim = ss.MultiSim(sims=sims)
-    msim.run(parallel=False)
+    msim.run(workers=1)
     return msim
 
 
@@ -46,7 +45,7 @@ def test_plot_select_and_fill_missing_metric():
     msim = make_msim()
     flat = tbsim.plots._normalize_results(msim)
     patched = {label: d.copy() for label, d in flat.items()}
-    metric = 'n_infectious'
+    metric = 'infectious'
     patched['Scenario B'].pop(metric, None)
     fig = tbsim.plot(patched, select=[metric], n_cols=1, show=do_plot)
     assert fig is not None
@@ -59,6 +58,5 @@ if __name__ == '__main__':
     sc.options(interactive=do_plot)
     T = sc.timer()
     test_plot_accepts_all_input_types()
-    test_plot_handles_mixed_tb_modules()
     test_plot_select_and_fill_missing_metric()
     T.toc()

@@ -7,7 +7,6 @@ import datetime as ddtt
 import numpy as np
 import pandas as pd
 from scipy import stats
-from lifelines import KaplanMeierFitter
 
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -15,6 +14,7 @@ import networkx as nx
 
 import sciris as sc
 import starsim as ss
+import starsim.library as ssl
 import tbsim
 
 __all__ = ['DwellTime', 'DwtAnalyzer', 'DwtPlotter', 'DwtPostProcessor', 'HouseholdStats']
@@ -59,6 +59,7 @@ class DwellTime(ss.Analyzer):
             sim.run()
             sim.analyzers[0].plot('validation')
     """
+    compartmental = False # It follows each agent through its states
 
     def __init__(self, data=None, file_path=None, directory=None, prefix='',
                  scenario_name='', debug=False):
@@ -191,11 +192,16 @@ class DwellTime(ss.Analyzer):
         event_observed = (data[event_observed_col]
                           if event_observed_col else [1] * len(data))
 
-        kmf = KaplanMeierFitter()
-        kmf.fit(durations, event_observed=event_observed)
+        # Kaplan-Meier estimate: at each time with events, survival falls by the share of those still at risk who leave
+        durations = np.asarray(durations, dtype=float)
+        event_observed = np.asarray(event_observed, dtype=bool)
+        times = np.unique(durations[event_observed])
+        at_risk = len(durations) - np.searchsorted(np.sort(durations), times, side='left')
+        events = np.array([np.sum(event_observed & (durations == t)) for t in times])
+        survival = np.cumprod(1 - events/at_risk)
 
         plt.figure(figsize=(10, 6))
-        kmf.plot_survival_function()
+        plt.step(np.concatenate([[0], times]), np.concatenate([[1], survival]), where='post')
         plt.title("TBSim Kaplan-Meier Survival Curve", fontsize=16)
         plt.xlabel(f"Time ({dwell_time_col})", fontsize=14)
         plt.ylabel("Survival Probability", fontsize=14)
@@ -353,7 +359,7 @@ class DwellTime(ss.Analyzer):
     def _update_state_change_data(self):
         """Detect state changes and record dwell times."""
         ti = self.ti
-        tb = tbsim.get_tb(self.sim)
+        codes = tbsim.get_tb(self.sim).current_state()
         uids = self.sim.people.auids.copy()
 
         relevant_rows = self._latest_sts_df[
@@ -361,7 +367,7 @@ class DwellTime(ss.Analyzer):
 
         different_state_mask = (
             relevant_rows['last_state'].values
-            != tb.state[ss.uids(relevant_rows['agent_id'].values)])
+            != codes[ss.uids(relevant_rows['agent_id'].values)])
         uids = ss.uids(
             relevant_rows['agent_id'].values[different_state_mask])
         from_states = relevant_rows['last_state'].values[different_state_mask]
@@ -377,12 +383,12 @@ class DwellTime(ss.Analyzer):
             states=from_states[log_mask],
             entry_times=entry_times[log_mask],
             exit_times=np.full(len(log_uids), ti),
-            going_to_state_ids=tb.state[log_uids].copy(),
+            going_to_state_ids=codes[log_uids].copy(),
             age=self.sim.people.age[log_uids].copy())
 
         self._latest_sts_df.loc[
             self._latest_sts_df['agent_id'].isin(uids),
-            'last_state'] = tb.state[uids]
+            'last_state'] = codes[uids]
         self._latest_sts_df.loc[
             self._latest_sts_df['agent_id'].isin(uids),
             'last_state_time'] = ti
@@ -447,9 +453,8 @@ class DwellTime(ss.Analyzer):
                 age=self.sim.people.age[
                     ss.uids(relevant_rows['agent_id'].values)].copy())
 
-        state_dict = {
-            state.value: state.name.replace('_', ' ').title()
-            for state in tbsim.TBS}
+        state_dict = {i:name.replace('_', ' ').capitalize() for i,name in enumerate(tbsim.get_tb(self.sim).current_state().labels)}
+        state_dict[-1] = 'DEAD OR LEFT' # In no state (see ss.Disease.current_state())
         state_dict[-3] = 'NON-TB DEATH'
         state_dict[-2] = 'NEVER INFECTED'
         self.data['state_name'] = self.data['state'].map(state_dict)
@@ -563,7 +568,7 @@ class HouseholdStats(ss.Analyzer):
     Track household size, age, and contact-mixing statistics over time.
 
     Works with any network that exposes a ``household_ids`` state (e.g.
-    ``ss.library.HouseholdNet``).  At each timestep the
+    ``ssl.HouseholdNet``).  At each timestep the
     analyzer counts alive agents per household and records summary statistics.
 
     Args:
@@ -593,16 +598,17 @@ class HouseholdStats(ss.Analyzer):
         import tbsim
 
         dhs_data = ...  # pandas DataFrame with hh_id and ages columns
-        net = ss.library.HouseholdNet(dhs_data=dhs_data)
+        net = ssl.HouseholdNet(dhs_data=dhs_data)
         analyzer = tbsim.HouseholdStats(network_name='householdnet')
         sim = ss.Sim(
             diseases='sis', networks=net,
-            demographics=[ss.Pregnancy(fertility_rate=20), ss.Deaths(death_rate=10)],
+            demographics=[ss.Pregnancy(fertility_rate=0.02), ss.Deaths(death_rate=0.01)],
             analyzers=analyzer,
         )
         sim.run()
         analyzer.plot()
     """
+    compartmental = False # It reads households, which only agents have
 
     def __init__(self, network_name='householdnet', age_bins=(0, 5, 15, 50, 100), save_at=None, **kwargs):
         super().__init__(**kwargs)
@@ -621,16 +627,16 @@ class HouseholdStats(ss.Analyzer):
     def init_results(self):
         super().init_results()
         results = [
-            ss.Result('mean_hh_size'),
-            ss.Result('median_hh_size'),
-            ss.Result('max_hh_size'),
+            ss.Result('mean_hh_size', kind='ratio'),
+            ss.Result('median_hh_size', kind='ratio'),
+            ss.Result('max_hh_size', kind='ratio'),
             ss.Result('n_households'),
-            ss.Result('mean_hh_age'),
-            ss.Result('median_hh_age'),
-            ss.Result('mean_age'),
+            ss.Result('mean_hh_age', kind='ratio'),
+            ss.Result('median_hh_age', kind='ratio'),
+            ss.Result('mean_age', kind='ratio'),
         ]
         for lo, hi in zip(self.age_bins[:-1], self.age_bins[1:]):
-            results.append(ss.Result(f'age_{lo}_{hi}'))
+            results.append(ss.Result(f'age_{lo}_{hi}', kind='stock')) # The number of people in each age group
         self.define_results(*results)
         return
 
