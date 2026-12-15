@@ -76,7 +76,7 @@ def make_tb():
     """ Create an agent-based TB simulation """
     tb = tbsim.TB(beta=3, init=dict(infection=0.10), mu=0)
     net = ss.RandomNet(n_contacts=5, dur=0)
-    dems = [ss.Births(birth_rate=25), ss.Deaths(death_rate=10)]
+    dems = [ss.Births(birth_rate=25, rate_per=1000), ss.Deaths(death_rate=10, rate_per=1000)]
     sim = tbsim.Sim(
         tb = tb,
         networks = net,
