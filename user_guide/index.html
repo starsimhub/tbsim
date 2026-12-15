@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8056550ce4ceaee692419e17cc70b6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/tbsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -330,17 +338,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../user_guide/index.html">Overview</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../user_guide/index.html">Overview</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -348,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -377,13 +386,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -399,31 +405,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tb_interventions_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TB Interventions Tutorial</span></a>
+ <span class="menu-text">TB interventions tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/run_tbhiv_scens.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Running TB HIV scenarios</span></a>
+ <span class="menu-text">Running TB-HIV scenarios</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tbhiv_comorbidity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">HIV Comorbidity in TBSim</span></a>
+ <span class="menu-text">HIV comorbidity in TBsim</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/malnutrition_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Malnutrition Tutorial</span></a>
+ <span class="menu-text">Malnutrition tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/comprehensive_analyzer_plots_example.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comprehensive Analyzer Plots Example</span></a>
+ <span class="menu-text">Dwell-time analyzer plots</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -436,13 +442,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/index.html" class="sidebar-item-text sidebar-link active">
@@ -493,241 +496,86 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#user-guide" id="toc-user-guide" class="nav-link active" data-scroll-target="#user-guide">User Guide</a>
+  <li><a href="#user-guide" id="toc-user-guide" class="nav-link active" data-scroll-target="#user-guide">User guide</a>
   <ul>
-  <li><a href="#core-framework" id="toc-core-framework" class="nav-link" data-scroll-target="#core-framework">Core Framework</a></li>
-  <li><a href="#tb-natural-history-and-disease-states" id="toc-tb-natural-history-and-disease-states" class="nav-link" data-scroll-target="#tb-natural-history-and-disease-states">TB Natural History and Disease States</a></li>
-  <li><a href="#diagnostic-capabilities" id="toc-diagnostic-capabilities" class="nav-link" data-scroll-target="#diagnostic-capabilities">Diagnostic Capabilities</a></li>
-  <li><a href="#treatment-and-interventions" id="toc-treatment-and-interventions" class="nav-link" data-scroll-target="#treatment-and-interventions">Treatment and Interventions</a></li>
-  <li><a href="#disease-connectors-and-co-infections" id="toc-disease-connectors-and-co-infections" class="nav-link" data-scroll-target="#disease-connectors-and-co-infections">Disease Connectors and Co-infections</a></li>
-  <li><a href="#drug-resistance-and-multi-strain-tb" id="toc-drug-resistance-and-multi-strain-tb" class="nav-link" data-scroll-target="#drug-resistance-and-multi-strain-tb">Drug Resistance and Multi-Strain TB</a></li>
-  <li><a href="#networks-and-social-structure" id="toc-networks-and-social-structure" class="nav-link" data-scroll-target="#networks-and-social-structure">Networks and Social Structure</a></li>
-  <li><a href="#analysis-and-visualization-tools" id="toc-analysis-and-visualization-tools" class="nav-link" data-scroll-target="#analysis-and-visualization-tools">Analysis and Visualization Tools</a></li>
-  <li><a href="#advanced-features" id="toc-advanced-features" class="nav-link" data-scroll-target="#advanced-features">Advanced Features</a></li>
-  <li><a href="#running-simulations" id="toc-running-simulations" class="nav-link" data-scroll-target="#running-simulations">Running Simulations</a></li>
+  <li><a href="#the-model" id="toc-the-model" class="nav-link" data-scroll-target="#the-model">The model</a></li>
+  <li><a href="#diagnosis-and-treatment" id="toc-diagnosis-and-treatment" class="nav-link" data-scroll-target="#diagnosis-and-treatment">Diagnosis and treatment</a></li>
+  <li><a href="#prevention" id="toc-prevention" class="nav-link" data-scroll-target="#prevention">Prevention</a></li>
+  <li><a href="#comorbidities" id="toc-comorbidities" class="nav-link" data-scroll-target="#comorbidities">Comorbidities</a></li>
+  <li><a href="#drug-resistance" id="toc-drug-resistance" class="nav-link" data-scroll-target="#drug-resistance">Drug resistance</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../user_guide/index.html">Overview</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user_guide/index.html"><strong>User guide</strong></a></li><li class="breadcrumb-item"><a href="../user_guide/index.html">Overview</a></li></ol></nav></header>
 
 
 
 
 
 <section id="user-guide" class="level1">
-<h1>User Guide</h1>
-<p>TBsim is a comprehensive tuberculosis simulation framework built on the Starsim platform, designed for modeling TB transmission, natural history, and intervention impacts in realistic populations.</p>
-<section id="core-framework" class="level2">
-<h2 class="anchored" data-anchor-id="core-framework">Core Framework</h2>
-<p>TBsim leverages the Starsim individual-based modeling framework with the following key capabilities:</p>
-<p><strong>Individual-Based Modeling (IBM)</strong><br>
-Each person in the simulation is represented as an individual agent with unique characteristics, health states, and behaviors.</p>
-<p><strong>Network-Based Transmission</strong><br>
-Social connections between individuals are modeled as networks, enabling realistic transmission dynamics through household and community structures.</p>
-<p><strong>Modular Architecture</strong><br>
-Components can be mixed and matched to create custom simulation scenarios with flexible parameterization.</p>
-</section>
-<section id="tb-natural-history-and-disease-states" class="level2">
-<h2 class="anchored" data-anchor-id="tb-natural-history-and-disease-states">TB Natural History and Disease States</h2>
-<p>TBsim implements a comprehensive TB natural history model with the following disease states:</p>
-<p><strong>Core Disease States</strong></p>
+<h1>User guide</h1>
+<p>TBsim is a tuberculosis model built on Starsim. Its model of TB is declared as states and transitions, so the same model runs as an ODE, as a stochastic compartmental model, or as agents on contact networks, and its parameters can be fitted to data.</p>
+<section id="the-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-model">The model</h2>
+<p><a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> is the LSHTM “spectrum of TB disease” model (<a href="https://journals.plos.org/globalpublichealth/article?id=10.1371/journal.pgph.0005050">Schwalb et al.&nbsp;2025</a>). Its states are:</p>
 <ul>
-<li><strong>Susceptible (NONE)</strong>: No TB infection</li>
-<li><strong>Latent TB (LATENT_SLOW/FAST)</strong>: Two progression rates for latent infection</li>
-<li><strong>Active Pre-symptomatic (ACTIVE_PRESYMP)</strong>: Early active disease before symptoms</li>
-<li><strong>Active Symptomatic Smear+ (ACTIVE_SMPOS)</strong>: Most infectious form of TB</li>
-<li><strong>Active Symptomatic Smear- (ACTIVE_SMNEG)</strong>: Moderately infectious TB</li>
-<li><strong>Extra-pulmonary TB (ACTIVE_EXPTB)</strong>: TB outside the lungs</li>
-<li><strong>Protected (PROTECTED)</strong>: Protected state from vaccines or preventive therapy</li>
-<li><strong>TB Death (DEAD)</strong>: TB-related mortality</li>
+<li><strong><code>susceptible</code></strong>: never infected</li>
+<li><strong><code>infection</code></strong>: latent infection</li>
+<li><strong><code>cleared</code></strong>, <strong><code>recovered</code></strong>, and <strong><code>treated</code></strong>: no longer infected, after clearing a latent infection, recovering from non-infectious TB, or completing treatment; each has its own risk of reinfection</li>
+<li><strong><code>non_infectious</code></strong>: subclinical TB that is not infectious</li>
+<li><strong><code>asymptomatic</code></strong>: infectious TB without symptoms</li>
+<li><strong><code>symptomatic</code></strong>: infectious TB with symptoms, from which people can die of TB</li>
+<li><strong><code>treatment</code></strong>: on treatment, which ends in completion or failure</li>
 </ul>
-<p><strong>Transmission Dynamics</strong></p>
+<p>Its parameters (<a href="../api/tb.html#tbsim.tb.tb_pars" title="0"><code>tbsim.tb_pars()</code></a>) are rates per year. Optional parts are front-loaded progression (<code>k_latent</code>, a remote latent stage), relapse after treatment (<code>p_relapse</code>), waning protection after clearance (<code>dur_reinfection_protection</code>), and migration (<code>immigration</code>, <code>emigration</code>). Births replace deaths unless <code>mu=0</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(beta<span class="op">=</span><span class="dv">12</span>, start<span class="op">=</span><span class="dv">2000</span>, stop<span class="op">=</span><span class="dv">2030</span>)  <span class="co"># An ODE</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With no network, people mix homogeneously and the sim runs as an ODE; <code>solver='abm'</code>, or a network such as <a href="https://docs.starsim.org/api/networks.html#starsim.networks.RandomNet" title="0"><code>ss.RandomNet()</code></a>, runs it as agents.</p>
+</section>
+<section id="diagnosis-and-treatment" class="level2">
+<h2 class="anchored" data-anchor-id="diagnosis-and-treatment">Diagnosis and treatment</h2>
 <ul>
-<li>Airborne transmission through social networks</li>
-<li>Smear-based infectiousness (smear+ &gt; smear- &gt; extra-pulmonary)</li>
-<li>Age-dependent transmission rates</li>
-<li>Individual transmission heterogeneity</li>
-<li>Household and community network structures</li>
+<li><strong>Tests</strong>: <code>tbsim.Xpert()</code>, <code>tbsim.OralSwab()</code>, <code>tbsim.FujiLAM()</code>, and <code>tbsim.CAD()</code> are <a href="https://docs.starsim.org/api/products.html#starsim.products.Diagnostic" title="0"><code>ss.Diagnostic</code></a> products whose sensitivity depends on the TB state and on age; <code>tbsim.test()</code> makes one from a table of your own.</li>
+<li><strong>The care cascade</strong>: <code>tbsim.care(tb)</code> has people with symptomatic TB seek care, be tested, and start treatment if they test positive.</li>
+<li><strong>Regimens</strong>: <code>tbsim.regimen('dots')</code> gives the model’s treatment parameters (completion, failure, and relapse) for a regimen.</li>
 </ul>
 </section>
-<section id="diagnostic-capabilities" class="level2">
-<h2 class="anchored" data-anchor-id="diagnostic-capabilities">Diagnostic Capabilities</h2>
-<p>TBsim includes comprehensive diagnostic modeling with multiple test types:</p>
-<p><strong>Available Diagnostic Tests</strong></p>
+<section id="prevention" class="level2">
+<h2 class="anchored" data-anchor-id="prevention">Prevention</h2>
 <ul>
-<li><strong>Xpert MTB/RIF</strong>: Molecular testing for TB and rifampin resistance</li>
-<li><strong>FujiLAM</strong>: Urine-based testing for HIV+ individuals</li>
-<li><strong>CAD CXR</strong>: Computer-aided chest X-ray interpretation</li>
-<li><strong>Oral Swab</strong>: Non-sputum based testing</li>
-</ul>
-<p><strong>Diagnostic Features</strong></p>
-<ul>
-<li>Age and HIV-specific sensitivity/specificity parameters</li>
-<li>TB state-specific test performance</li>
-<li>False negative handling with care-seeking multipliers</li>
-<li>Enhanced diagnostic interventions with comprehensive result tracking</li>
+<li><strong>BCG</strong>: <code>tbsim.BCG()</code> is an <a href="https://docs.starsim.org/api/products.html#starsim.products.Vaccine" title="0"><code>ss.Vaccine</code></a> that slows progression, speeds recovery, and lowers TB mortality, delivered with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.vaccinate" title="0"><code>ss.vaccinate()</code></a>.</li>
+<li><strong>Preventive therapy</strong>: <code>tbsim.TPT()</code> is an <a href="https://docs.starsim.org/api/products.html#starsim.products.Treatment" title="0"><code>ss.Treatment</code></a> that slows progression from latent infection while it protects, delivered with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.treat" title="0"><code>ss.treat()</code></a>.</li>
 </ul>
 </section>
-<section id="treatment-and-interventions" class="level2">
-<h2 class="anchored" data-anchor-id="treatment-and-interventions">Treatment and Interventions</h2>
-<p><strong>Drug Treatment</strong></p>
+<section id="comorbidities" class="level2">
+<h2 class="anchored" data-anchor-id="comorbidities">Comorbidities</h2>
 <ul>
-<li><strong>DOTS</strong>: Directly Observed Treatment, Short-course implementation</li>
-<li><strong>Latent Treatment</strong>: TB Preventive Therapy (TPT) with multiple regimens</li>
-<li><strong>Treatment Success/Failure</strong>: Configurable treatment outcomes</li>
-<li><strong>Treatment Relapse</strong>: Post-treatment disease recurrence modeling</li>
-</ul>
-<p><strong>Preventive Interventions</strong></p>
-<ul>
-<li><strong>BCG Vaccination</strong>: Comprehensive BCG protection with age targeting</li>
-<li><strong>TB Preventive Therapy (TPT)</strong>: Household-based and individual TPT</li>
-<li><strong>Vaccine Campaigns</strong>: Mass vaccination strategies</li>
-</ul>
-<p><strong>Health Seeking Behavior</strong></p>
-<ul>
-<li>Configurable care-seeking rates</li>
-<li>Care-seeking multipliers for different populations</li>
-<li>Re-seeking behavior after treatment failure</li>
-<li>Age-dependent health seeking patterns</li>
+<li><strong>HIV</strong>: <code>tbsim.HIV()</code>, with HIV infection at a given (possibly time-varying) incidence and ART started at a rate or by a delivery (<code>ss.Delivery(dict(art=True), ...)</code>), and <code>tbsim.hiv_effects(tb, hiv)</code>, modifiers that raise progression to active TB by HIV state (as an ODE or as agents).</li>
+<li><strong>Malnutrition</strong>: <code>tbsim.Malnutrition()</code> with <code>tbsim.nutrition_effects(tb)</code>, modifiers on susceptibility, progression, and clearance, and <code>tbsim.supplementation_rr()</code> for nutritional supplements.</li>
 </ul>
 </section>
-<section id="disease-connectors-and-co-infections" class="level2">
-<h2 class="anchored" data-anchor-id="disease-connectors-and-co-infections">Disease Connectors and Co-infections</h2>
-<p>TBsim includes sophisticated connectors to link TB with other diseases:</p>
-<p><strong>TB-HIV Co-infection</strong></p>
-<ul>
-<li><strong>HIV State Integration</strong>: Uses HIV disease states (ACUTE, LATENT, AIDS) to modify TB progression</li>
-<li><strong>CD4-dependent Effects</strong>: TB progression varies with HIV disease stage</li>
-<li><strong>ART Effects</strong>: Antiretroviral therapy impacts on TB natural history</li>
-<li><strong>Risk Multipliers</strong>: HIV increases TB activation risk (ACUTE: 1.22x, LATENT: 1.90x, AIDS: 2.60x)</li>
-</ul>
-<p><strong>TB-Malnutrition Integration</strong></p>
-<ul>
-<li><strong>Comprehensive Malnutrition Modeling</strong>: BMI-based nutritional status effects</li>
-<li><strong>Nutrition-TB Connector</strong>: Nutritional status impacts TB progression and treatment</li>
-<li><strong>Supplementation Effects</strong>: Nutritional intervention modeling</li>
-</ul>
+<section id="drug-resistance" class="level2">
+<h2 class="anchored" data-anchor-id="drug-resistance">Drug resistance</h2>
+<p><code>tbsim.TB(drugs=['RIF', 'INH'])</code> has a strain for each set of drugs it is resistant to, and people can carry several strains at once. Resistant strains can be less fit, are acquired on progression and during treatment, and are cured less often; results are read by strain (<code>sim.results.tb.symptomatic.by('resistance')</code>, <code>tbsim.resistant_share(sim)</code>). <a href="../api/models.html#tbsim.models.LSHTMResistant" title="0"><code>tbsim.LSHTMResistant</code></a> is the reference two-strain model. See the <a href="../user_guide/resistance.html">drug resistance user guide</a> and the <a href="../tutorials/resistance_tutorial.html">drug resistance tutorial</a>.</p>
 </section>
-<section id="drug-resistance-and-multi-strain-tb" class="level2">
-<h2 class="anchored" data-anchor-id="drug-resistance-and-multi-strain-tb">Drug Resistance and Multi-Strain TB</h2>
-<p>TBsim includes an optional multi-strain, drug-resistance overlay (<code>tbsim.resistance</code>) built on the same agent-level natural history. <code>TBResistant</code> is a drop-in replacement for <code>TB</code> that encodes <code>2ⁿ</code> circulating strains over <code>n</code> named drugs as a per-agent bitmask, with:</p>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <ul>
-<li><strong>Per-drug fitness costs</strong> — each drug carries a transmission fitness penalty, so resistant strains can be out-competed unless selected for.</li>
-<li><strong>Superinfection and competition</strong> — agents can carry multiple strains; a transmission/progression bottleneck governs which strain moves.</li>
-<li><strong>De-novo and treatment-acquired resistance</strong> — resistance can emerge by mutation at progression or on treatment failure, per drug.</li>
-<li><strong>Strain-aware interventions</strong> — treatment (<code>TxR</code> / <code>TxDeliveryR</code>), drug-susceptibility testing with regimen routing (<code>DST</code> / <code>DSTDelivery</code>), and preventive therapy (<code>TPTRx</code>) all resolve at the strain level.</li>
-<li><strong>Origin decomposition</strong> — the <code>ResistanceStats</code> analyzer attributes new resistant infections to de-novo, treatment-acquired, transmitted, and TPT-acquired channels.</li>
+<li><strong>Dwell times</strong>: <a href="../api/analyzers.html#tbsim.analyzers.DwellTime" title="0"><code>tbsim.DwellTime</code></a> records how long agents spend in each state, with histograms, Kaplan-Meier curves, and state-transition networks (<code>analyzer.plot('kaplan_meier')</code>).</li>
+<li><strong>Households</strong>: <a href="../api/analyzers.html#tbsim.analyzers.HouseholdStats" title="0"><code>tbsim.HouseholdStats</code></a> summarizes transmission within households.</li>
+<li><strong>Fitting</strong>: every parameter is an <code>ss.par</code>, so <code>sim.fit()</code> can fit those with bounds to data.</li>
 </ul>
-<p>The agent-based model is validated against a deterministic two-strain reference ODE (<code>tbsim.compartmental.TwoStrainODE</code>). For a recipe-based how-to, see the <a href="../user_guide/resistance.html">drug resistance user guide</a>; for a hands-on, feature-by-feature walkthrough, see the <a href="../tutorials/resistance_tutorial.html">drug resistance tutorial</a>.</p>
-</section>
-<section id="networks-and-social-structure" class="level2">
-<h2 class="anchored" data-anchor-id="networks-and-social-structure">Networks and Social Structure</h2>
-<p><strong>Network Types</strong></p>
-<ul>
-<li><strong>Household Networks</strong>: Family and household connections for transmission</li>
-<li><strong>Trial-based Networks</strong>: Framework for intervention trials</li>
-<li><strong>Contact Networks</strong>: Detailed contact tracing capabilities</li>
-</ul>
-<p><strong>Transmission Networks</strong></p>
-<ul>
-<li>Household-based transmission modeling</li>
-<li>Age-stratified contact patterns</li>
-<li>Network-based intervention targeting</li>
-</ul>
-</section>
-<section id="analysis-and-visualization-tools" class="level2">
-<h2 class="anchored" data-anchor-id="analysis-and-visualization-tools">Analysis and Visualization Tools</h2>
-<p>TBsim provides comprehensive analysis capabilities through the DWT (Dwell Time) Analyzer system:</p>
-<p><strong>Dwell Time Analysis</strong></p>
-<ul>
-<li><strong>Real-time Tracking</strong>: Records time spent in each TB state during simulation</li>
-<li><strong>State Transition Analysis</strong>: Detailed progression pathway tracking</li>
-<li><strong>Statistical Analysis</strong>: Comprehensive dwell time statistics</li>
-</ul>
-<p><strong>Visualization Capabilities</strong></p>
-<ul>
-<li><strong>Sankey Diagrams</strong>: Interactive state transition flows</li>
-<li><strong>Network Graphs</strong>: Transmission network visualization</li>
-<li><strong>Interactive Plots</strong>: Plotly-based interactive visualizations</li>
-<li><strong>Kaplan-Meier Curves</strong>: Survival analysis for TB progression</li>
-<li><strong>Histogram Analysis</strong>: Dwell time distribution analysis</li>
-<li><strong>Reinfection Analysis</strong>: Multiple infection episode tracking</li>
-</ul>
-<p><strong>Reporting Features</strong></p>
-<ul>
-<li><strong>Treatment Events</strong>: Comprehensive treatment outcome tracking</li>
-<li><strong>Diagnostic Events</strong>: Test result and diagnostic pathway analysis</li>
-<li><strong>Mortality Events</strong>: TB-related death tracking</li>
-<li><strong>Age-stratified Reports</strong>: Age-specific analysis capabilities</li>
-<li><strong>TB-HIV Reports</strong>: Co-infection specific reporting</li>
-<li><strong>Household Analysis</strong>: Household-level intervention impact assessment</li>
-</ul>
-</section>
-<section id="advanced-features" class="level2">
-<h2 class="anchored" data-anchor-id="advanced-features">Advanced Features</h2>
-<p><strong>Multi-Scenario Analysis</strong></p>
-<ul>
-<li>Run multiple parameter combinations simultaneously</li>
-<li>Comparative analysis across intervention scenarios</li>
-</ul>
-<p><strong>Time-varying Parameters</strong></p>
-<ul>
-<li>Dynamic parameter adjustment during simulation</li>
-<li>Seasonal and temporal variation modeling</li>
-</ul>
-<p><strong>Trial Framework Support</strong></p>
-<ul>
-<li>Household-based intervention trials</li>
-<li>Randomized controlled trial simulation capabilities</li>
-</ul>
-<p><strong>Calibration and Optimization</strong></p>
-<ul>
-<li>Automated parameter fitting to observed data</li>
-<li>Intervention strategy optimization</li>
-<li>Sensitivity analysis for parameter uncertainty</li>
-</ul>
-</section>
-<section id="running-simulations" class="level2">
-<h2 class="anchored" data-anchor-id="running-simulations">Running Simulations</h2>
-<p>Basic simulation workflow:</p>
-<ol type="1">
-<li><strong>Setup</strong>: Configure TB model, networks, and interventions</li>
-<li><strong>Initialize</strong>: Create population with demographic data</li>
-<li><strong>Run</strong>: Execute simulation with real-time analysis</li>
-<li><strong>Analyze</strong>: Process results with comprehensive visualization tools</li>
-<li><strong>Export</strong>: Save results for further analysis and reporting</li>
-</ol>
-<p><strong>Example Usage</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Synthetic DHS-style household data (hh_id + comma-separated ages per household)</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>dhs_data <span class="op">=</span> sc.dataframe(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    hh_id<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    ages<span class="op">=</span>[<span class="st">'72, 17, 30'</span>, <span class="st">'37'</span>, <span class="st">'13, 55, 36'</span>],</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Create simulation with TB model and analyzer</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> ss.Sim(</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    diseases<span class="op">=</span>[tbsim.TB()],</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    networks<span class="op">=</span>ss.library.HouseholdNet(dhs_data<span class="op">=</span>dhs_data, dynamic<span class="op">=</span><span class="va">False</span>),</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    analyzers<span class="op">=</span>[tbsim.DwellTime(scenario_name<span class="op">=</span><span class="st">"Baseline"</span>)]</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate comprehensive analysis plots</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>analyzer <span class="op">=</span> sim.analyzers[<span class="dv">0</span>]</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'sankey'</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'network'</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'kaplan_meier'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>For specific examples and tutorials, see the <a href="../user_guide/examples.html">examples</a> and <a href="../tutorials/index.html">tutorials</a> sections.</p>
+<p>For examples and tutorials, see the <a href="../user_guide/examples.html">examples</a> and <a href="../tutorials/index.html">tutorials</a>.</p>
 
 
 </section>
@@ -738,15 +586,50 @@ Components can be mixed and matched to create custom simulation scenarios with f
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -825,7 +708,8 @@ Components can be mixed and matched to create custom simulation scenarios with f
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -834,8 +718,69 @@ Components can be mixed and matched to create custom simulation scenarios with f
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -849,6 +794,7 @@ Components can be mixed and matched to create custom simulation scenarios with f
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1011,44 +957,54 @@ Components can be mixed and matched to create custom simulation scenarios with f
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1147,7 +1103,10 @@ Components can be mixed and matched to create custom simulation scenarios with f
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/resistance_tutorial.html" class="pagination-link" aria-label="Drug resistance and multi-strain TB">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Drug resistance and multi-strain TB</span>
@@ -1166,7 +1125,7 @@ Components can be mixed and matched to create custom simulation scenarios with f
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v0.10.4 (2026-11-01).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

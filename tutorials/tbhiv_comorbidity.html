@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>HIV Comorbidity in TBSim – TBsim</title>
+<title>HIV comorbidity in TBsim – TBsim</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8056550ce4ceaee692419e17cc70b6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/tbsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -330,17 +338,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tbhiv_comorbidity.html">HIV Comorbidity in TBSim</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tbhiv_comorbidity.html">HIV comorbidity in TBsim</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -348,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -377,13 +386,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -399,31 +405,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tb_interventions_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TB Interventions Tutorial</span></a>
+ <span class="menu-text">TB interventions tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/run_tbhiv_scens.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Running TB HIV scenarios</span></a>
+ <span class="menu-text">Running TB-HIV scenarios</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tbhiv_comorbidity.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">HIV Comorbidity in TBSim</span></a>
+ <span class="menu-text">HIV comorbidity in TBsim</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/malnutrition_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Malnutrition Tutorial</span></a>
+ <span class="menu-text">Malnutrition tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/comprehensive_analyzer_plots_example.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comprehensive Analyzer Plots Example</span></a>
+ <span class="menu-text">Dwell-time analyzer plots</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -436,13 +442,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -493,46 +496,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#hiv-model" id="toc-hiv-model" class="nav-link" data-scroll-target="#hiv-model">HIV Model</a>
-  <ul>
-  <li><a href="#key-parameters" id="toc-key-parameters" class="nav-link" data-scroll-target="#key-parameters">Key Parameters</a></li>
-  <li><a href="#important" id="toc-important" class="nav-link" data-scroll-target="#important">*** Important: ***</a></li>
-  </ul></li>
-  <li><a href="#hiv-intervention" id="toc-hiv-intervention" class="nav-link" data-scroll-target="#hiv-intervention">HIV Intervention</a>
-  <ul>
-  <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters</a></li>
-  <li><a href="#what-it-does" id="toc-what-it-does" class="nav-link" data-scroll-target="#what-it-does">What It Does</a></li>
-  </ul></li>
-  <li><a href="#tb-hiv-connector" id="toc-tb-hiv-connector" class="nav-link" data-scroll-target="#tb-hiv-connector">TB-HIV Connector</a>
-  <ul>
-  <li><a href="#purpose" id="toc-purpose" class="nav-link" data-scroll-target="#purpose">Purpose</a></li>
-  <li><a href="#risk-multiplier-table" id="toc-risk-multiplier-table" class="nav-link" data-scroll-target="#risk-multiplier-table">Risk Multiplier Table</a></li>
-  <li><a href="#behavior-at-each-time-step" id="toc-behavior-at-each-time-step" class="nav-link" data-scroll-target="#behavior-at-each-time-step">Behavior at Each Time Step</a></li>
-  </ul></li>
-  <li><a href="#process-flow-diagram" id="toc-process-flow-diagram" class="nav-link" data-scroll-target="#process-flow-diagram">Process Flow Diagram</a></li>
-  <li><a href="#example-code" id="toc-example-code" class="nav-link" data-scroll-target="#example-code">Example Code</a></li>
+  <li><a href="#hiv-model" id="toc-hiv-model" class="nav-link" data-scroll-target="#hiv-model">HIV model</a></li>
+  <li><a href="#art" id="toc-art" class="nav-link" data-scroll-target="#art">ART</a></li>
+  <li><a href="#effect-of-hiv-on-tb" id="toc-effect-of-hiv-on-tb" class="nav-link" data-scroll-target="#effect-of-hiv-on-tb">Effect of HIV on TB</a></li>
   <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a>
   <ul>
-  <li><a href="#intervention" id="toc-intervention" class="nav-link" data-scroll-target="#intervention">Intervention</a></li>
   <li><a href="#creating-the-simulation" id="toc-creating-the-simulation" class="nav-link" data-scroll-target="#creating-the-simulation">Creating the simulation</a></li>
   <li><a href="#running-the-simulation" id="toc-running-the-simulation" class="nav-link" data-scroll-target="#running-the-simulation">Running the simulation</a></li>
-  <li><a href="#plot-the-results" id="toc-plot-the-results" class="nav-link" data-scroll-target="#plot-the-results">Plot the results</a></li>
+  <li><a href="#plotting-the-results" id="toc-plotting-the-results" class="nav-link" data-scroll-target="#plotting-the-results">Plotting the results</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tbhiv_comorbidity.html">HIV Comorbidity in TBSim</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tbhiv_comorbidity.html">HIV comorbidity in TBsim</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">HIV Comorbidity in TBSim</h1>
+<h1 class="title">HIV comorbidity in TBsim</h1>
 </div>
 
 
@@ -549,272 +536,199 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This notebook demonstrates how to use the <strong>HIV comorbidity module</strong> in the <code>tbsim</code> package.</p>
-<p><strong>Module Location:</strong> <code>tbsim/comorbidities/hiv.py</code></p>
-<hr>
+<p>This tutorial shows how to use the HIV comorbidity module (<code>tbsim/comorbidities/hiv.py</code>) to simulate the effect of HIV infection on TB.</p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<p>The HIV comorbidity module in TBSim allows users to simulate the impact of <strong>HIV infection on TB disease dynamics</strong>. Rather than modeling HIV progression in detail, it serves as a <strong>lightweight comorbidity</strong> that modifies TB risks based on HIV state.</p>
-<p>The module is composed of three key components:</p>
+<p>The HIV module is a lightweight comorbidity: rather than modeling HIV transmission in detail, it infects people at a given incidence, tracks their HIV state and whether they are on ART, and uses this to change their risk of TB. It has two parts:</p>
 <ul>
-<li><strong>HIV Model</strong>: Represents HIV infection as a comorbidity.</li>
-<li><strong>HIV Intervention</strong>: Enables scenario testing via prevalence and ART coverage.</li>
-<li><strong>TB-HIV Connector</strong>: Bridges HIV and TB models, applying comorbidity risk logic.</li>
+<li><code>tbsim.HIV</code>: the HIV disease model, which tracks HIV state and ART.</li>
+<li><code>tbsim.hiv_effects()</code>: modifiers that act on the TB model, speeding progression from latent infection to active TB according to HIV state.</li>
 </ul>
-<hr>
+<p>Like the TB model, the HIV model is declared as states and transitions, so a TB-HIV sim runs under any solver. With no network, it runs as an ODE (the default), and TB and HIV are tracked jointly: each TB state is split by HIV state and ART (see <a href="https://docs.starsim.org/api/solvers.joint_states.html#starsim.solvers.joint_states.JointStates" title="0"><code>ss.solvers.JointStates</code></a>). To run it as agents instead, use <code>solver='abm'</code>.</p>
 </section>
 <section id="hiv-model" class="level2">
-<h2 class="anchored" data-anchor-id="hiv-model">HIV Model</h2>
-<p>The <strong>HIV model</strong> simulates HIV infection status and its progression through simplified states:</p>
-<ul>
-<li><code>ACUTE</code></li>
-<li><code>LATENT</code></li>
-<li><code>AIDS</code></li>
-</ul>
-<p>This implementation is intended as a modifier for TB outcomes, rather than a standalone disease model.</p>
-<section id="key-parameters" class="level3">
-<h3 class="anchored" data-anchor-id="key-parameters">Key Parameters</h3>
+<h2 class="anchored" data-anchor-id="hiv-model">HIV model</h2>
+<p>Everyone is in one of four HIV states: <code>atrisk</code> (uninfected), <code>acute</code>, <code>latent</code> (chronic infection), and <code>aids</code>. People at risk are infected at a per-person rate, <code>incidence</code>, and progress from <code>acute</code> to <code>latent</code> to <code>aids</code>. People with HIV are also split by whether they are on ART (the dimension <code>art</code>, <a href="https://docs.python.org/3/builtins/constants.html#False" title="1"><code>False</code></a> or <a href="https://docs.python.org/3/builtins/constants.html#True" title="1"><code>True</code></a>), which slows their progression. New infections start off ART. The model has no HIV transmission and no HIV mortality.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 23%">
-<col style="width: 76%">
+<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 39%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Parameter</th>
+<th>Default</th>
 <th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>init_prev</code></td>
-<td>Probability of being HIV-positive (ACUTE stage) at simulation start</td>
+<td><code>incidence</code></td>
+<td>0</td>
+<td>New HIV infections per person at risk per year; can vary in time</td>
 </tr>
 <tr class="even">
-<td><code>init_onart</code></td>
-<td>Probability of being on ART if HIV-positive</td>
-</tr>
-<tr class="odd">
 <td><code>acute_to_latent</code></td>
-<td>Daily probability of transitioning from ACUTE to LATENT</td>
-</tr>
-<tr class="even">
-<td><code>LATENT_to_aids</code></td>
-<td>Daily probability of transitioning from LATENT to AIDS</td>
+<td>1/(12 weeks)</td>
+<td>Rate of progression from <code>acute</code> to <code>latent</code></td>
 </tr>
 <tr class="odd">
-<td><code>aids_to_dead</code></td>
-<td>Daily probability of death after reaching AIDS (currently unused)</td>
+<td><code>latent_to_aids</code></td>
+<td>1/(8 years)</td>
+<td>Rate of progression from <code>latent</code> to <code>aids</code></td>
 </tr>
 <tr class="even">
-<td><code>art_progression_factor</code></td>
-<td>Multiplier reducing HIV progression for agents on ART</td>
+<td><code>art_start</code></td>
+<td>0</td>
+<td>The rate at which people with HIV start ART, per year</td>
+</tr>
+<tr class="odd">
+<td><code>art_progression</code></td>
+<td>0.1</td>
+<td>Multiplier on both progression rates for people on ART</td>
 </tr>
 </tbody>
 </table>
+<p>Parameters are given as keywords, e.g.&nbsp;<code>tbsim.HIV(incidence=0.01, art_progression=0.2)</code>; rates given as numbers are per year for <code>incidence</code> and <code>art_start</code>, and per day for the progression rates. Two more arguments set the start: <code>init_prev</code>, the share of people with (acute) HIV, and <code>init_onart</code>, the share of them on ART.</p>
+<p>Incidence can vary in time with <code>ss.timeseries()</code>, which holds each value until the next (and the first value before its time), e.g.&nbsp;<code>incidence=ss.timeseries({2000: ss.peryear(0.02), 2020: ss.peryear(0.005)})</code>.</p>
 </section>
-<section id="important" class="level3">
-<h3 class="anchored" data-anchor-id="important">*** Important: ***</h3>
-<blockquote class="blockquote">
-<p>At step 0, the model looks for the existance of an <code>HivIntervention</code> handling the HIV infection and art coverage, if none is found then it uses the values defined at Disease level to set the initial values.</p>
-</blockquote>
-<hr>
-</section>
-</section>
-<section id="hiv-intervention" class="level2">
-<h2 class="anchored" data-anchor-id="hiv-intervention">HIV Intervention</h2>
-<p>The <code>HivIntervention</code> class allows control over <strong>HIV prevalence and ART coverage</strong> in the population. This is useful for scenario testing and simulating public health campaigns.</p>
-<section id="parameters" class="level3">
-<h3 class="anchored" data-anchor-id="parameters">Parameters</h3>
+<section id="art" class="level2">
+<h2 class="anchored" data-anchor-id="art">ART</h2>
+<p>People start ART in one of two ways:</p>
 <ul>
-<li><code>use_prevalence</code> (bool): Whether to adjust HIV infection prevalence each step</li>
-<li><code>use_art</code> (bool): Whether to adjust ART coverage each step</li>
+<li><strong>All the time</strong>, at the rate <code>art_start</code>, e.g.&nbsp;<code>tbsim.HIV(art_start=0.2)</code>.</li>
+<li><strong>By a delivery</strong>, at given times: <code>ss.Delivery(dict(art=True), ...)</code> moves a share of the eligible people to a level of a dimension, e.g.&nbsp;<code>ss.Delivery(dict(art=True), coverage=0.5, when=2005, who=hiv.acute | hiv.latent | hiv.aids)</code>, passed to the sim in <code>interventions</code>.</li>
 </ul>
+<p>People on ART stay on it.</p>
 </section>
-<section id="what-it-does" class="level3">
-<h3 class="anchored" data-anchor-id="what-it-does">What It Does</h3>
-<ul>
-<li>Applies changes to the <strong>HIV state</strong> of the population</li>
-<li>Operates within a specified time range (<code>start</code> to <code>stop</code>)</li>
-<li>Can be targeted to specific age groups or entire population</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>intervention <span class="op">=</span> HivInterventions(pars<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    use_prevalence<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    use_art<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    prevalence<span class="op">=</span><span class="fl">0.2</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    percent_on_ART<span class="op">=</span><span class="fl">0.5</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    min_age<span class="op">=</span><span class="dv">15</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    max_age<span class="op">=</span><span class="dv">49</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span>ss.date(<span class="st">'2000-01-01'</span>),</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span>ss.date(<span class="st">'2010-12-31'</span>),</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Also, the parameters shown above are the same ones that you can modify in order to run a different scenario.</p>
-<hr>
-</section>
-</section>
-<section id="tb-hiv-connector" class="level2">
-<h2 class="anchored" data-anchor-id="tb-hiv-connector">TB-HIV Connector</h2>
-<p>The <code>TB_HIV_Connector</code> class links the TB and HIV models, simulating the <strong>comorbidity effect</strong> of HIV on TB progression.</p>
-<section id="purpose" class="level3">
-<h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
-<p>Modifies TB progression parameters based on an individual’s <strong>current HIV state</strong>.</p>
-</section>
-<section id="risk-multiplier-table" class="level3">
-<h3 class="anchored" data-anchor-id="risk-multiplier-table">Risk Multiplier Table</h3>
+<section id="effect-of-hiv-on-tb" class="level2">
+<h2 class="anchored" data-anchor-id="effect-of-hiv-on-tb">Effect of HIV on TB</h2>
+<p><code>tbsim.hiv_effects(tb, hiv)</code> returns modifiers, which are passed to the sim as <code>connectors</code>. They multiply the TB model’s progression from latent infection to active TB (its <code>latent_asy</code> and <code>latent_non</code> transitions) by a factor that depends on each person’s HIV state:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>HIV State</th>
-<th>TB Progression Risk Multiplier</th>
+<th>HIV state</th>
+<th>Multiplier on TB progression</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>ACUTE</code></td>
-<td>1.5</td>
+<td><code>atrisk</code></td>
+<td>1</td>
 </tr>
 <tr class="even">
-<td><code>LATENT</code></td>
-<td>2.0</td>
+<td><code>acute</code></td>
+<td>1.2202</td>
 </tr>
 <tr class="odd">
-<td><code>AIDS</code></td>
-<td>3.0</td>
+<td><code>latent</code></td>
+<td>1.9001</td>
+</tr>
+<tr class="even">
+<td><code>aids</code></td>
+<td>2.5955</td>
 </tr>
 </tbody>
 </table>
+<p>The multipliers can be changed, e.g.&nbsp;<code>tbsim.hiv_effects(tb, hiv, aids=3.0)</code>. ART has no direct effect on TB: it acts by slowing progression to <code>aids</code>, where the TB risk is highest.</p>
+<pre class="text"><code>incidence, ART (art_start or ss.Delivery)
+                  │
+                  v
+HIV state (atrisk, acute, latent, aids), on ART or not
+                  │
+                  │  tbsim.hiv_effects()
+                  v
+TB progression from latent infection to active TB
+     (the latent_asy and latent_non transitions)</code></pre>
 </section>
-<section id="behavior-at-each-time-step" class="level3">
-<h3 class="anchored" data-anchor-id="behavior-at-each-time-step">Behavior at Each Time Step</h3>
-<ol type="1">
-<li>Identify all <strong>TB-infected</strong> individuals.</li>
-<li>Look up their current <strong>HIV state</strong>.</li>
-<li>Apply a <strong>multiplier</strong> to their TB <code>rr_activation</code> value (risk of progressing to active TB).</li>
-</ol>
-<hr>
-</section>
-</section>
-<section id="process-flow-diagram" class="level2">
-<h2 class="anchored" data-anchor-id="process-flow-diagram">Process Flow Diagram</h2>
-<pre class="text"><code>+-----------------+
-|   TB Infection  |
-+-----------------+
-        |
-        v
-+-----------------+     +-----------------------+
-|  HIV Comorbidity| --&gt; | HIV State (ACUTE,...) |
-+-----------------+     +-----------------------+
-        |                          |
-        |      TB_HIV_Connector    |
-        +-------------------------&gt; Applies RR Multiplier
-                                   |
-                                   v
-                    +-------------------------------+
-                    | TB rr_activation Adjusted     |
-                    | Based on HIV State            |
-                    +-------------------------------+</code></pre>
-<hr>
-</section>
-<section id="example-code" class="level2">
-<h2 class="anchored" data-anchor-id="example-code">Example Code</h2>
-</section>
-<section id="example" class="level1">
-<h1>Example</h1>
-<div id="dfe3d2c9" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt<span class="co"># Rendering with Quatro</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="example" class="level2">
+<h2 class="anchored" data-anchor-id="example">Example</h2>
+<div id="c8e0d014" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<section id="intervention" class="level2">
-<h2 class="anchored" data-anchor-id="intervention">Intervention</h2>
-<p>Adding a function to simplify the generation of an intervention.</p>
-<p>This intervention will try to simulate a steady prevalence and on ART values along the entire simulation</p>
-<div id="2151287a" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_hiv_intervention(pars<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> pars <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        pars<span class="op">=</span><span class="bu">dict</span>(</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                use_prevalence<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                use_art<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>                prevalence<span class="op">=</span><span class="fl">0.30</span>,            <span class="co"># Maintain 30 percent of the alive population infected</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                percent_on_ART<span class="op">=</span><span class="fl">0.50</span>,        <span class="co"># Maintain 50 percent of the % infected population on ART</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                min_age<span class="op">=</span><span class="dv">15</span>, max_age<span class="op">=</span><span class="dv">60</span>,     <span class="co"># Min and Max age of agents that can be hit with the intervention</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>                start<span class="op">=</span>ss.date(<span class="st">'2000-01-01'</span>), stop<span class="op">=</span>ss.date(<span class="st">'2035-12-31'</span>),   <span class="co"># Intervention's start and stop dates</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    intervention <span class="op">=</span> tbsim.HivInterventions(pars<span class="op">=</span>pars)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> intervention</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="creating-the-simulation" class="level3">
+<h3 class="anchored" data-anchor-id="creating-the-simulation">Creating the simulation</h3>
+<p>There is no HIV until 1990; HIV incidence then rises, peaks in the late 1990s, and falls after 2010. ART is delivered in 2005, 2010, 2015, and 2020, each time to half of the people with HIV (people already on ART stay on it):</p>
+<div id="d3cdb7a7" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim():</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>)) <span class="co"># 25% start with a latent infection</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    incidence <span class="op">=</span> ss.timeseries({</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1980</span>: ss.peryear(<span class="fl">0.0</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1990</span>: ss.peryear(<span class="fl">0.01</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="dv">1995</span>: ss.peryear(<span class="fl">0.02</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2010</span>: ss.peryear(<span class="fl">0.005</span>),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    })</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    hiv <span class="op">=</span> tbsim.HIV(incidence<span class="op">=</span>incidence)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    art <span class="op">=</span> ss.Delivery(<span class="bu">dict</span>(art<span class="op">=</span><span class="va">True</span>), coverage<span class="op">=</span><span class="fl">0.5</span>, when<span class="op">=</span>[<span class="dv">2005</span>, <span class="dv">2010</span>, <span class="dv">2015</span>, <span class="dv">2020</span>], who<span class="op">=</span>hiv.acute <span class="op">|</span> hiv.latent <span class="op">|</span> hiv.aids)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.Sim(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        tb <span class="op">=</span> tb,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        diseases <span class="op">=</span> hiv,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        connectors <span class="op">=</span> tbsim.hiv_effects(tb, hiv),</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        interventions <span class="op">=</span> art,</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> <span class="dv">1980</span>,</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> <span class="dv">2035</span>,</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        verbose <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="creating-the-simulation" class="level2">
-<h2 class="anchored" data-anchor-id="creating-the-simulation">Creating the simulation</h2>
-<div id="5dcb8da3" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_tbhiv_sim(simpars<span class="op">=</span><span class="va">None</span>, tbpars<span class="op">=</span><span class="va">None</span>, hivinv_pars<span class="op">=</span><span class="va">None</span>) <span class="op">-&gt;</span> ss.Sim:</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    sim_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        dt<span class="op">=</span>ss.days(<span class="dv">7</span>),</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>        start<span class="op">=</span>ss.date(<span class="st">'1980-01-01'</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        stop<span class="op">=</span>ss.date(<span class="st">'2035-12-31'</span>),</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        rand_seed<span class="op">=</span><span class="dv">123</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        verbose<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    tb_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>        init_prev<span class="op">=</span>ss.bernoulli(p<span class="op">=</span><span class="fl">0.25</span>),</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    hivinv_pars <span class="op">=</span> hivinv_pars <span class="kw">or</span> <span class="bu">dict</span>(</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>        use_prevalence<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        use_art<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        prevalence<span class="op">=</span><span class="fl">0.20</span>,</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        percent_on_ART<span class="op">=</span><span class="fl">0.20</span>,</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        min_age<span class="op">=</span><span class="dv">15</span>, max_age<span class="op">=</span><span class="dv">49</span>,</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        start<span class="op">=</span>ss.date(<span class="st">'2000-01-01'</span>),</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>        stop<span class="op">=</span>ss.date(<span class="st">'2010-12-31'</span>),</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    hiv_intervention <span class="op">=</span> make_hiv_intervention(hivinv_pars)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    hiv <span class="op">=</span> tbsim.HIV()</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    connector <span class="op">=</span> tbsim.TB_HIV_Connector()</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(pars<span class="op">=</span>tb_pars)</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    people <span class="op">=</span> ss.People(n_agents<span class="op">=</span><span class="dv">1_000</span>)</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    network <span class="op">=</span> ss.RandomNet(pars<span class="op">=</span><span class="bu">dict</span>(n_contacts<span class="op">=</span>ss.poisson(lam<span class="op">=</span><span class="dv">2</span>), dur<span class="op">=</span><span class="dv">0</span>))</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --- Assemble Simulation ---</span></span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> ss.Sim(</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>        people<span class="op">=</span>people,</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>        diseases<span class="op">=</span>[tb, hiv],</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>        interventions<span class="op">=</span>[hiv_intervention], </span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        networks<span class="op">=</span>network,</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        connectors<span class="op">=</span>[connector],</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        pars<span class="op">=</span>sim_pars,</span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="running-the-simulation" class="level2">
-<h2 class="anchored" data-anchor-id="running-the-simulation">Running the simulation</h2>
-<div id="d07992fb" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the simulation: </span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> build_tbhiv_sim()</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="4">
-<pre><code>Sim(n=1000; 1980.01.01—2035.12.31; networks=randomnet; diseases=tb, hiv; connectors=tb_hiv_connector; interventions=hivinterventions)</code></pre>
+<section id="running-the-simulation" class="level3">
+<h3 class="anchored" data-anchor-id="running-the-simulation">Running the simulation</h3>
+<div id="8e5d8ba9" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> make_sim()</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>Sim(n=100000; years(1980)—years(2035); diseases=tb, hiv; connectors=hiv_acute_latent_asy, hiv_acute_latent_non, hiv_latent_latent_asy, hiv_latent_latent_non, hiv_aids_latent_asy, hiv_aids_latent_non; interventions=art)</code></pre>
 </div>
 </div>
 </section>
-<section id="plot-the-results" class="level2">
-<h2 class="anchored" data-anchor-id="plot-the-results">Plot the results</h2>
-<div id="b4187115" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Figure(1152x864)</code></pre>
-</div>
+<section id="plotting-the-results" class="level3">
+<h3 class="anchored" data-anchor-id="plotting-the-results">Plotting the results</h3>
+<p><code>sim.plot()</code> shows the main TB results; the rise in active TB after 1990 is the effect of HIV:</p>
+<div id="60039640" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tbhiv_comorbidity_files/figure-html/cell-6-output-2.png" width="1310" height="854" class="figure-img"></p>
+<p><img src="tbhiv_comorbidity_files/figure-html/cell-5-output-1.png" width="758" height="566" class="figure-img"></p>
 </figure>
 </div>
+</div>
+</div>
+<p>The HIV results are in <code>sim.results.hiv</code>, e.g.&nbsp;the number of people with HIV and HIV prevalence:</p>
+<div id="71190f51" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim.plot(key<span class="op">=</span>[<span class="st">'hiv_infected'</span>, <span class="st">'hiv_hiv_prevalence'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tbhiv_comorbidity_files/figure-html/cell-6-output-1.png" width="758" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The number of people with HIV off ART and on it is <code>infected</code> split by the dimension <code>art</code>:</p>
+<div id="022948aa" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>on_art <span class="op">=</span> sim.results.hiv.infected.by(<span class="st">'art'</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>on_art.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tbhiv_comorbidity_files/figure-html/cell-7-output-1.png" width="592" height="461" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="f8440b71" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> sim.results</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'HIV prevalence at the end: </span><span class="sc">{</span>res<span class="sc">.</span>hiv<span class="sc">.</span>hiv_prevalence[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1%}</span><span class="ss">'</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Share of people with HIV on ART at the end: </span><span class="sc">{</span>on_art<span class="sc">.</span>values[<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]<span class="op">/</span>res<span class="sc">.</span>hiv<span class="sc">.</span>infected[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1%}</span><span class="ss">'</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Active TB prevalence at the end: </span><span class="sc">{</span>res<span class="sc">.</span>tb<span class="sc">.</span>prevalence_active[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2%}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>HIV prevalence at the end: 24.7%
+Share of people with HIV on ART at the end: 70.2%
+Active TB prevalence at the end: 1.13%</code></pre>
 </div>
 </div>
 
@@ -827,15 +741,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -914,7 +863,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -923,8 +873,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -938,6 +949,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1100,44 +1112,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1236,15 +1258,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../tutorials/run_tbhiv_scens.html" class="pagination-link" aria-label="Running TB HIV scenarios">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Running TB HIV scenarios</span>
+      <a href="../tutorials/run_tbhiv_scens.html" class="pagination-link" aria-label="Running TB-HIV scenarios">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Running TB-HIV scenarios</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../tutorials/malnutrition_tutorial.html" class="pagination-link" aria-label="Malnutrition Tutorial">
-        <span class="nav-page-text">Malnutrition Tutorial</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../tutorials/malnutrition_tutorial.html" class="pagination-link" aria-label="Malnutrition tutorial">
+        <span class="nav-page-text">Malnutrition tutorial</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1255,7 +1280,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v0.10.4 (2026-11-01).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

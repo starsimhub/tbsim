@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -71,23 +71,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../api/resistance.analyzers.html" rel="next">
+<link href="../api/compartmental.lshtm_ode.html" rel="next">
 <link href="../api/comorbidities.hiv.html" rel="prev">
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8056550ce4ceaee692419e17cc70b6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/tbsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -330,17 +338,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/comorbidities.hiv.html"><strong>Comorbidities</strong></a></li><li class="breadcrumb-item"><a href="../api/comorbidities.malnutrition.html">malnutrition</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/comorbidities.hiv.html"><strong>Comorbidities</strong></a></li><li class="breadcrumb-item"><a href="../api/comorbidities.malnutrition.html">malnutrition</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -348,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -365,13 +374,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Core</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Core</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/sim.html" class="sidebar-item-text sidebar-link">
@@ -382,6 +388,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="../api/tb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">tb</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/resistance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">resistance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">models</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -406,72 +424,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Interventions</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>Interventions</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/interventions.bcg.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">bcg</span></a>
+  <a href="../api/interventions.care.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">care</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../api/interventions.beta.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">beta</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/interventions.diagnostics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">diagnostics</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/interventions.health_seeking.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">health_seeking</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/interventions.interventions.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">interventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/interventions.products.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">products</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/interventions.tpt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">tpt</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/interventions.treatments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">treatments</span></a>
+  <a href="../api/interventions.prevention.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">prevention</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Comorbidities</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label"><strong>Comorbidities</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/comorbidities.hiv.html" class="sidebar-item-text sidebar-link">
@@ -488,64 +464,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Resistance</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label"><strong>Compartmental</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/resistance.analyzers.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">analyzers</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/resistance.dst.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">dst</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/resistance.strains.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">strains</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/resistance.tb_resistant.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">tb_resistant</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/resistance.tpt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">tpt</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../api/resistance.treatments.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">treatments</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Compartmental</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../api/compartmental.lshtm_ode.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">lshtm_ode</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../api/compartmental.two_strain_ode.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">two_strain_ode</span></a>
   </div>
 </li>
       </ul>
@@ -556,7 +488,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -568,38 +500,33 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#parameters" id="toc-parameters" class="nav-link" data-scroll-target="#parameters">Parameters</a></li>
   <li><a href="#states" id="toc-states" class="nav-link" data-scroll-target="#states">States</a></li>
-  <li><a href="#example" id="toc-example" class="nav-link" data-scroll-target="#example">Example</a></li>
   <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">Methods</a>
   <ul class="collapse">
   <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.dweight_scale" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.dweight_scale" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.dweight_scale">dweight_scale</a></li>
   <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.height" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.height" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.height">height</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.init_results" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.init_results" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.init_results">init_results</a></li>
   <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.lms" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.lms" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.lms">lms</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.set_initial_states" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.set_initial_states" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.set_initial_states">set_initial_states</a></li>
   <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.step" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.step" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.step">step</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.update_results" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.update_results" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.update_results">update_results</a></li>
   <li><a href="#tbsim.comorbidities.malnutrition.Malnutrition.weight" id="toc-tbsim.comorbidities.malnutrition.Malnutrition.weight" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.Malnutrition.weight">weight</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector" id="toc-tbsim.comorbidities.malnutrition.TB_Nutrition_Connector" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector">TB_Nutrition_Connector</a>
+  </ul></li>
+  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions">Functions</a>
+  <ul>
+  <li><a href="#tbsim.comorbidities.malnutrition.compute_relsus" id="toc-tbsim.comorbidities.malnutrition.compute_relsus" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.compute_relsus">compute_relsus</a></li>
+  <li><a href="#tbsim.comorbidities.malnutrition.lonnroth_bmi_rr" id="toc-tbsim.comorbidities.malnutrition.lonnroth_bmi_rr" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.lonnroth_bmi_rr">lonnroth_bmi_rr</a></li>
+  <li><a href="#tbsim.comorbidities.malnutrition.nutrition_effects" id="toc-tbsim.comorbidities.malnutrition.nutrition_effects" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.nutrition_effects">nutrition_effects</a>
   <ul class="collapse">
   <li><a href="#parameters-2" id="toc-parameters-2" class="nav-link" data-scroll-target="#parameters-2">Parameters</a></li>
-  <li><a href="#methods-1" id="toc-methods-1" class="nav-link" data-scroll-target="#methods-1">Methods</a>
-  <ul class="collapse">
-  <li><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus" id="toc-tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus">compute_relsus</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr" id="toc-tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr">lonnroth_bmi_rr</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr" id="toc-tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr">ones_rr</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.step" id="toc-tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.step" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.step">step</a></li>
-  <li><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr" id="toc-tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr">supplementation_rr</a></li>
   </ul></li>
-  </ul></li>
+  <li><a href="#tbsim.comorbidities.malnutrition.ones_rr" id="toc-tbsim.comorbidities.malnutrition.ones_rr" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.ones_rr">ones_rr</a></li>
+  <li><a href="#tbsim.comorbidities.malnutrition.supplementation_rr" id="toc-tbsim.comorbidities.malnutrition.supplementation_rr" class="nav-link" data-scroll-target="#tbsim.comorbidities.malnutrition.supplementation_rr">supplementation_rr</a></li>
   </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/comorbidities.hiv.html"><strong>Comorbidities</strong></a></li><li class="breadcrumb-item"><a href="../api/comorbidities.malnutrition.html">malnutrition</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../api/comorbidities.hiv.html"><strong>Comorbidities</strong></a></li><li class="breadcrumb-item"><a href="../api/comorbidities.malnutrition.html">malnutrition</a></li></ol></nav></header>
 
 
 
@@ -621,20 +548,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><a href="#tbsim.comorbidities.malnutrition.Malnutrition">Malnutrition</a></td>
-<td>Malnutrition disease model for tuberculosis simulation studies.</td>
-</tr>
-<tr class="even">
-<td><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector">TB_Nutrition_Connector</a></td>
-<td>Connector between TB and Malnutrition disease models.</td>
+<td>Malnutrition: each person’s weight and height, and their micronutrient status (written as code, so agents only)</td>
 </tr>
 </tbody>
 </table>
 <section id="tbsim.comorbidities.malnutrition.Malnutrition" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition">Malnutrition</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition(pars<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Malnutrition disease model for tuberculosis simulation studies.</p>
-<p>Tracks anthropometric measurements (weight, height) using the LMS (Lambda-Mu-Sigma) method and simulates effects of nutritional interventions on growth and development.</p>
-<p>Uses Cole’s LMS method for growth reference curves and implements random walk processes for weight percentile evolution.</p>
+<p>Malnutrition: each person’s weight and height, and their micronutrient status (written as code, so agents only)</p>
+<p>Tracks anthropometric measurements (weight, height) using Cole’s LMS (Lambda-Mu-Sigma) method for growth reference curves, with a random walk in each person’s weight percentile. Its effects on TB are modifiers: see <code>tbsim.nutrition_effects()</code>.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
 <table class="caption-top table">
@@ -648,15 +570,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td>pars</td>
-<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
-<td>Parameter overrides (‘beta’, ‘init_prev’)</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+<td>weight_sd</td>
+<td><a href="https://docs.python.org/3/builtins/functions.html#float">float</a></td>
+<td>SD of the yearly change in weight percentile (the random walk’s step is <code>weight_sd*sqrt(dt)</code>, with <code>dt</code> in years)</td>
+<td><em>required</em></td>
 </tr>
 <tr class="even">
-<td>**kwargs</td>
-<td></td>
-<td>Additional keyword arguments passed to ss.Disease</td>
+<td>kwargs</td>
+<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
+<td>passed to <a href="https://docs.starsim.org/api/diseases.html#starsim.diseases.Disease" title="0"><code>ss.Disease</code></a>, e.g.&nbsp;<code>name=</code></td>
 <td><code>{}</code></td>
 </tr>
 </tbody>
@@ -665,19 +587,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="states" class="level4 doc-section doc-section-states">
 <h4 class="doc-section doc-section-states anchored" data-anchor-id="states">States</h4>
 <p>receiving_macro (bool): Whether individual receives macronutrient supplementation receiving_micro (bool): Whether individual receives micronutrient supplementation height_percentile (float): Height percentile (0-1), assumed constant weight_percentile (float): Weight percentile (0-1), evolves over time micro (float): Micronutrient status z-score, evolves over time</p>
-</section>
-<section id="example" class="level4 doc-section doc-section-example">
-<h4 class="doc-section doc-section-example anchored" data-anchor-id="example">Example</h4>
-<p>::</p>
-<pre><code>import starsim as ss
-import tbsim
-from tbsim.comorbidities.malnutrition import Malnutrition, TB_Nutrition_Connector
-
-tb   = tbsim.TB(name='tb')
-mn   = Malnutrition(name='malnutrition')
-conn = TB_Nutrition_Connector()
-sim  = ss.Sim(diseases=[tb, mn], connectors=conn,
-              pars=dict(start='2000', stop='2020'))
+<p>Example::</p>
+<pre><code>tb = tbsim.TB()
+effects = tbsim.nutrition_effects(tb, rr_activation=tbsim.lonnroth_bmi_rr)
+sim = ss.Sim(tb, diseases=tbsim.Malnutrition(), connectors=effects, solver='abm')
 sim.run()</code></pre>
 <p><strong>References:</strong> - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10876842/ - https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9971264/</p>
 </section>
@@ -693,33 +606,21 @@ sim.run()</code></pre>
 <tbody>
 <tr class="odd">
 <td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.dweight_scale">dweight_scale</a></td>
-<td>Scale parameter for weight change distribution: 0.01 * time_index.</td>
+<td>Scale parameter for weight change distribution: a random walk, so the SD grows with the square root of the step</td>
 </tr>
 <tr class="even">
 <td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.height">height</a></td>
 <td>Calculate height (cm) from height percentiles using LMS method.</td>
 </tr>
 <tr class="odd">
-<td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.init_results">init_results</a></td>
-<td>Initialize results tracking.</td>
-</tr>
-<tr class="even">
 <td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.lms">lms</a></td>
 <td>Calculate anthropometric measurements using the LMS method.</td>
-</tr>
-<tr class="odd">
-<td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.set_initial_states">set_initial_states</a></td>
-<td>Set initial state values (placeholder for future correlated weight/height).</td>
 </tr>
 <tr class="even">
 <td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.step">step</a></td>
 <td>Update weight percentiles via random walk each time step.</td>
 </tr>
 <tr class="odd">
-<td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.update_results">update_results</a></td>
-<td>Record proportion of individuals alive at this time step.</td>
-</tr>
-<tr class="even">
 <td><a href="#tbsim.comorbidities.malnutrition.Malnutrition.weight">weight</a></td>
 <td>Calculate weight (kg) from weight percentiles using LMS method.</td>
 </tr>
@@ -728,25 +629,20 @@ sim.run()</code></pre>
 <section id="tbsim.comorbidities.malnutrition.Malnutrition.dweight_scale" class="level5">
 <h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.dweight_scale">dweight_scale</h5>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.dweight_scale(sim, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Scale parameter for weight change distribution: 0.01 * time_index.</p>
+<p>Scale parameter for weight change distribution: a random walk, so the SD grows with the square root of the step</p>
 </section>
 <section id="tbsim.comorbidities.malnutrition.Malnutrition.height" class="level5">
 <h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.height">height</h5>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.height(uids<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calculate height (cm) from height percentiles using LMS method.</p>
 </section>
-<section id="tbsim.comorbidities.malnutrition.Malnutrition.init_results" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.init_results">init_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.init_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Initialize results tracking.</p>
-</section>
 <section id="tbsim.comorbidities.malnutrition.Malnutrition.lms" class="level5">
 <h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.lms">lms</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.lms(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    percentile,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    uids<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    metric<span class="op">=</span><span class="st">'Weight'</span>,</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.lms(</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    percentile,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    uids<span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    metric<span class="op">=</span><span class="st">'Weight'</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calculate anthropometric measurements using the LMS method.</p>
 <p>Converts percentiles to actual measurements (weight/height) using age- and sex-specific LMS parameters interpolated from reference data.</p>
 <section id="parameters-1" class="level6 doc-section doc-section-parameters">
@@ -807,33 +703,79 @@ sim.run()</code></pre>
 </table>
 </section>
 </section>
-<section id="tbsim.comorbidities.malnutrition.Malnutrition.set_initial_states" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.set_initial_states">set_initial_states</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.set_initial_states(sim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Set initial state values (placeholder for future correlated weight/height).</p>
-</section>
 <section id="tbsim.comorbidities.malnutrition.Malnutrition.step" class="level5">
 <h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Update weight percentiles via random walk each time step.</p>
-</section>
-<section id="tbsim.comorbidities.malnutrition.Malnutrition.update_results" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.update_results">update_results</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.update_results()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Record proportion of individuals alive at this time step.</p>
 </section>
 <section id="tbsim.comorbidities.malnutrition.Malnutrition.weight" class="level5">
 <h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.Malnutrition.weight">weight</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.weight(uids<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.Malnutrition.weight(uids<span class="op">=</span><span class="va">None</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Calculate weight (kg) from weight percentiles using LMS method.</p>
 </section>
 </section>
 </section>
-<section id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector" class="level3">
-<h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector">TB_Nutrition_Connector</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.TB_Nutrition_Connector(pars<span class="op">=</span><span class="va">None</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Connector between TB and Malnutrition disease models.</p>
-<p>Modifies TB transition rates based on nutritional status: - Activation risk ratio: how malnutrition affects latent-to-active TB - Clearance risk ratio: how malnutrition affects TB recovery - Relative susceptibility: how malnutrition affects new TB infection risk</p>
+</section>
+<section id="functions" class="level2">
+<h2 class="anchored" data-anchor-id="functions">Functions</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#tbsim.comorbidities.malnutrition.compute_relsus">compute_relsus</a></td>
+<td>Relative susceptibility: 2 if micronutrient status is below 0.2, else 1</td>
+</tr>
+<tr class="even">
+<td><a href="#tbsim.comorbidities.malnutrition.lonnroth_bmi_rr">lonnroth_bmi_rr</a></td>
+<td>Sigmoid BMI-based risk ratio, following the log-linear relationship of Lonnroth et al.</td>
+</tr>
+<tr class="odd">
+<td><a href="#tbsim.comorbidities.malnutrition.nutrition_effects">nutrition_effects</a></td>
+<td>The effects of nutrition on TB, as modifiers (pass them to the sim as <code>connectors</code>; agents only)</td>
+</tr>
+<tr class="even">
+<td><a href="#tbsim.comorbidities.malnutrition.ones_rr">ones_rr</a></td>
+<td>Neutral risk ratios (no effect)</td>
+</tr>
+<tr class="odd">
+<td><a href="#tbsim.comorbidities.malnutrition.supplementation_rr">supplementation_rr</a></td>
+<td>Risk ratio from supplementation: <code>rate_ratio</code> for those receiving both macro- and micronutrients, else 1</td>
+</tr>
+</tbody>
+</table>
+<section id="tbsim.comorbidities.malnutrition.compute_relsus" class="level3">
+<h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.compute_relsus">compute_relsus</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.compute_relsus(tb, mn, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Relative susceptibility: 2 if micronutrient status is below 0.2, else 1</p>
+</section>
+<section id="tbsim.comorbidities.malnutrition.lonnroth_bmi_rr" class="level3">
+<h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.lonnroth_bmi_rr">lonnroth_bmi_rr</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.lonnroth_bmi_rr(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    mn,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    uids,</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    scale<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    slope<span class="op">=</span><span class="dv">3</span>,</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    bmi50<span class="op">=</span><span class="dv">25</span>,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Sigmoid BMI-based risk ratio, following the log-linear relationship of Lonnroth et al.</p>
+</section>
+<section id="tbsim.comorbidities.malnutrition.nutrition_effects" class="level3">
+<h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.nutrition_effects">nutrition_effects</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.nutrition_effects(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    rr_activation<span class="op">=</span>ones_rr,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    rr_clearance<span class="op">=</span>ones_rr,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    rel_sus<span class="op">=</span>compute_relsus,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    malnutrition<span class="op">=</span><span class="st">'malnutrition'</span>,</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The effects of nutrition on TB, as modifiers (pass them to the sim as <code>connectors</code>; agents only)</p>
+<p>Each effect is a function <code>(tb, mn, uids) -&gt; one value per agent</code>, e.g.&nbsp;<code>lonnroth_bmi_rr</code> or <code>supplementation_rr</code>.</p>
 <section id="parameters-2" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
 <table class="caption-top table">
@@ -847,92 +789,53 @@ sim.run()</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>pars</td>
-<td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
-<td>Override functions for ‘rr_activation_func’, ‘rr_clearance_func’, ‘relsus_func’</td>
-<td><a href="https://docs.python.org/3/builtins/constants.html#None" title="1"><code>None</code></a></td>
+<td>tb</td>
+<td><a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a></td>
+<td>the TB model</td>
+<td><em>required</em></td>
 </tr>
 <tr class="even">
-<td>**kwargs</td>
-<td></td>
-<td>Additional keyword arguments passed to ss.Connector</td>
-<td><code>{}</code></td>
+<td>rr_activation</td>
+<td><code>func</code></td>
+<td>the multiplier on progression from latent infection to active TB</td>
+<td><code>ones_rr</code></td>
+</tr>
+<tr class="odd">
+<td>rr_clearance</td>
+<td><code>func</code></td>
+<td>the multiplier on recovery from non-infectious TB</td>
+<td><code>ones_rr</code></td>
+</tr>
+<tr class="even">
+<td>rel_sus</td>
+<td><code>func</code></td>
+<td>the multiplier on susceptibility to infection</td>
+<td><code>compute_relsus</code></td>
+</tr>
+<tr class="odd">
+<td>malnutrition</td>
+<td><a href="https://docs.python.org/3/builtins/stdtypes.html#str">str</a></td>
+<td>the name of the malnutrition module</td>
+<td><code>'malnutrition'</code></td>
 </tr>
 </tbody>
 </table>
+<p>Example::</p>
+<pre><code>tb = tbsim.TB()
+sim = ss.Sim(tb, diseases=tbsim.Malnutrition(), connectors=tbsim.nutrition_effects(tb, rr_activation=tbsim.lonnroth_bmi_rr), solver='abm')</code></pre>
 </section>
-<section id="methods-1" class="level4">
-<h4 class="anchored" data-anchor-id="methods-1">Methods</h4>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Name</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus">compute_relsus</a></td>
-<td>Relative susceptibility: 2x if micronutrient status &lt; 0.2, else 1x.</td>
-</tr>
-<tr class="even">
-<td><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr">lonnroth_bmi_rr</a></td>
-<td>Sigmoid BMI-based risk ratio following Lonnroth et al.&nbsp;log-linear relationship.</td>
-</tr>
-<tr class="odd">
-<td><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr">ones_rr</a></td>
-<td>Neutral risk ratios (all ones, no effect).</td>
-</tr>
-<tr class="even">
-<td><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.step">step</a></td>
-<td>Apply nutritional effects to TB transition rates each time step.</td>
-</tr>
-<tr class="odd">
-<td><a href="#tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr">supplementation_rr</a></td>
-<td>Risk ratio based on supplementation: rate_ratio for those receiving both macro+micro, else 1.</td>
-</tr>
-</tbody>
-</table>
-<section id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus">compute_relsus</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.TB_Nutrition_Connector.compute_relsus(tb, mn, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Relative susceptibility: 2x if micronutrient status &lt; 0.2, else 1x.</p>
 </section>
-<section id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr">lonnroth_bmi_rr</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.TB_Nutrition_Connector.lonnroth_bmi_rr(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    mn,</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    uids,</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    scale<span class="op">=</span><span class="dv">2</span>,</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    slope<span class="op">=</span><span class="dv">3</span>,</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    bmi50<span class="op">=</span><span class="dv">25</span>,</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Sigmoid BMI-based risk ratio following Lonnroth et al.&nbsp;log-linear relationship.</p>
+<section id="tbsim.comorbidities.malnutrition.ones_rr" class="level3">
+<h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.ones_rr">ones_rr</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.ones_rr(tb, mn, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Neutral risk ratios (no effect)</p>
 </section>
-<section id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr">ones_rr</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.TB_Nutrition_Connector.ones_rr(tb, mn, uids)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Neutral risk ratios (all ones, no effect).</p>
-</section>
-<section id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.step" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.step">step</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.TB_Nutrition_Connector.step()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Apply nutritional effects to TB transition rates each time step.</p>
-</section>
-<section id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr" class="level5">
-<h5 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr">supplementation_rr</h5>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.TB_Nutrition_Connector.supplementation_rr(</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    mn,</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    uids,</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    rate_ratio<span class="op">=</span><span class="fl">0.5</span>,</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Risk ratio based on supplementation: rate_ratio for those receiving both macro+micro, else 1.</p>
+<section id="tbsim.comorbidities.malnutrition.supplementation_rr" class="level3">
+<h3 class="anchored" data-anchor-id="tbsim.comorbidities.malnutrition.supplementation_rr">supplementation_rr</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>comorbidities.malnutrition.supplementation_rr(tb, mn, uids, rate_ratio<span class="op">=</span><span class="fl">0.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Risk ratio from supplementation: <code>rate_ratio</code> for those receiving both macro- and micronutrients, else 1</p>
 
 
-</section>
-</section>
 </section>
 </section>
 </section>
@@ -942,15 +845,50 @@ sim.run()</code></pre>
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1029,7 +967,8 @@ sim.run()</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1038,8 +977,69 @@ sim.run()</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1053,6 +1053,7 @@ sim.run()</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1215,44 +1216,54 @@ sim.run()</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1351,15 +1362,18 @@ sim.run()</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../api/comorbidities.hiv.html" class="pagination-link" aria-label="hiv">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">hiv</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../api/resistance.analyzers.html" class="pagination-link" aria-label="analyzers">
-        <span class="nav-page-text">analyzers</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../api/compartmental.lshtm_ode.html" class="pagination-link" aria-label="lshtm_ode">
+        <span class="nav-page-text">lshtm_ode</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1370,7 +1384,7 @@ sim.run()</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v0.10.4 (2026-11-01).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

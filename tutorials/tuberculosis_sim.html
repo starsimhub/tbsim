@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8056550ce4ceaee692419e17cc70b6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/tbsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -330,17 +338,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tuberculosis_sim.html">How to create a TB simulation</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tuberculosis_sim.html">How to create a TB simulation</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -348,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -377,13 +386,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -399,31 +405,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tb_interventions_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TB Interventions Tutorial</span></a>
+ <span class="menu-text">TB interventions tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/run_tbhiv_scens.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Running TB HIV scenarios</span></a>
+ <span class="menu-text">Running TB-HIV scenarios</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tbhiv_comorbidity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">HIV Comorbidity in TBSim</span></a>
+ <span class="menu-text">HIV comorbidity in TBsim</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/malnutrition_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Malnutrition Tutorial</span></a>
+ <span class="menu-text">Malnutrition tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/comprehensive_analyzer_plots_example.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comprehensive Analyzer Plots Example</span></a>
+ <span class="menu-text">Dwell-time analyzer plots</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -436,13 +442,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -493,41 +496,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#high-level-steps" id="toc-high-level-steps" class="nav-link active" data-scroll-target="#high-level-steps">High level steps</a></li>
+  <li><a href="#high-level-steps" id="toc-high-level-steps" class="nav-link active" data-scroll-target="#high-level-steps">High-level steps</a></li>
   <li><a href="#packages" id="toc-packages" class="nav-link" data-scroll-target="#packages">Packages</a></li>
-  <li><a href="#building-the-simulation" id="toc-building-the-simulation" class="nav-link" data-scroll-target="#building-the-simulation">Building the simulation</a>
+  <li><a href="#the-simplest-simulation" id="toc-the-simplest-simulation" class="nav-link" data-scroll-target="#the-simplest-simulation">The simplest simulation</a></li>
+  <li><a href="#the-tb-model" id="toc-the-tb-model" class="nav-link" data-scroll-target="#the-tb-model">The TB model</a></li>
+  <li><a href="#building-an-agent-based-simulation" id="toc-building-an-agent-based-simulation" class="nav-link" data-scroll-target="#building-an-agent-based-simulation">Building an agent-based simulation</a>
   <ul>
-  <li><a href="#people" id="toc-people" class="nav-link" data-scroll-target="#people">People:</a></li>
-  <li><a href="#tb-disease" id="toc-tb-disease" class="nav-link" data-scroll-target="#tb-disease">TB Disease</a></li>
-  <li><a href="#network" id="toc-network" class="nav-link" data-scroll-target="#network">Network</a></li>
-  <li><a href="#demographics" id="toc-demographics" class="nav-link" data-scroll-target="#demographics">Demographics</a></li>
-  <li><a href="#simulation-parameters-and-initialization" id="toc-simulation-parameters-and-initialization" class="nav-link" data-scroll-target="#simulation-parameters-and-initialization">Simulation Parameters and Initialization</a></li>
-  <li><a href="#run-the-simulation" id="toc-run-the-simulation" class="nav-link" data-scroll-target="#run-the-simulation">Run the Simulation</a></li>
+  <li><a href="#run-the-simulation" id="toc-run-the-simulation" class="nav-link" data-scroll-target="#run-the-simulation">Run the simulation</a></li>
   </ul></li>
-  <li><a href="#analyzing-the-results" id="toc-analyzing-the-results" class="nav-link" data-scroll-target="#analyzing-the-results">Analyzing The Results</a>
+  <li><a href="#analyzing-the-results" id="toc-analyzing-the-results" class="nav-link" data-scroll-target="#analyzing-the-results">Analyzing the results</a></li>
+  <li><a href="#plotting" id="toc-plotting" class="nav-link" data-scroll-target="#plotting">Plotting</a>
   <ul>
-  <li><a href="#using-tbsim-plots" id="toc-using-tbsim-plots" class="nav-link" data-scroll-target="#using-tbsim-plots">Using TBSim plots:</a></li>
+  <li><a href="#using-starsim" id="toc-using-starsim" class="nav-link" data-scroll-target="#using-starsim">Using Starsim</a></li>
+  <li><a href="#using-tbsim" id="toc-using-tbsim" class="nav-link" data-scroll-target="#using-tbsim">Using TBsim</a></li>
   <li><a href="#using-your-own-function" id="toc-using-your-own-function" class="nav-link" data-scroll-target="#using-your-own-function">Using your own function</a></li>
   </ul></li>
-  <li><a href="#additional-information" id="toc-additional-information" class="nav-link" data-scroll-target="#additional-information">Additional Information</a>
+  <li><a href="#additional-information" id="toc-additional-information" class="nav-link" data-scroll-target="#additional-information">Additional information</a>
   <ul>
-  <li><a href="#current-tb-model-features" id="toc-current-tb-model-features" class="nav-link" data-scroll-target="#current-tb-model-features">Current TB Model Features</a></li>
-  <li><a href="#time-varying-front-loaded-progression" id="toc-time-varying-front-loaded-progression" class="nav-link" data-scroll-target="#time-varying-front-loaded-progression">Time-varying (front-loaded) progression</a></li>
-  <li><a href="#reinfection-of-latent-agents" id="toc-reinfection-of-latent-agents" class="nav-link" data-scroll-target="#reinfection-of-latent-agents">Reinfection of latent agents</a></li>
-  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps</a></li>
+  <li><a href="#front-loaded-progression" id="toc-front-loaded-progression" class="nav-link" data-scroll-target="#front-loaded-progression">Front-loaded progression</a></li>
+  <li><a href="#reinfection" id="toc-reinfection" class="nav-link" data-scroll-target="#reinfection">Reinfection</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tuberculosis_sim.html">How to create a TB simulation</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tuberculosis_sim.html">How to create a TB simulation</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">How to create a TB simulation</h1>
 </div>
@@ -547,235 +548,204 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <section id="high-level-steps" class="level2">
-<h2 class="anchored" data-anchor-id="high-level-steps">High level steps</h2>
-<p>Following Starsim’s <a href="https://docs.starsim.org/tutorials/t1_intro.html">Getting Started tutorial</a>, we will proceed with the most common tasks for modeling infectious diseases, in our case, TB:</p>
+<h2 class="anchored" data-anchor-id="high-level-steps">High-level steps</h2>
+<p>Following Starsim’s <a href="https://docs.starsim.org/tutorials/t1_intro.html">getting started tutorial</a>, we will go through the most common tasks for modeling an infectious disease, in our case TB:</p>
 <ol type="1">
-<li>Defining parameters (Building the simulation):</li>
-<li>Running a simulation</li>
-<li>Plotting results</li>
+<li>Defining the simulation (the disease, the population, and how people mix)</li>
+<li>Running the simulation</li>
+<li>Plotting the results</li>
 </ol>
-<p>This notebook demonstrates how to create and run simulations for tuberculosis (TB) using the <code>tbsim</code> and <code>starsim</code> libraries. The simulations will model the spread and impact of TB over time on a population.</p>
+<p>This notebook shows how to create and run TB simulations with <code>tbsim</code> and <code>starsim</code>. <code>tbsim</code> provides the TB model and TB-specific tools; everything else (the simulation, networks, demographics, results, and plotting) comes from Starsim.</p>
 </section>
 <section id="packages" class="level2">
 <h2 class="anchored" data-anchor-id="packages">Packages</h2>
-<p>The code in this section imports the <code>starsim</code> package, which provides the capabilities to create and run simulations. Note that while <code>tbsim</code> enables some functionality, the full capabilities are provided by <code>starsim</code>.</p>
-<div id="6c6a3efe" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Import necessary libraries</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="87af7db5" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="building-the-simulation" class="level2">
-<h2 class="anchored" data-anchor-id="building-the-simulation">Building the simulation</h2>
-<p>In this case, in order to make our code reusable we will encapsulate all our preparation steps in the following function, <code>make_tb</code>. This function puts together all what is needed for a simulation to run and returns a <b style="color: gold; "> simulation object</b> with a tuberculosis disease, methods, etc., and with user specified parameters. NOTE: Default values are generally specified as part of the <strong>init</strong> method for each class, i.e.&nbsp;people, network, tb, etc.).</p>
-<section id="people" class="level3">
-<h3 class="anchored" data-anchor-id="people">People:</h3>
-<ul>
-<li>Creates a population of 1,000 agents using the People class from the starsim (aliased as ss) library.</li>
-</ul>
-</section>
-<section id="tb-disease" class="level3">
-<h3 class="anchored" data-anchor-id="tb-disease">TB Disease</h3>
-<ul>
-<li>Defines the disease parameters for TB:
-<ul>
-<li>beta: Transmission rate (default: 0.025 per year using ss.peryear()).</li>
-<li>init_prev: Initial prevalence of TB (default: 10% using ss.bernoulli()).</li>
-</ul></li>
-<li>Initializes the TB model with these parameters using the tbsim library.</li>
-<li>The TB class includes comprehensive disease progression with multiple states: latent (slow/fast), active (pre-symptomatic, smear positive/negative, extra-pulmonary), and treatment effects.</li>
-</ul>
-</section>
-<section id="network" class="level3">
-<h3 class="anchored" data-anchor-id="network">Network</h3>
-<ul>
-<li>Defines the network parameters:
-<ul>
-<li>n_contacts: Number of contacts per agent, following a Poisson distribution with a mean (lambda) of 5.</li>
-<li>dur: Duration of contact (0 means end after one timestep).</li>
-</ul></li>
-<li>Initializes a random network with these parameters.</li>
-</ul>
-</section>
-<section id="demographics" class="level3">
-<h3 class="anchored" data-anchor-id="demographics">Demographics</h3>
-<p>The demographics section sets up two demographic processes for the simulation: pregnancy and death rates. These, define and incorporate key demographic events into the simulation model:</p>
-<ul>
-<li><strong>Pregnancy</strong>: Adds new agents to the population at a rate of 25 per 1,000 people. (TODO: Verify if this is done every time every step or if this is a one time event at set_prognoses)</li>
-<li><strong>Deaths</strong>: Removes agents from the population at a rate of 10 per 1,000 people. (same question as above)</li>
-</ul>
-<p>This setup ensures the simulation realistically accounts for population changes over time due to births and deaths.</p>
-</section>
-<section id="simulation-parameters-and-initialization" class="level3">
-<h3 class="anchored" data-anchor-id="simulation-parameters-and-initialization">Simulation Parameters and Initialization</h3>
-<p>This part of the code defines the parameters for the simulation and initializes it using these parameters:</p>
-<ol type="1">
-<li><strong>Defining Simulation Parameters</strong>:
-<ul>
-<li><strong><code>dt = ss.days(7)</code></strong>: This defines the time step (<code>dt</code>) for the simulation. Here, <code>ss.days(7)</code> represents a weekly time step, so the simulation progresses in weekly increments.</li>
-<li><strong><code>start = ss.date(1990,1,1)</code></strong>: This sets the starting date of the simulation to January 1, 1990.</li>
-<li><strong><code>stop = ss.date(2020,1,1)</code></strong>: This sets the ending date of the simulation to January 1, 2020.</li>
-</ul></li>
-<li><strong>Initializing the Simulation</strong>:
-<ul>
-<li><strong><a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a></strong>: This is a convenience subclass of <code>starsim</code>’s <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a>, used to create a simulation object (it adds TB-specific conveniences such as <code>sim.get_tb()</code>).</li>
-<li><strong>Parameters</strong>:
-<ul>
-<li><strong><code>people=pop</code></strong>: Specifies the population object created earlier.</li>
-<li><strong><code>networks=net</code></strong>: Specifies the network object that describes how agents are connected.</li>
-<li><strong><code>diseases=tb</code></strong>: Specifies the TB disease model initialized earlier.</li>
-<li><strong><code>pars=sim_pars</code></strong>: Passes the simulation parameters defined above.</li>
-<li><strong><code>demographics=dems</code></strong>: Specifies the list of demographic events (pregnancy and death rates).</li>
-</ul></li>
-</ul></li>
-<li><strong>Setting Verbosity</strong>:
-<ul>
-<li>This line adjusts how frequently the simulation prints its status updates.</li>
-<li><strong><code>sim.pars.verbose = 0</code></strong>: This sets the verbosity to 0, which means no status updates will be printed during the simulation run.</li>
-</ul></li>
-<li><strong>Returning the Simulation Object</strong>:
-<ul>
-<li>This returns the initialized simulation object so that it can be run or further interacted with outside of the <code>make_tb</code> function.</li>
-</ul></li>
-</ol>
-<div id="6718ab75" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define the function to create a tuberculosis simulation</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_tb():</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --------------- People ----------</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    initial_population_size <span class="op">=</span> <span class="dv">1000</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    pop <span class="op">=</span> ss.People(n_agents<span class="op">=</span>initial_population_size)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --------------- TB disease --------</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Using current default parameters from TB class</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    tb_pars <span class="op">=</span> <span class="bu">dict</span>(  <span class="co"># Disease parameters</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        beta <span class="op">=</span> ss.peryear(<span class="fl">0.025</span>),  <span class="co"># Updated to match current default</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        init_prev <span class="op">=</span> ss.bernoulli(<span class="fl">0.10</span>),  <span class="co"># 10% initial prevalence</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(tb_pars) <span class="co"># Initialize</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --------------- Network ---------</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    net_pars <span class="op">=</span> <span class="bu">dict</span>(    <span class="co"># Network parameters</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        n_contacts<span class="op">=</span>ss.poisson(lam<span class="op">=</span><span class="dv">5</span>),</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>        dur <span class="op">=</span> <span class="dv">0</span>, <span class="co"># End after one timestep</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> ss.RandomNet(net_pars)  <span class="co"># Initialize a random network</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --------------- Demographics --------</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    dems <span class="op">=</span> [</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>        ss.Pregnancy(pars<span class="op">=</span><span class="bu">dict</span>(fertility_rate<span class="op">=</span><span class="dv">25</span>)), <span class="co"># Per 1,000 people</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        ss.Deaths(pars<span class="op">=</span><span class="bu">dict</span>(death_rate<span class="op">=</span><span class="dv">10</span>)), <span class="co"># Per 1,000 people</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    ]</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># --------------- simulation -------</span></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    sim_pars<span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        dt <span class="op">=</span> ss.days(<span class="dv">7</span>),</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> ss.date(<span class="dv">1990</span>,<span class="dv">1</span>,<span class="dv">1</span>),</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> ss.date(<span class="dv">2020</span>,<span class="dv">1</span>,<span class="dv">1</span>),</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.Sim(people<span class="op">=</span>pop,</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>                 networks<span class="op">=</span>net,</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>                 diseases<span class="op">=</span>tb,</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>                 pars<span class="op">=</span>sim_pars,</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>                 demographics<span class="op">=</span>dems</span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>                 )   <span class="co"># initialize the simulation</span></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    sim.pars.verbose <span class="op">=</span> <span class="dv">0</span> <span class="co"># Print status every 100 steps</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-simplest-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="the-simplest-simulation">The simplest simulation</h2>
+<p><a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a> is an <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> that comes with a TB model (<a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a>). TB parameters can be given to it directly, and go to the TB model. Here, <code>beta</code> is the number of effective contacts per person per year; by default, 5% of people start with a latent infection:</p>
+<div id="6ce32d26" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ode <span class="op">=</span> tbsim.Sim(beta<span class="op">=</span><span class="dv">9</span>, start<span class="op">=</span><span class="dv">1990</span>, stop<span class="op">=</span><span class="dv">2020</span>, label<span class="op">=</span><span class="st">'ODE'</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ode.run()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ode.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Sim "ODE": tb, 100,000 people, as an ODE, years 1990 to 2019.99 (the last whole step before 2020)
+  Done in 0.0088 s; tb: 28,224 infections; at most 128 infectious, on year 2019.99</code></pre>
 </div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tuberculosis_sim_files/figure-html/cell-3-output-2.png" width="756" height="566" class="figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>With no contact network, people mix homogeneously, so the simulation runs as an ordinary differential equation (ODE) model of a population of <code>total_pop</code> people (100,000 by default). This takes well under a second, which makes it the best place to start exploring the model.</p>
 </section>
-<section id="run-the-simulation" class="level3">
-<h3 class="anchored" data-anchor-id="run-the-simulation">Run the Simulation</h3>
-<p>We will now create and run the first simulation using the <code>make_tb</code> function with the parameters set above.</p>
-<p>Please note, at some point it may be convenient to parameterize the <code>make_tb</code> function and make it even more re-usable (for intance for scenarios creation).</p>
-<div id="fbe87b94" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create and run the first simulation</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> make_tb()  <span class="co"># Create the simulation - running make_tb returns a tbsim.Sim (a subclass of ss.Sim from the starsim library), so we can use all the methods of the ss.Sim class as well as tbsim.Sim conveniences like sim.get_tb()</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>sim.run()        <span class="co"># Run the simulation </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="the-tb-model" class="level2">
+<h2 class="anchored" data-anchor-id="the-tb-model">The TB model</h2>
+<p>The TB model (the LSHTM spectrum-of-disease model) is declared as states and the transitions between them. The states are:</p>
+<ul>
+<li><code>susceptible</code>: never infected</li>
+<li><code>infection</code>: latent infection</li>
+<li><code>non_infectious</code>, <code>asymptomatic</code>, and <code>symptomatic</code>: active TB (the last two are infectious, asymptomatic TB less so, by the factor <code>trans_asymp</code>)</li>
+<li><code>treatment</code> and <code>treated</code>: on treatment, and after completing it</li>
+<li><code>cleared</code> and <code>recovered</code>: no longer infected, after clearing a latent infection or recovering from non-infectious TB</li>
+</ul>
+<p>The rates of the transitions are parameters (all per year), e.g.&nbsp;<code>inf_asy</code> (from latent infection to asymptomatic TB) or <code>sym_dead</code> (TB mortality). <a href="../api/tb.html#tbsim.tb.tb_pars" title="0"><code>tbsim.tb_pars()</code></a> lists every parameter with its default value:</p>
+<div id="9e2309aa" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tbsim.tb_pars()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
-<pre><code>Sim(n=1000; 1990.01.01—2020.01.01; demographics=pregnancy, deaths; networks=randomnet; diseases=tb)</code></pre>
+<pre><code>sc.objdict(
+    beta                       = par(peryear(9), bounds=[0, 50]),
+    trans_asymp                = 0.82,
+    rr_reinfection_cleared     = 1.0,
+    rr_reinfection_rec         = 0.21,
+    rr_reinfection_treat       = 3.15,
+    rr_reinfection_inf         = 0.21,
+    dur_reinfection_protection = None,
+    inf_cle                    = peryear(1.9),
+    inf_non                    = peryear(0.16),
+    inf_asy                    = peryear(0.06),
+    k_latent                   = peryear(0),
+    inf_non_remote             = None,
+    inf_asy_remote             = peryear(0),
+    non_rec                    = peryear(0.18),
+    non_asy                    = peryear(0.25),
+    asy_non                    = peryear(1.66),
+    asy_sym                    = peryear(0.88),
+    sym_asy                    = peryear(0.54),
+    sym_dead                   = peryear(0.34),
+    theta                      = peryear(0),
+    phi                        = peryear(0),
+    delta                      = peryear(2),
+    p_relapse                  = 0.0,
+    dur_relapse                = years(1.5),
+    mu                         = peryear(0.0142857),
+    immigration                = peryear(0),
+    emigration                 = peryear(0),
+)</code></pre>
 </div>
 </div>
+</section>
+<section id="building-an-agent-based-simulation" class="level2">
+<h2 class="anchored" data-anchor-id="building-an-agent-based-simulation">Building an agent-based simulation</h2>
+<p>The same model also runs with agents, which lets people be connected by a contact network and have individual histories. To make our code reusable, we put all the steps in a function, <code>make_tb()</code>, which returns a simulation:</p>
+<p><strong>People</strong>: 5,000 agents, which represent the 100,000 people of the simulation (<code>total_pop</code>).</p>
+<p><strong>TB disease</strong>: the TB model, with:</p>
+<ul>
+<li><code>beta</code>: the transmission rate per contact per year (with a network, <code>beta</code> is per contact rather than per person)</li>
+<li><code>init</code>: the share of people starting in each state; here 10% start with a latent infection</li>
+<li><code>mu=0</code>: by default, the TB model has its own background mortality, with births replacing every death; we turn this off, so that births and deaths come from the demographic modules below instead</li>
+</ul>
+<p><strong>Network</strong>: a random network in which each agent has 5 contacts on average (<code>n_contacts</code>), which change every time step (<code>dur=0</code>).</p>
+<p><strong>Demographics</strong>: births at a rate of 25 per 1,000 people per year (<a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Births" title="0"><code>ss.Births</code></a>) and deaths at 10 per 1,000 people per year (<a href="https://docs.starsim.org/api/demographics.html#starsim.demographics.Deaths" title="0"><code>ss.Deaths</code></a>), so the population grows over time.</p>
+<p><strong>Simulation parameters</strong>: a weekly time step (<code>dt=ss.weeks(1)</code>), from 1990 to 2020.</p>
+<p>Since there is a network, the simulation runs with agents.</p>
+<p>To compare agents with an ODE, or to calibrate as an ODE and then run as agents, give the ODE the same network (<code>solver='ode'</code>): the per-contact <code>beta</code> then carries over unchanged. Converting a <code>beta</code> calibrated with homogeneous mixing is needed only to reuse an existing calibration. It matters most with few contacts, long steps, and a model near threshold, since a contact transmits at most once in a step. For K contacts per person and a step D (in years), the per-contact <code>beta</code> is b = −ln(1 − <code>beta</code>·D/K)/D. Each reinfection risk (<code>rr_reinfection_*</code>) and <code>trans_asymp</code> converts as rr′ = −ln(1 − rr·<code>beta</code>·D/K)/(b·D); the result is close to the homogeneous ODE but not exact.</p>
+<div id="e30d76d5" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_tb():</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Create an agent-based TB simulation """</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(beta<span class="op">=</span><span class="dv">3</span>, init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.10</span>), mu<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> ss.RandomNet(n_contacts<span class="op">=</span><span class="dv">5</span>, dur<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    dems <span class="op">=</span> [ss.Births(birth_rate<span class="op">=</span><span class="dv">25</span>, rate_per<span class="op">=</span><span class="dv">1000</span>), ss.Deaths(death_rate<span class="op">=</span><span class="dv">10</span>, rate_per<span class="op">=</span><span class="dv">1000</span>)]</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.Sim(</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        tb <span class="op">=</span> tb,</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        networks <span class="op">=</span> net,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        demographics <span class="op">=</span> dems,</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        n_agents <span class="op">=</span> <span class="dv">5_000</span>,</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        dt <span class="op">=</span> ss.weeks(<span class="dv">1</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> <span class="dv">1990</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> <span class="dv">2020</span>,</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        label <span class="op">=</span> <span class="st">'Agents'</span>,</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        verbose <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="run-the-simulation" class="level3">
+<h3 class="anchored" data-anchor-id="run-the-simulation">Run the simulation</h3>
+<p>Now we create and run the simulation. <code>make_tb()</code> returns a <a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a>, so we can use all the methods of <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a>, as well as TB conveniences such as <code>sim.get_tb()</code>.</p>
+<div id="396ccf48" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> make_tb()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>Sim(Agents; n=100000 (5000 agents); years(1990)—years(2020); demographics=births, deaths; networks=net; diseases=tb)</code></pre>
+</div>
+</div>
+<p>As the model grows, it may be convenient to give <code>make_tb()</code> arguments (e.g.&nbsp;for <code>beta</code>), to create scenarios.</p>
 </section>
 </section>
 <section id="analyzing-the-results" class="level2">
-<h2 class="anchored" data-anchor-id="analyzing-the-results">Analyzing The Results</h2>
-<p>Let’s first review the data that was generated (and is available in the results array). This collected data is specified in the <code>init_results()</code> method and then updated in the <code>update_results()</code> method of the TB class. The results include:</p>
-<ul>
-<li><strong>State counts</strong>: Number of individuals in each TB state (latent, active, infectious)</li>
-<li><strong>Age-specific metrics</strong>: Separate tracking for individuals 15+ years old</li>
-<li><strong>Incidence and mortality</strong>: New cases, deaths, and cumulative measures</li>
-<li><strong>Epidemiological indicators</strong>: Prevalence, incidence rates, and detection metrics</li>
-</ul>
-<p>For more detailed information, please refer to the official documentation at <a href="https://docs.starsim.org/api/results.html">Starsim Results API</a>.</p>
-<div id="e7066f91" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>tbr <span class="op">=</span> sim.get_tb().results</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"This is a dictionary of the results that you can plot: </span><span class="ch">\n</span><span class="st">"</span>,tbr.keys())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="analyzing-the-results">Analyzing the results</h2>
+<p>The results of the TB model are in <code>sim.results.tb</code>. For every state there is the number of people in it (e.g.&nbsp;<code>symptomatic</code>), and for every transition the number of people taking it in each time step (e.g.&nbsp;<code>latent_asy</code>, <code>transmission</code> for new infections, or <code>tb_death</code> for TB deaths), with its running total (e.g.&nbsp;<code>tb_death.cum</code>). There are also summary results: <code>infectious</code> (asymptomatic and symptomatic TB), <code>active</code> (also non-infectious TB), and <code>prevalence_active</code> (infectious TB, as a share of everyone). For more information about results, see the <a href="https://docs.starsim.org/api/results.html">Starsim results API</a>.</p>
+<div id="fa76b6fa" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> sim.results.tb</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'The results that you can plot:</span><span class="ch">\n</span><span class="st">'</span>, res.keys())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>This is a dictionary of the results that you can plot: 
- ['timevec', 'n_susceptible', 'n_infected', 'n_on_treatment', 'n_ever_infected', 'prevalence', 'new_infections', 'cum_infections', 'n_SUSCEPTIBLE', 'n_SUSCEPTIBLE_15+', 'n_INFECTION', 'n_INFECTION_15+', 'n_CLEARED', 'n_CLEARED_15+', 'n_NON_INFECTIOUS', 'n_NON_INFECTIOUS_15+', 'n_ASYMPTOMATIC', 'n_ASYMPTOMATIC_15+', 'n_SYMPTOMATIC', 'n_SYMPTOMATIC_15+', 'n_TREATMENT', 'n_TREATMENT_15+', 'n_DEAD', 'n_DEAD_15+', 'n_REMOVED', 'n_REMOVED_15+', 'n_infectious', 'n_infectious_15+', 'new_active', 'new_active_15+', 'cum_active', 'cum_active_15+', 'new_deaths', 'new_deaths_15+', 'cum_deaths', 'cum_deaths_15+', 'prevalence_active', 'incidence_kpy', 'deaths_ppy', 'new_notifications_15+', 'n_detectable_15+']</code></pre>
+<pre><code>The results that you can plot:
+ ['timevec', 'susceptible', 'infection', 'cleared', 'recovered', 'non_infectious', 'asymptomatic', 'symptomatic', 'treatment', 'treated', 'transmission', 'reinfect_cle', 'reinfect_rec', 'reinfect_trd', 'clearance', 'latent_non', 'latent_asy', 'recovery', 'worsening', 'improvement', 'symptoms', 'remission', 'tb_death', 'diagnosis', 'failure', 'completion', 'infectious', 'active', 'prevalence_active', 'infected', 'prevalence']</code></pre>
 </div>
 </div>
-<p>now, below we show the plotting of a single channel (result):</p>
-<div id="1dccca0d" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">0</span>,<span class="bu">len</span>(tbr[<span class="st">'prevalence'</span>])),tbr[<span class="st">'prevalence'</span>])</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"The most basic plotting sample </span><span class="ch">\n</span><span class="st"> TB Prevalence </span><span class="ch">\n</span><span class="st"> (raw data)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each result has the times it was recorded at (<code>timevec</code>), so it is simple to plot a single one:</p>
+<div id="bfe2afdf" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>plt.plot(res.timevec, res.prevalence_active)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Prevalence of infectious TB'</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tuberculosis_sim_files/figure-html/cell-6-output-1.png" width="583" height="472" class="figure-img"></p>
+<p><img src="tuberculosis_sim_files/figure-html/cell-8-output-1.png" width="596" height="432" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-##
-<h1 style="color: orange; ">
-Plotting
-</h1>
-<p>
-Once you get familiar with the available data in the results array, you can proceed to plot your results using your favorite method.
-</p>
-###
-<h3 style="color: lightblue; " class="anchored">
-1: Using the starsim library
-</h3>
-<p>
-Plot the results of the simulation - inherited from the starsim library which is available under the diseases attribute of the simulation: <code> sim.plot() </code>
-</p>
-<div id="641da6b7" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Figure(768x576)</code></pre>
+</section>
+<section id="plotting" class="level2">
+<h2 class="anchored" data-anchor-id="plotting">Plotting</h2>
+<p>Once you are familiar with the results, you can plot them in several ways.</p>
+<section id="using-starsim" class="level3">
+<h3 class="anchored" data-anchor-id="using-starsim">Using Starsim</h3>
+<p><code>sim.plot()</code> plots a selection of the TB results; give it a list of names to choose others:</p>
+<div id="4cff0d6e" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sim.plot([<span class="st">'tb_infection'</span>, <span class="st">'tb_non_infectious'</span>, <span class="st">'tb_asymptomatic'</span>, <span class="st">'tb_symptomatic'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tuberculosis_sim_files/figure-html/cell-9-output-1.png" width="756" height="566" class="figure-img"></p>
+</figure>
+</div>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tuberculosis_sim_files/figure-html/cell-7-output-2.png" width="758" height="566" class="figure-img"></p>
+<p><img src="tuberculosis_sim_files/figure-html/cell-9-output-2.png" width="757" height="566" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
-<section id="using-tbsim-plots" class="level3">
-<h3 class="anchored" data-anchor-id="using-tbsim-plots">Using TBSim plots:</h3>
-<p>The <code>plot</code> function from tbsim can be used to create comprehensive plots:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>tbsim.plot({<span class="st">'single simulation'</span>: sim.results.flatten(), <span class="st">'tb only results'</span>: sim.get_tb().results.flatten()})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>where each key represents a scenario that will be plotted with a different color.</p>
-<p>For more information, see the <code>plot</code> function documentation.</p>
-<div id="b6ae1ad5" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create comprehensive plots using tbsim's plot function</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>tbsim.plot({<span class="st">'ALL SIM metrics'</span>: sim.results.flatten(),<span class="st">'TB ONLY metrics'</span>: sim.get_tb().results.flatten()}, n_cols<span class="op">=</span><span class="dv">4</span>, row_height<span class="op">=</span><span class="dv">2</span> )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="using-tbsim" class="level3">
+<h3 class="anchored" data-anchor-id="using-tbsim">Using TBsim</h3>
+<p><a href="../api/plots.html#tbsim.plots.plot" title="0"><code>tbsim.plot()</code></a> plots many results at once, for one or more simulations, each in its own color. Here we compare the ODE with the agent-based simulation. They differ, since with a network <code>beta</code> means something else, and the agents’ population grows. <a href="https://docs.python.org/3/library/select.html#module-select" title="1"><code>select</code></a> chooses which results to plot (see the <a href="../api/plots.html#tbsim.plots.plot" title="0"><code>tbsim.plot()</code></a> documentation for other ways to select them):</p>
+<div id="13453e71" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tbsim.plot(ss.MultiSim([ode, sim]), select<span class="op">=</span>[<span class="st">'infectious'</span>, <span class="st">'prevalence_active'</span>, <span class="st">'transmission'</span>, <span class="st">'tb_death'</span>, <span class="st">'infection'</span>, <span class="st">'treatment'</span>], n_cols<span class="op">=</span><span class="dv">3</span>, row_height<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tuberculosis_sim_files/figure-html/cell-8-output-1.png" width="1533" height="4845" class="figure-img"></p>
+<p><img src="tuberculosis_sim_files/figure-html/cell-10-output-1.png" width="1149" height="429" class="figure-img"></p>
 </figure>
 </div>
 </div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="9">
 <div>
 <figure class="figure">
-<p><img src="tuberculosis_sim_files/figure-html/cell-8-output-2.png" width="1533" height="4845" class="figure-img"></p>
+<p><img src="tuberculosis_sim_files/figure-html/cell-10-output-2.png" width="1149" height="429" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -783,21 +753,21 @@ Plot the results of the simulation - inherited from the starsim library which is
 </section>
 <section id="using-your-own-function" class="level3">
 <h3 class="anchored" data-anchor-id="using-your-own-function">Using your own function</h3>
-<p>Take a look at the sample below, it will show you how to access the results dataframe (dict) and how with a simple function you can plot your simulation’s results.</p>
-<div id="a3091b0c" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Method 3: Custom plotting using TB results directly</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.figure()</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>tb_results <span class="op">=</span> sim.get_tb().results</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rkey <span class="kw">in</span> [<span class="st">'n_INFECTION'</span>, <span class="st">'n_NON_INFECTIOUS'</span>, <span class="st">'n_ASYMPTOMATIC'</span>, <span class="st">'n_SYMPTOMATIC'</span>, <span class="st">'n_TREATMENT'</span>]:</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    plt.plot(tb_results[<span class="st">'timevec'</span>], tb_results[rkey], label<span class="op">=</span>rkey.replace(<span class="st">'n_'</span>, <span class="st">''</span>).replace(<span class="st">'_'</span>, <span class="st">' '</span>).title())</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"TB State Counts Over Time"</span>)</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Time"</span>)</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Number of Individuals"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The results are arrays, so you can also plot them however you like:</p>
+<div id="08028a4b" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> state <span class="kw">in</span> [<span class="st">'infection'</span>, <span class="st">'non_infectious'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>]:</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> res[state]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    plt.plot(res.timevec, result, label<span class="op">=</span>result.label)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'People in each TB state'</span>)</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Time'</span>)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Number of people'</span>)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tuberculosis_sim_files/figure-html/cell-9-output-1.png" width="585" height="451" class="figure-img"></p>
+<p><img src="tuberculosis_sim_files/figure-html/cell-11-output-1.png" width="611" height="451" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -805,40 +775,31 @@ Plot the results of the simulation - inherited from the starsim library which is
 </section>
 </section>
 <section id="additional-information" class="level2">
-<h2 class="anchored" data-anchor-id="additional-information">Additional Information</h2>
-<section id="current-tb-model-features" class="level3">
-<h3 class="anchored" data-anchor-id="current-tb-model-features">Current TB Model Features</h3>
-<p>The TB model in this notebook uses the latest implementation from the <code>tbsim</code> library, which includes:</p>
-<ul>
-<li><p><strong>Comprehensive Disease States</strong>: The model tracks multiple TB states including latent (slow/fast progression), active (pre-symptomatic, smear positive/negative, extra-pulmonary), and treatment effects.</p></li>
-<li><p><strong>Realistic Parameters</strong>: Default parameters are based on epidemiological literature and include:</p>
-<ul>
-<li>Transmission rate: 0.025 per year</li>
-<li>Initial prevalence: 10% of population (as used in this tutorial)</li>
-<li>State-specific progression rates and mortality</li>
-<li>Treatment effects on transmission and mortality</li>
-</ul></li>
-<li><p><strong>Age-Specific Tracking</strong>: Separate metrics for individuals 15+ years old, important for TB epidemiology.</p></li>
-<li><p><strong>Treatment Integration</strong>: The model includes treatment effects that reduce transmission and prevent mortality.</p></li>
-</ul>
+<h2 class="anchored" data-anchor-id="additional-information">Additional information</h2>
+<section id="front-loaded-progression" class="level3">
+<h3 class="anchored" data-anchor-id="front-loaded-progression">Front-loaded progression</h3>
+<p>By default, the rates of progression from latent infection to active TB are constant. Real household-contact data are instead <em>front-loaded</em>: most people who ever progress do so within a year or two of infection. The model can reproduce this with a second, <em>remote</em> stage of latent infection: recent infections become remote at the rate <code>k_latent</code> (per year), after which they progress at the slower rates <code>inf_asy_remote</code> and <code>inf_non_remote</code>. Reinfection makes a remote infection recent again, with the relative risk <code>rr_reinfection_inf</code>. With <code>k_latent=0</code> (the default) there is no remote stage, which is the constant-rate model.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Most progression happens within a year or two of infection, and rarely after</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(k_latent<span class="op">=</span><span class="fl">1.0</span>, inf_asy_remote<span class="op">=</span><span class="fl">0.002</span>, inf_non_remote<span class="op">=</span><span class="fl">0.005</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See <code>tbsim_examples/run_time_varying_progression.py</code> for a comparison with the cumulative risk of progression observed in cohorts.</p>
 </section>
-<section id="time-varying-front-loaded-progression" class="level3">
-<h3 class="anchored" data-anchor-id="time-varying-front-loaded-progression">Time-varying (front-loaded) progression</h3>
-<p>By default the hazards of progressing from latent <code>INFECTION</code> to active TB are constant per year. Real household-contact data are instead <em>front-loaded</em>: most people who ever progress do so within about a year of infection. You can reproduce this by letting the <code>INFECTION → ASYMPTOMATIC</code> hazard decline exponentially with time since infection, <code>inf_asy(τ) = inf_asy · exp(−k_asy · τ)</code>, where <code>τ</code> is the number of years since the agent was infected (reinfection restarts the clock). This is controlled by a single new parameter, <code>k_asy</code> (per year); the analogous <code>k_non</code> does the same for <code>INFECTION → NON_INFECTIOUS</code>. Both default to <code>0</code>, which is exactly the constant-hazard model, so existing calibrations and results are unchanged.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Front-load progression to active TB (larger k_asy concentrates progression in year 1);</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># k_asy = 0 (the default) recovers the original constant-rate behaviour.</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(k_asy<span class="op">=</span><span class="fl">6.0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="reinfection-of-latent-agents" class="level3">
-<h3 class="anchored" data-anchor-id="reinfection-of-latent-agents">Reinfection of latent agents</h3>
-<p>Latent (<code>INFECTION</code>) and non-infectious (<code>NON_INFECTIOUS</code>) agents can be reinfected: a re-exposure resets the agent’s <code>ti_infected</code> clock (raising the progression hazard under front-loading) without otherwise changing its state. The relative susceptibility to reinfection in these states is set by <code>rr_reinfection_inf</code> (σ_L, defaults to <code>rr_reinfection_rec</code>) and <code>rr_reinfection_non</code> (σ_N, defaults to <code>rr_reinfection_inf</code>). Setting them to <code>0</code> closes reinfection of already-infected agents.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Latent agents reinfect at the recovered-agent RR by default; set to 0 to disable.</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(rr_reinfection_inf<span class="op">=</span><span class="fl">0.21</span>, rr_reinfection_non<span class="op">=</span><span class="fl">0.21</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="reinfection" class="level3">
+<h3 class="anchored" data-anchor-id="reinfection">Reinfection</h3>
+<p>People who are no longer infected can be infected again, with a risk relative to someone susceptible: <code>rr_reinfection_cleared</code> after clearing a latent infection (1 by default), <code>rr_reinfection_rec</code> after recovering from non-infectious TB (0.21), and <code>rr_reinfection_treat</code> after completing treatment (3.15). This protection (or extra risk) lasts for life, unless <code>dur_reinfection_protection</code> is given, after which people become susceptible again.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># No reinfection after recovery, and protection that lasts 10 years on average</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(rr_reinfection_rec<span class="op">=</span><span class="dv">0</span>, dur_reinfection_protection<span class="op">=</span>ss.years(<span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="next-steps" class="level3">
-<h3 class="anchored" data-anchor-id="next-steps">Next Steps</h3>
-<p>To extend this simulation, you can: 1. Add interventions (diagnostics, treatment programs, vaccination) 2. Include comorbidities (HIV, malnutrition) 3. Modify network structures (household networks, spatial networks) 4. Run scenario analyses with different parameter sets 5. Use the comprehensive analyzers for detailed epidemiological analysis</p>
-<p>For more advanced examples, see the other tutorials in this documentation.</p>
+<h3 class="anchored" data-anchor-id="next-steps">Next steps</h3>
+<p>To extend this simulation, you can:</p>
+<ol type="1">
+<li>Add interventions: diagnosis and treatment (<a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a>), vaccination (<code>tbsim.BCG()</code>), and preventive therapy (<code>tbsim.TPT()</code>)</li>
+<li>Include comorbidities (HIV, malnutrition)</li>
+<li>Change the network structure (e.g.&nbsp;household networks)</li>
+<li>Run scenario analyses with different parameter sets</li>
+<li>Use analyzers for more detailed analyses (e.g.&nbsp;<a href="../api/analyzers.html#tbsim.analyzers.DwellTime" title="0"><code>tbsim.DwellTime</code></a>)</li>
+</ol>
+<p>For more examples, see the other tutorials in this documentation.</p>
 
 
 </section>
@@ -849,15 +810,50 @@ Plot the results of the simulation - inherited from the starsim library which is
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -936,7 +932,8 @@ Plot the results of the simulation - inherited from the starsim library which is
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -945,8 +942,69 @@ Plot the results of the simulation - inherited from the starsim library which is
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -960,6 +1018,7 @@ Plot the results of the simulation - inherited from the starsim library which is
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1122,44 +1181,54 @@ Plot the results of the simulation - inherited from the starsim library which is
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1258,15 +1327,18 @@ Plot the results of the simulation - inherited from the starsim library which is
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/index.html" class="pagination-link" aria-label="Overview">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../tutorials/tb_interventions_tutorial.html" class="pagination-link" aria-label="TB Interventions Tutorial">
-        <span class="nav-page-text">TB Interventions Tutorial</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../tutorials/tb_interventions_tutorial.html" class="pagination-link" aria-label="TB interventions tutorial">
+        <span class="nav-page-text">TB interventions tutorial</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1277,7 +1349,7 @@ Plot the results of the simulation - inherited from the starsim library which is
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v0.10.4 (2026-11-01).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

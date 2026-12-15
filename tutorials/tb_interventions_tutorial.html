@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.20">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>TB Interventions Tutorial – TBsim</title>
+<title>TB interventions tutorial – TBsim</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -76,18 +76,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="..//assets/favicon.ico" rel="icon">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-86fc916b84669629367aabb2a24c5117.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-29e00c98bbba659d91ab3844292f79dc.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8056550ce4ceaee692419e17cc70b6b4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-86718710186c2f4e1576d5ac509fd8f3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -119,7 +120,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 
-<body class="nav-sidebar floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -142,6 +143,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -171,13 +173,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        window.scrollTo(0, 1);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
         setTimeout(() => {
-          window.scrollTo(0, 0);
+          window.scrollTo(0, scrollY);
           manageTransitions("body", true);
         }, 40);
       }
@@ -271,6 +279,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -285,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a href="../index.html" class="navbar-brand navbar-brand-logo">
@@ -293,8 +302,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <img src="../assets/tbsim-logo.png" alt="" class="navbar-logo dark-content">
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -330,17 +338,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a href="mailto:info@starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-envelope-at-fill"></i></a>
     <a href="https://starsim-idm.slack.com" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-slack"></i></a>
     <a href="https://starsim.org" title="" class="quarto-navigation-tool px-1" aria-label=""><i class="bi bi-globe"></i></a>
-  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tb_interventions_tutorial.html">TB Interventions Tutorial</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tb_interventions_tutorial.html">TB interventions tutorial</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -348,7 +357,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
@@ -377,13 +386,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>Tutorials</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label"><strong>Tutorials</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/index.html" class="sidebar-item-text sidebar-link">
@@ -399,31 +405,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tb_interventions_tutorial.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">TB Interventions Tutorial</span></a>
+ <span class="menu-text">TB interventions tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/run_tbhiv_scens.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Running TB HIV scenarios</span></a>
+ <span class="menu-text">Running TB-HIV scenarios</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/tbhiv_comorbidity.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">HIV Comorbidity in TBSim</span></a>
+ <span class="menu-text">HIV comorbidity in TBsim</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/malnutrition_tutorial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Malnutrition Tutorial</span></a>
+ <span class="menu-text">Malnutrition tutorial</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/comprehensive_analyzer_plots_example.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Comprehensive Analyzer Plots Example</span></a>
+ <span class="menu-text">Dwell-time analyzer plots</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -436,13 +442,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
- <span class="menu-text"><strong>User guide</strong></span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label"><strong>User guide</strong></span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user_guide/index.html" class="sidebar-item-text sidebar-link">
@@ -493,38 +496,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
   <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
-  <li><a href="#required-packages" id="toc-required-packages" class="nav-link" data-scroll-target="#required-packages">Required Packages</a></li>
-  <li><a href="#default-parameters" id="toc-default-parameters" class="nav-link" data-scroll-target="#default-parameters">Default Parameters</a></li>
-  <li><a href="#building-the-simulation-function" id="toc-building-the-simulation-function" class="nav-link" data-scroll-target="#building-the-simulation-function">Building the Simulation Function</a></li>
-  <li><a href="#defining-intervention-scenarios" id="toc-defining-intervention-scenarios" class="nav-link" data-scroll-target="#defining-intervention-scenarios">Defining Intervention Scenarios</a></li>
-  <li><a href="#running-a-single-scenario" id="toc-running-a-single-scenario" class="nav-link" data-scroll-target="#running-a-single-scenario">Running a Single Scenario</a></li>
-  <li><a href="#exploring-baseline-results" id="toc-exploring-baseline-results" class="nav-link" data-scroll-target="#exploring-baseline-results">Exploring Baseline Results</a></li>
-  <li><a href="#plotting-baseline-results" id="toc-plotting-baseline-results" class="nav-link" data-scroll-target="#plotting-baseline-results">Plotting Baseline Results</a></li>
-  <li><a href="#running-multiple-scenarios" id="toc-running-multiple-scenarios" class="nav-link" data-scroll-target="#running-multiple-scenarios">Running Multiple Scenarios</a></li>
-  <li><a href="#creating-comparison-plots" id="toc-creating-comparison-plots" class="nav-link" data-scroll-target="#creating-comparison-plots">Creating Comparison Plots</a></li>
-  <li><a href="#intervention-impact-analysis" id="toc-intervention-impact-analysis" class="nav-link" data-scroll-target="#intervention-impact-analysis">Intervention Impact Analysis</a></li>
-  <li><a href="#advanced-custom-scenario-creation" id="toc-advanced-custom-scenario-creation" class="nav-link" data-scroll-target="#advanced-custom-scenario-creation">Advanced: Custom Scenario Creation</a></li>
-  <li><a href="#summary-and-key-takeaways" id="toc-summary-and-key-takeaways" class="nav-link" data-scroll-target="#summary-and-key-takeaways">Summary and Key Takeaways</a>
+  <li><a href="#required-packages" id="toc-required-packages" class="nav-link" data-scroll-target="#required-packages">Required packages</a></li>
+  <li><a href="#default-parameters" id="toc-default-parameters" class="nav-link" data-scroll-target="#default-parameters">Default parameters</a></li>
+  <li><a href="#building-the-simulation-function" id="toc-building-the-simulation-function" class="nav-link" data-scroll-target="#building-the-simulation-function">Building the simulation function</a></li>
+  <li><a href="#defining-intervention-scenarios" id="toc-defining-intervention-scenarios" class="nav-link" data-scroll-target="#defining-intervention-scenarios">Defining intervention scenarios</a></li>
+  <li><a href="#running-a-single-scenario" id="toc-running-a-single-scenario" class="nav-link" data-scroll-target="#running-a-single-scenario">Running a single scenario</a></li>
+  <li><a href="#exploring-baseline-results" id="toc-exploring-baseline-results" class="nav-link" data-scroll-target="#exploring-baseline-results">Exploring baseline results</a></li>
+  <li><a href="#plotting-baseline-results" id="toc-plotting-baseline-results" class="nav-link" data-scroll-target="#plotting-baseline-results">Plotting baseline results</a></li>
+  <li><a href="#running-multiple-scenarios" id="toc-running-multiple-scenarios" class="nav-link" data-scroll-target="#running-multiple-scenarios">Running multiple scenarios</a></li>
+  <li><a href="#creating-comparison-plots" id="toc-creating-comparison-plots" class="nav-link" data-scroll-target="#creating-comparison-plots">Creating comparison plots</a></li>
+  <li><a href="#intervention-impact-analysis" id="toc-intervention-impact-analysis" class="nav-link" data-scroll-target="#intervention-impact-analysis">Intervention impact analysis</a></li>
+  <li><a href="#advanced-custom-scenario-creation" id="toc-advanced-custom-scenario-creation" class="nav-link" data-scroll-target="#advanced-custom-scenario-creation">Advanced: custom scenario creation</a></li>
+  <li><a href="#the-care-cascade-step-by-step" id="toc-the-care-cascade-step-by-step" class="nav-link" data-scroll-target="#the-care-cascade-step-by-step">The care cascade, step by step</a></li>
+  <li><a href="#household-contact-tracing" id="toc-household-contact-tracing" class="nav-link" data-scroll-target="#household-contact-tracing">Household contact tracing</a></li>
+  <li><a href="#summary-and-key-takeaways" id="toc-summary-and-key-takeaways" class="nav-link" data-scroll-target="#summary-and-key-takeaways">Summary and key takeaways</a>
   <ul>
-  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key Findings:</a></li>
-  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next Steps:</a></li>
+  <li><a href="#key-findings" id="toc-key-findings" class="nav-link" data-scroll-target="#key-findings">Key findings</a></li>
+  <li><a href="#next-steps" id="toc-next-steps" class="nav-link" data-scroll-target="#next-steps">Next steps</a></li>
   </ul></li>
-  <li><a href="#references-and-further-reading" id="toc-references-and-further-reading" class="nav-link" data-scroll-target="#references-and-further-reading">References and Further Reading</a></li>
+  <li><a href="#references-and-further-reading" id="toc-references-and-further-reading" class="nav-link" data-scroll-target="#references-and-further-reading">References and further reading</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tb_interventions_tutorial.html">TB Interventions Tutorial</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/index.html"><strong>Tutorials</strong></a></li><li class="breadcrumb-item"><a href="../tutorials/tb_interventions_tutorial.html">TB interventions tutorial</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">TB Interventions Tutorial</h1>
+<h1 class="title">TB interventions tutorial</h1>
 </div>
 
 
@@ -541,598 +546,445 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This notebook demonstrates how to create and run tuberculosis (TB) simulations with various interventions using the <code>tbsim</code> and <code>starsim</code> libraries. We’ll explore different intervention strategies including BCG vaccination and Tuberculosis Preventive Therapy (TPT).</p>
+<p>This tutorial shows how to create and run tuberculosis (TB) simulations with interventions using <code>tbsim</code> and <code>starsim</code>. We’ll explore several intervention strategies: BCG vaccination, TB preventive therapy (TPT), a change in transmission over time, and the care cascade (seeking care, diagnosis, and treatment).</p>
 <section id="overview" class="level2">
 <h2 class="anchored" data-anchor-id="overview">Overview</h2>
 <p>In this tutorial, you will learn:</p>
 <ol type="1">
-<li><strong>Building TB simulations</strong> with intervention capabilities</li>
-<li><strong>Defining different intervention scenarios</strong> (BCG, TPT, Beta changes)</li>
+<li><strong>Building TB simulations</strong> with interventions</li>
+<li><strong>Defining intervention scenarios</strong> (BCG, TPT, a change in transmission, and the care cascade)</li>
 <li><strong>Running multiple scenarios</strong> and comparing results</li>
 <li><strong>Visualizing intervention impacts</strong> on TB transmission</li>
 </ol>
-<p>The tutorial is based on the <code>run_tb_interventions.py</code> script and provides a comprehensive introduction to TB intervention modeling.</p>
+<p>The tutorial is based on the <code>run_tb_interventions.py</code> example script.</p>
+<p>Interventions in TBsim are Starsim products and deliveries: a product says <em>what</em> is given (<code>tbsim.BCG()</code>, <code>tbsim.TPT()</code>, a test such as <code>tbsim.Xpert()</code>), and a delivery says <em>who</em> gets it and <em>when</em> (<a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.vaccinate" title="0"><code>ss.vaccinate()</code></a>, <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.treat" title="0"><code>ss.treat()</code></a>, <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen()</code></a>). Each product acts on the transitions of the TB model for the people who hold it, e.g.&nbsp;BCG slows progression from latent infection to active TB.</p>
 </section>
 <section id="required-packages" class="level2">
-<h2 class="anchored" data-anchor-id="required-packages">Required Packages</h2>
+<h2 class="anchored" data-anchor-id="required-packages">Required packages</h2>
 <p>First, let’s import the necessary libraries:</p>
-<div id="fa1c59fa" class="cell" data-execution_count="1">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
+<div id="0867d429" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Set up plotting</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>plt.style.use(<span class="st">'default'</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">'figure.figsize'</span>] <span class="op">=</span> (<span class="dv">12</span>, <span class="dv">8</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>plt.rcParams[<span class="st">'font.size'</span>] <span class="op">=</span> <span class="dv">12</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim.library <span class="im">as</span> ssl</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="default-parameters" class="level2">
-<h2 class="anchored" data-anchor-id="default-parameters">Default Parameters</h2>
-<p>Let’s define the default parameters for our simulations:</p>
-<div id="8b1b82ac" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple default parameters for simulation</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>DEFAULT_SPARS <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    dt<span class="op">=</span>ss.days(<span class="dv">7</span>),</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span>ss.date(<span class="st">'1975-01-01'</span>),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    rand_seed<span class="op">=</span><span class="dv">123</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    verbose<span class="op">=</span><span class="dv">0</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Default TB parameters</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>DEFAULT_TBPARS <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    beta<span class="op">=</span><span class="fl">0.0025</span>,  <span class="co"># Use simple float value</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    init_prev<span class="op">=</span><span class="fl">0.25</span>,  <span class="co"># Use simple float value</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    dt<span class="op">=</span>ss.days(<span class="dv">7</span>),      </span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span>ss.date(<span class="st">'1975-02-01'</span>),</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>),</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple age distribution</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>age_data <span class="op">=</span> pd.DataFrame({</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">'age'</span>: [<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">60</span>, <span class="dv">70</span>, <span class="dv">80</span>],</span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">'value'</span>: [<span class="dv">20</span>, <span class="dv">10</span>, <span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>]  <span class="co"># Skewed toward younger ages</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>})</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Default simulation parameters:"</span>)</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> DEFAULT_SPARS.items():</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Default TB parameters:"</span>)</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> DEFAULT_TBPARS.items():</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Age distribution:"</span>)</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(age_data)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="default-parameters">Default parameters</h2>
+<p>Let’s define the default parameters for our simulations. The sims run as agents (<code>solver='abm'</code>), with 10,000 agents standing for a population of 100,000 people who mix homogeneously; to use a contact network instead, pass one with <code>networks=</code>, e.g.&nbsp;<a href="https://docs.starsim.org/api/networks.html#starsim.networks.RandomNet" title="0"><code>ss.RandomNet()</code></a>. A quarter of people start with a latent TB infection, and treatment follows the DOTS regimen (<code>tbsim.regimen('dots')</code> gives the parameters of the TB model for it).</p>
+<div id="143e7750" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sim_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    start     <span class="op">=</span> <span class="st">'1975-01-01'</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    stop      <span class="op">=</span> <span class="st">'2030-12-31'</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    dt        <span class="op">=</span> ss.months(<span class="dv">1</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    solver    <span class="op">=</span> <span class="st">'abm'</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    n_agents  <span class="op">=</span> <span class="dv">10_000</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    rand_seed <span class="op">=</span> <span class="dv">123</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    verbose   <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>tb_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    init <span class="op">=</span> <span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>, symptomatic<span class="op">=</span><span class="fl">0.005</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>),</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Simulation parameters:'</span>)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> sim_pars.items():</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">TB parameters:'</span>)</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> tb_pars.items():</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Default simulation parameters:
-  dt: 7
-  start: 1975.01.01
-  stop: 2030.12.31
+<pre><code>Simulation parameters:
+  start: 1975-01-01
+  stop: 2030-12-31
+  dt: months(1)
+  solver: abm
+  n_agents: 10000
   rand_seed: 123
   verbose: 0
 
-Default TB parameters:
-  beta: 0.0025
-  init_prev: 0.25
-  dt: 7
-  start: 1975.02.01
-  stop: 2030.12.31
-
-Age distribution:
-    age  value
-0     0     20
-1     2     10
-2     4     25
-3    10     15
-4    15     10
-5    20      5
-6    30      4
-7    40      3
-8    50      2
-9    60      1
-10   70      1
-11   80      1</code></pre>
+TB parameters:
+  init: {'infection': 0.25, 'symptomatic': 0.005}
+  delta: 1.465069444444444
+  phi: 0.5627083333333335
+  p_relapse: 0.05</code></pre>
 </div>
 </div>
 </section>
 <section id="building-the-simulation-function" class="level2">
-<h2 class="anchored" data-anchor-id="building-the-simulation-function">Building the Simulation Function</h2>
-<p>Now let’s create a function that builds a complete TB simulation with intervention capabilities:</p>
-<div id="b2249893" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_sim(scenario<span class="op">=</span><span class="va">None</span>, spars<span class="op">=</span><span class="va">None</span>):</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Build and return a complete Starsim-based simulation instance for TB modeling,</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co">    incorporating optional interventions and user-defined parameters.</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">        scenario (dict, optional): A dictionary defining scenario-specific components,</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">            such as intervention parameters and TB simulation settings.</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">        spars (dict, optional): General simulation parameters.</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">        ss.Sim: A fully initialized simulation object</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    scenario <span class="op">=</span> scenario <span class="kw">or</span> {}</span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Merge parameters</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    spars <span class="op">=</span> {<span class="op">**</span>DEFAULT_SPARS, <span class="op">**</span>(spars <span class="kw">or</span> {})}</span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    tbpars <span class="op">=</span> {<span class="op">**</span>DEFAULT_TBPARS, <span class="op">**</span>(scenario.get(<span class="st">'tbpars'</span>) <span class="kw">or</span> {})}</span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create interventions list</span></span>
-<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> []</span>
-<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add BCG interventions (can be single or multiple)</span></span>
-<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    bcg_params <span class="op">=</span> scenario.get(<span class="st">'bcgintervention'</span>)</span>
-<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> bcg_params:</span>
-<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">isinstance</span>(bcg_params, <span class="bu">dict</span>):</span>
-<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Single BCG intervention</span></span>
-<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>            interventions.append(tbsim.BCGRoutine(pars<span class="op">=</span>bcg_params))</span>
-<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> <span class="bu">isinstance</span>(bcg_params, <span class="bu">list</span>):</span>
-<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Multiple BCG interventions</span></span>
-<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i, params <span class="kw">in</span> <span class="bu">enumerate</span>(bcg_params):</span>
-<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>                params[<span class="st">'name'</span>] <span class="op">=</span> <span class="ss">f'BCG_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>  <span class="co"># Give unique name</span></span>
-<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a>                interventions.append(tbsim.BCGRoutine(pars<span class="op">=</span>params))</span>
-<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add TPT interventions (can be single or multiple)</span></span>
-<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a>    tpt_params <span class="op">=</span> scenario.get(<span class="st">'tptintervention'</span>)</span>
-<span id="cb4-37"><a href="#cb4-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> tpt_params:</span>
-<span id="cb4-38"><a href="#cb4-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">isinstance</span>(tpt_params, <span class="bu">dict</span>):</span>
-<span id="cb4-39"><a href="#cb4-39" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Single TPT intervention</span></span>
-<span id="cb4-40"><a href="#cb4-40" aria-hidden="true" tabindex="-1"></a>            interventions.append(tbsim.TPTSimple(pars<span class="op">=</span>tpt_params))</span>
-<span id="cb4-41"><a href="#cb4-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> <span class="bu">isinstance</span>(tpt_params, <span class="bu">list</span>):</span>
-<span id="cb4-42"><a href="#cb4-42" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Multiple TPT interventions</span></span>
-<span id="cb4-43"><a href="#cb4-43" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i, params <span class="kw">in</span> <span class="bu">enumerate</span>(tpt_params):</span>
-<span id="cb4-44"><a href="#cb4-44" aria-hidden="true" tabindex="-1"></a>                params[<span class="st">'name'</span>] <span class="op">=</span> <span class="ss">f'TPT_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>  <span class="co"># Give unique name</span></span>
-<span id="cb4-45"><a href="#cb4-45" aria-hidden="true" tabindex="-1"></a>                interventions.append(tbsim.TPTSimple(pars<span class="op">=</span>params))</span>
-<span id="cb4-46"><a href="#cb4-46" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-47"><a href="#cb4-47" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Add Beta interventions (can be single or multiple)</span></span>
-<span id="cb4-48"><a href="#cb4-48" aria-hidden="true" tabindex="-1"></a>    beta_params <span class="op">=</span> scenario.get(<span class="st">'betabyyear'</span>)</span>
-<span id="cb4-49"><a href="#cb4-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> beta_params:</span>
-<span id="cb4-50"><a href="#cb4-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">isinstance</span>(beta_params, <span class="bu">dict</span>):</span>
-<span id="cb4-51"><a href="#cb4-51" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Single Beta intervention</span></span>
-<span id="cb4-52"><a href="#cb4-52" aria-hidden="true" tabindex="-1"></a>            interventions.append(tbsim.BetaByYear(pars<span class="op">=</span>beta_params))</span>
-<span id="cb4-53"><a href="#cb4-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> <span class="bu">isinstance</span>(beta_params, <span class="bu">list</span>):</span>
-<span id="cb4-54"><a href="#cb4-54" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Multiple Beta interventions</span></span>
-<span id="cb4-55"><a href="#cb4-55" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> i, params <span class="kw">in</span> <span class="bu">enumerate</span>(beta_params):</span>
-<span id="cb4-56"><a href="#cb4-56" aria-hidden="true" tabindex="-1"></a>                params[<span class="st">'name'</span>] <span class="op">=</span> <span class="ss">f'Beta_</span><span class="sc">{</span>i<span class="sc">}</span><span class="ss">'</span>  <span class="co"># Give unique name</span></span>
-<span id="cb4-57"><a href="#cb4-57" aria-hidden="true" tabindex="-1"></a>                interventions.append(tbsim.BetaByYear(pars<span class="op">=</span>params))</span>
-<span id="cb4-58"><a href="#cb4-58" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-59"><a href="#cb4-59" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create simulation components</span></span>
-<span id="cb4-60"><a href="#cb4-60" aria-hidden="true" tabindex="-1"></a>    pop <span class="op">=</span> ss.People(n_agents<span class="op">=</span><span class="dv">500</span>, age_data<span class="op">=</span>age_data)</span>
-<span id="cb4-61"><a href="#cb4-61" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(pars<span class="op">=</span>tbpars)</span>
-<span id="cb4-62"><a href="#cb4-62" aria-hidden="true" tabindex="-1"></a>    networks <span class="op">=</span> [</span>
-<span id="cb4-63"><a href="#cb4-63" aria-hidden="true" tabindex="-1"></a>        ss.RandomNet({<span class="st">'n_contacts'</span>: ss.poisson(lam<span class="op">=</span><span class="dv">5</span>), <span class="st">'dur'</span>: <span class="dv">0</span>})</span>
-<span id="cb4-64"><a href="#cb4-64" aria-hidden="true" tabindex="-1"></a>    ]</span>
-<span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Create and return simulation</span></span>
-<span id="cb4-67"><a href="#cb4-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.Sim(</span>
-<span id="cb4-68"><a href="#cb4-68" aria-hidden="true" tabindex="-1"></a>        people<span class="op">=</span>pop,</span>
-<span id="cb4-69"><a href="#cb4-69" aria-hidden="true" tabindex="-1"></a>        networks<span class="op">=</span>networks,</span>
-<span id="cb4-70"><a href="#cb4-70" aria-hidden="true" tabindex="-1"></a>        interventions<span class="op">=</span>interventions,</span>
-<span id="cb4-71"><a href="#cb4-71" aria-hidden="true" tabindex="-1"></a>        diseases<span class="op">=</span>[tb],</span>
-<span id="cb4-72"><a href="#cb4-72" aria-hidden="true" tabindex="-1"></a>        pars<span class="op">=</span>spars,</span>
-<span id="cb4-73"><a href="#cb4-73" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb4-74"><a href="#cb4-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-75"><a href="#cb4-75" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Simulation builder function created successfully!"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Simulation builder function created successfully!</code></pre>
+<h2 class="anchored" data-anchor-id="building-the-simulation-function">Building the simulation function</h2>
+<p>Each intervention needs the TB model it acts on (e.g.&nbsp;to be eligible for TPT, people must have a latent infection, <code>tb.infection</code>) and conditions on people are written with <code>ss.person</code> (e.g.&nbsp;BCG is for children, <code>ss.person.age &lt; 5</code>), so we write a small function for each that makes it from the model:</p>
+<div id="fd3ab3c6" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bcg(tb, coverage<span class="op">=</span><span class="fl">0.8</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>, max_age<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" BCG vaccination: each child under max_age is offered it once """</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.vaccinate(tbsim.BCG(), who<span class="op">=</span>ss.person.age <span class="op">&lt;</span> max_age, coverage<span class="op">=</span>coverage, start<span class="op">=</span>start, stop<span class="op">=</span>stop, name<span class="op">=</span><span class="st">'bcg_vx'</span>)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tpt(tb, coverage<span class="op">=</span><span class="fl">0.7</span>, start<span class="op">=</span><span class="st">'1990'</span>, stop<span class="op">=</span><span class="st">'2025'</span>, min_age<span class="op">=</span><span class="dv">15</span>):</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" TB preventive therapy: yearly rounds for adults with a latent infection """</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.treat(tbsim.TPT(), who<span class="op">=</span>tb.infection <span class="op">&amp;</span> (ss.person.age <span class="op">&gt;=</span> min_age), coverage<span class="op">=</span>coverage, when<span class="op">=</span>ss.schedule(every<span class="op">=</span>ss.years(<span class="dv">1</span>), start<span class="op">=</span>start, stop<span class="op">=</span>stop), name<span class="op">=</span><span class="st">'tpt_tx'</span>)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> beta_change(tb, years<span class="op">=</span>(<span class="st">'1990'</span>, <span class="st">'2000'</span>), by<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.4</span>)):</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Transmission multiplied by each value from each year on """</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.modify(tb.pars.beta, multiply<span class="op">=</span>ss.timeseries(<span class="bu">dict</span>(<span class="bu">zip</span>(years, by))), name<span class="op">=</span><span class="st">'beta_change'</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> care(tb, seeking<span class="op">=</span>ss.peryear(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>):</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The care cascade: people with symptomatic TB seek care, are tested with Xpert, and start treatment """</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tbsim.care(tb, seeking<span class="op">=</span>seeking, every<span class="op">=</span>ss.months(<span class="dv">1</span>), start<span class="op">=</span>start)</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>intervention_makers <span class="op">=</span> <span class="bu">dict</span>(bcg<span class="op">=</span>bcg, tpt<span class="op">=</span>tpt, betabyyear<span class="op">=</span>beta_change, care<span class="op">=</span>care)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<p>Now let’s create a function that builds a complete TB simulation for a scenario:</p>
+<div id="53b9ea09" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_sim(scenario<span class="op">=</span><span class="va">None</span>):</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Build a TB simulation for a scenario</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Args:</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">        scenario (dict): the scenario: its 'name', any 'tbpars' to change, and the parameters of each intervention, by its key in intervention_makers</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">        tbsim.Sim: the simulation, ready to run</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    scenario <span class="op">=</span> sc.mergedicts(scenario)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>sc.mergedicts(tb_pars, scenario.get(<span class="st">'tbpars'</span>)))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    tb.stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>]) <span class="co"># By age, for the sensitivity of the tests in children and adults</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> [make(tb, <span class="op">**</span>scenario[key]) <span class="cf">for</span> key,make <span class="kw">in</span> intervention_makers.items() <span class="cf">if</span> key <span class="kw">in</span> scenario]</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>interventions, label<span class="op">=</span>scenario.get(<span class="st">'name'</span>), <span class="op">**</span>sim_pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="defining-intervention-scenarios" class="level2">
-<h2 class="anchored" data-anchor-id="defining-intervention-scenarios">Defining Intervention Scenarios</h2>
-<p>Let’s create a function that defines different intervention scenarios:</p>
-<div id="be841288" class="cell" data-execution_count="4">
+<h2 class="anchored" data-anchor-id="defining-intervention-scenarios">Defining intervention scenarios</h2>
+<p>Let’s define the scenarios:</p>
+<div id="e5bda2ab" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_scenarios():</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Define a set of simulation scenarios for evaluating TB interventions.</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co">        dict: A dictionary where each key is the name of a scenario and the value is </span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co">        a dictionary of simulation parameters.</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Baseline'</span>: {</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            <span class="st">'name'</span>: <span class="st">'No interventions'</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="st">'tbpars'</span>: <span class="bu">dict</span>(start<span class="op">=</span>ss.date(<span class="st">'1975-01-01'</span>), stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>)),</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        },</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Single BCG'</span>: {</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            <span class="st">'name'</span>: <span class="st">'Single BCG intervention'</span>,</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            <span class="st">'tbpars'</span>: <span class="bu">dict</span>(start<span class="op">=</span>ss.date(<span class="st">'1975-01-01'</span>), stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>)),</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>            <span class="st">'bcgintervention'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>                coverage<span class="op">=</span><span class="fl">0.8</span>,</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>                start<span class="op">=</span>ss.date(<span class="st">'1980-01-01'</span>),</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>                stop<span class="op">=</span>ss.date(<span class="st">'2020-12-31'</span>),</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>                age_range<span class="op">=</span>[<span class="dv">1</span>, <span class="dv">5</span>],</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>            ),</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>        },</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>        <span class="st">'TPT Intervention'</span>: {</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>            <span class="st">'name'</span>: <span class="st">'TPT intervention'</span>,</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>            <span class="st">'tbpars'</span>: <span class="bu">dict</span>(start<span class="op">=</span>ss.date(<span class="st">'1975-01-01'</span>), stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>)),</span>
-<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>            <span class="st">'tptintervention'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>                coverage<span class="op">=</span><span class="fl">0.7</span>,</span>
-<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>                start<span class="op">=</span>ss.date(<span class="st">'1990-01-01'</span>),</span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>                stop<span class="op">=</span>ss.date(<span class="st">'2025-12-31'</span>),</span>
-<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>                age_range<span class="op">=</span>[<span class="dv">15</span>, <span class="dv">65</span>],</span>
-<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>            ),</span>
-<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>        },</span>
-<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Beta Change'</span>: {</span>
-<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>            <span class="st">'name'</span>: <span class="st">'Beta transmission rate change'</span>,</span>
-<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>            <span class="st">'tbpars'</span>: <span class="bu">dict</span>(start<span class="op">=</span>ss.date(<span class="st">'1975-01-01'</span>), stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>)),</span>
-<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>            <span class="st">'betabyyear'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>                years<span class="op">=</span>[<span class="dv">1990</span>, <span class="dv">2000</span>], </span>
-<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>                x_beta<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">1.4</span>]</span>
-<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>        },</span>
-<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a><span class="co"># Display the scenarios</span></span>
-<span id="cb6-46"><a href="#cb6-46" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> get_scenarios()</span>
-<span id="cb6-47"><a href="#cb6-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Available scenarios:"</span>)</span>
-<span id="cb6-48"><a href="#cb6-48" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, scenario <span class="kw">in</span> scenarios.items():</span>
-<span id="cb6-49"><a href="#cb6-49" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>scenario[<span class="st">'name'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb6-50"><a href="#cb6-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'bcgintervention'</span> <span class="kw">in</span> scenario:</span>
-<span id="cb6-51"><a href="#cb6-51" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  - BCG intervention: </span><span class="sc">{</span>scenario[<span class="st">'bcgintervention'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb6-52"><a href="#cb6-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'tptintervention'</span> <span class="kw">in</span> scenario:</span>
-<span id="cb6-53"><a href="#cb6-53" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  - TPT intervention: </span><span class="sc">{</span>scenario[<span class="st">'tptintervention'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb6-54"><a href="#cb6-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'betabyyear'</span> <span class="kw">in</span> scenario:</span>
-<span id="cb6-55"><a href="#cb6-55" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  - Beta change: </span><span class="sc">{</span>scenario[<span class="st">'betabyyear'</span>]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The scenarios: each is a dict of the scenario's name, and the parameters of each of its interventions """</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Baseline'</span>: <span class="bu">dict</span>(</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'No interventions'</span>,</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Single BCG'</span>: <span class="bu">dict</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'BCG vaccination'</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            bcg  <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.8</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>, max_age<span class="op">=</span><span class="dv">5</span>),</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">'TPT'</span>: <span class="bu">dict</span>(</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'TB preventive therapy'</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            tpt  <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.7</span>, start<span class="op">=</span><span class="st">'1990'</span>, stop<span class="op">=</span><span class="st">'2025'</span>),</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Beta change'</span>: <span class="bu">dict</span>(</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            name       <span class="op">=</span> <span class="st">'Change in transmission'</span>,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            betabyyear <span class="op">=</span> <span class="bu">dict</span>(years<span class="op">=</span>[<span class="st">'1990'</span>, <span class="st">'2000'</span>], by<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">1.4</span>]),</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Care cascade'</span>: <span class="bu">dict</span>(</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'Care cascade'</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            care <span class="op">=</span> <span class="bu">dict</span>(seeking<span class="op">=</span>ss.peryear(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>),</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        ),</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> get_scenarios()</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Available scenarios:'</span>)</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, scenario <span class="kw">in</span> scenarios.items():</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="ch">\n</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>scenario[<span class="st">"name"</span>]<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> key <span class="kw">in</span> intervention_makers:</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> key <span class="kw">in</span> scenario:</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f'  - </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>scenario[key]<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Available scenarios:
 
 Baseline: No interventions
 
-Single BCG: Single BCG intervention
-  - BCG intervention: {'coverage': 0.8, 'start': &lt;1980.01.01&gt;, 'stop': &lt;2020.12.31&gt;, 'age_range': [1, 5]}
+Single BCG: BCG vaccination
+  - bcg: {'coverage': 0.8, 'start': '1980', 'stop': '2020', 'max_age': 5}
 
-TPT Intervention: TPT intervention
-  - TPT intervention: {'coverage': 0.7, 'start': &lt;1990.01.01&gt;, 'stop': &lt;2025.12.31&gt;, 'age_range': [15, 65]}
+TPT: TB preventive therapy
+  - tpt: {'coverage': 0.7, 'start': '1990', 'stop': '2025'}
 
-Beta Change: Beta transmission rate change
-  - Beta change: {'years': [1990, 2000], 'x_beta': [0.5, 1.4]}</code></pre>
+Beta change: Change in transmission
+  - betabyyear: {'years': ['1990', '2000'], 'by': [0.5, 1.4]}
+
+Care cascade: Care cascade
+  - care: {'seeking': peryear(1), 'start': '1990'}</code></pre>
 </div>
 </div>
 </section>
 <section id="running-a-single-scenario" class="level2">
-<h2 class="anchored" data-anchor-id="running-a-single-scenario">Running a Single Scenario</h2>
-<p>Let’s start by running a single baseline scenario to understand the basic simulation:</p>
-<div id="6ebb4695" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run baseline scenario</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Running baseline scenario..."</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>baseline_scenario <span class="op">=</span> scenarios[<span class="st">'Baseline'</span>]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>baseline_sim <span class="op">=</span> build_sim(scenario<span class="op">=</span>baseline_scenario)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>baseline_sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Running baseline scenario...</code></pre>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="5">
-<pre><code>Sim(n=500; 1975.01.01—2030.12.31; networks=randomnet; diseases=tb)</code></pre>
+<h2 class="anchored" data-anchor-id="running-a-single-scenario">Running a single scenario</h2>
+<p>Let’s start by running the baseline scenario:</p>
+<div id="c23f91c7" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>baseline_sim <span class="op">=</span> build_sim(scenarios[<span class="st">'Baseline'</span>])</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>baseline_sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<pre><code>Sim(No interventions; n=100000 (10000 agents); 1975-01-01—2030-12-31; diseases=tb)</code></pre>
 </div>
 </div>
 </section>
 <section id="exploring-baseline-results" class="level2">
-<h2 class="anchored" data-anchor-id="exploring-baseline-results">Exploring Baseline Results</h2>
-<p>Let’s examine the baseline simulation results:</p>
-<div id="cd4d778c" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Get baseline results</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>baseline_results <span class="op">=</span> baseline_sim.results.flatten()</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Display available result keys</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Available result metrics:"</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key <span class="kw">in</span> baseline_results.keys():</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  - </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Show some key metrics</span></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Key TB metrics:"</span>)</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>tb_metrics <span class="op">=</span> [key <span class="cf">for</span> key <span class="kw">in</span> baseline_results.keys() <span class="cf">if</span> <span class="st">'tb'</span> <span class="kw">in</span> key.lower()]</span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> metric <span class="kw">in</span> tb_metrics[:<span class="dv">10</span>]:  <span class="co"># Show first 10 TB metrics</span></span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>    value <span class="op">=</span> baseline_results[metric]</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">hasattr</span>(value, <span class="st">'__len__'</span>) <span class="kw">and</span> <span class="bu">len</span>(value) <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>metric<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> (final value)"</span>)</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"  </span><span class="sc">{</span>metric<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="exploring-baseline-results">Exploring baseline results</h2>
+<p>The results of the TB model are in <code>sim.results.tb</code>: the number in each state (<code>infection</code>, <code>symptomatic</code>, …), the number of people making each transition (<code>transmission</code>, <code>tb_death</code>, <code>diagnosis</code>, …) and its running total (<code>tb_death.cum</code>, …), and summaries such as <code>infectious</code>, <code>active</code>, and <code>prevalence_active</code>:</p>
+<div id="af8d94e3" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> baseline_sim.results.tb</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'TB results:'</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sc.strjoin(res.keys()))</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">Key TB results at the end:'</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key <span class="kw">in</span> [<span class="st">'infection'</span>, <span class="st">'active'</span>, <span class="st">'infectious'</span>, <span class="st">'prevalence_active'</span>]:</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>res[key][<span class="op">-</span><span class="dv">1</span>]<span class="sc">:,.4g}</span><span class="ss">'</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'  TB deaths in all: </span><span class="sc">{</span>res<span class="sc">.</span>tb_death<span class="sc">.</span>cum[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'  Infections in all: </span><span class="sc">{</span>res<span class="sc">.</span>transmission<span class="sc">.</span>cum[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:,.0f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Available result metrics:
-  - randomnet_n_edges
-  - tb_n_susceptible
-  - tb_n_infected
-  - tb_n_on_treatment
-  - tb_n_ever_infected
-  - tb_prevalence
-  - tb_new_infections
-  - tb_cum_infections
-  - tb_n_susceptible_15+
-  - tb_n_infection
-  - tb_n_infection_15+
-  - tb_n_cleared
-  - tb_n_cleared_15+
-  - tb_n_non_infectious
-  - tb_n_non_infectious_15+
-  - tb_n_asymptomatic
-  - tb_n_asymptomatic_15+
-  - tb_n_symptomatic
-  - tb_n_symptomatic_15+
-  - tb_n_treatment
-  - tb_n_treatment_15+
-  - tb_n_dead
-  - tb_n_dead_15+
-  - tb_n_removed
-  - tb_n_removed_15+
-  - tb_n_infectious
-  - tb_n_infectious_15+
-  - tb_new_active
-  - tb_new_active_15+
-  - tb_new_deaths
-  - tb_new_deaths_15+
-  - tb_prevalence_active
-  - tb_incidence_kpy
-  - tb_deaths_ppy
-  - tb_new_notifications_15+
-  - tb_n_detectable_15+
-  - n_alive
-  - n_female
-  - new_deaths
-  - new_emigrants
-  - cum_deaths
+<pre><code>TB results:
+timevec, susceptible, infection, cleared, recovered, non_infectious, asymptomatic, symptomatic, treatment, treated, relapsing, transmission, reinfect_cle, reinfect_rec, reinfect_trd, clearance, latent_non, latent_asy, recovery, worsening, improvement, symptoms, remission, tb_death, diagnosis, failure, completion, completion.treated, completion.relapsing, relapse, births, replace, deaths, infectious, active, prevalence_active, infected, prevalence
 
-Key TB metrics:
-  tb_n_susceptible: 379.000 (final value)
-  tb_n_infected: 0.000 (final value)
-  tb_n_on_treatment: 0.000 (final value)
-  tb_n_ever_infected: 117.000 (final value)
-  tb_prevalence: 0.000 (final value)
-  tb_new_infections: 0.000 (final value)
-  tb_cum_infections: 0.000 (final value)
-  tb_n_susceptible_15+: 101.000 (final value)
-  tb_n_infection: 0.000 (final value)
-  tb_n_infection_15+: 0.000 (final value)</code></pre>
+Key TB results at the end:
+  infection: 1,940
+  active: 2,710
+  infectious: 610
+  prevalence_active: 0.006038
+  TB deaths in all: 6,390
+  Infections in all: 110,500</code></pre>
 </div>
 </div>
 </section>
 <section id="plotting-baseline-results" class="level2">
-<h2 class="anchored" data-anchor-id="plotting-baseline-results">Plotting Baseline Results</h2>
-<p>Let’s create some basic plots to visualize the baseline TB dynamics:</p>
-<div id="bb9996a9" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>baseline_sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Figure(1200x900)</code></pre>
-</div>
+<h2 class="anchored" data-anchor-id="plotting-baseline-results">Plotting baseline results</h2>
+<p><code>sim.plot()</code> plots a selection of the TB results:</p>
+<div id="ca386466" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>baseline_sim.plot()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tb_interventions_tutorial_files/figure-html/cell-8-output-2.png" width="1250" height="884" class="figure-img"></p>
+<p><img src="tb_interventions_tutorial_files/figure-html/cell-9-output-1.png" width="758" height="566" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
 </section>
 <section id="running-multiple-scenarios" class="level2">
-<h2 class="anchored" data-anchor-id="running-multiple-scenarios">Running Multiple Scenarios</h2>
-<p>Now let’s run multiple scenarios to compare the effects of different interventions:</p>
-<div id="c89e638e" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_scenarios(scenario_names<span class="op">=</span><span class="va">None</span>, plot<span class="op">=</span><span class="va">True</span>):</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Run multiple scenarios and optionally plot results."""</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    all_scenarios <span class="op">=</span> get_scenarios()</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> scenario_names <span class="kw">is</span> <span class="va">None</span>:</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>        scenario_names <span class="op">=</span> [<span class="st">'Baseline'</span>, <span class="st">'Single BCG'</span>, <span class="st">'TPT Intervention'</span>]</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    results <span class="op">=</span> {}</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name <span class="kw">in</span> scenario_names:</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="kw">in</span> all_scenarios:</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Running: </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>            scenario <span class="op">=</span> all_scenarios[name]</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>            sim <span class="op">=</span> build_sim(scenario<span class="op">=</span>scenario)</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>            sim.run()</span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>            results[name] <span class="op">=</span> sim.results.flatten()</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"Warning: Scenario '</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">' not found"</span>)</span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> plot:</span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>        tbsim.plot(results)</span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> results</span>
-<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Run selected scenarios</span></span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>selected_scenarios <span class="op">=</span> [<span class="st">'Baseline'</span>, <span class="st">'Single BCG'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="running-multiple-scenarios">Running multiple scenarios</h2>
+<p>Now let’s run several scenarios and compare them. <a href="https://docs.starsim.org/api/run.html#starsim.run.parallel" title="0"><code>ss.parallel()</code></a> runs a list of sims (here one after another, with <code>workers=1</code>), and the MultiSim it returns plots them together:</p>
+<div id="045b5fab" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_scenarios(scenario_names<span class="op">=</span><span class="va">None</span>, plot<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Run several scenarios, and optionally plot them together """</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    all_scenarios <span class="op">=</span> get_scenarios()</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    scenario_names <span class="op">=</span> sc.ifelse(scenario_names, <span class="bu">list</span>(all_scenarios.keys()))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> [build_sim(sc.mergedicts(all_scenarios[name], <span class="bu">dict</span>(name<span class="op">=</span>name))) <span class="cf">for</span> name <span class="kw">in</span> scenario_names]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    msim <span class="op">=</span> ss.parallel(sims, workers<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> plot:</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        msim.plot(key<span class="op">=</span>[<span class="st">'tb_infectious'</span>, <span class="st">'tb_prevalence_active'</span>, <span class="st">'tb_transmission'</span>, <span class="st">'tb_tb_death'</span>])</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        plt.show()</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> msim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="creating-comparison-plots" class="level2">
-<h2 class="anchored" data-anchor-id="creating-comparison-plots">Creating Comparison Plots</h2>
-<p>Let’s create a function to compare results across different scenarios:</p>
-<div id="9e5edf11" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> run_scenarios(selected_scenarios, plot<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># print(f"\nCompleted {len(results)} scenarios successfully!")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>
-Running: Baseline
-
-Running: Single BCG</code></pre>
-</div>
+<h2 class="anchored" data-anchor-id="creating-comparison-plots">Creating comparison plots</h2>
+<p>Let’s run every scenario and plot the results together:</p>
+<div id="633e1a46" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> run_scenarios()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tb_interventions_tutorial_files/figure-html/cell-10-output-2.png" width="2792" height="1093" class="figure-img"></p>
+<p><img src="tb_interventions_tutorial_files/figure-html/cell-11-output-1.png" width="758" height="566" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+<p>BCG and TPT both slow progression from latent infection to active TB, so they lower TB gradually; the care cascade finds and treats people with symptomatic TB, which also stops them from transmitting, so it lowers TB the most. Halving transmission lowers TB for a decade, and transmission 1.4 times higher from 2000 raises it well above the baseline.</p>
 </section>
 <section id="intervention-impact-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="intervention-impact-analysis">Intervention Impact Analysis</h2>
-<p>Let’s analyze the impact of interventions by calculating key metrics:</p>
-<div id="479d3ac0" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analyze_intervention_impact(results):</span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Analyze the impact of interventions compared to baseline."""</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'Baseline'</span> <span class="kw">not</span> <span class="kw">in</span> results:</span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Warning: Baseline scenario not found for comparison"</span>)</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>    baseline <span class="op">=</span> results[<span class="st">'Baseline'</span>]</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Intervention Impact Analysis (compared to Baseline):"</span>)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"="</span> <span class="op">*</span> <span class="dv">60</span>)</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, result <span class="kw">in</span> results.items():</span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="op">==</span> <span class="st">'Baseline'</span>:</span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>            </span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">:"</span>)</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Compare final prevalence</span></span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="st">'tb_prevalence'</span> <span class="kw">in</span> result <span class="kw">and</span> <span class="st">'tb_prevalence'</span> <span class="kw">in</span> baseline:</span>
-<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a>            baseline_final <span class="op">=</span> baseline[<span class="st">'tb_prevalence'</span>][<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>            intervention_final <span class="op">=</span> result[<span class="st">'tb_prevalence'</span>][<span class="op">-</span><span class="dv">1</span>]</span>
-<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a>            reduction <span class="op">=</span> ((baseline_final <span class="op">-</span> intervention_final) <span class="op">/</span> baseline_final) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  Final TB Prevalence: </span><span class="sc">{</span>intervention_final<span class="sc">:.3f}</span><span class="ss"> (vs </span><span class="sc">{</span>baseline_final<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
-<span id="cb18-25"><a href="#cb18-25" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  Prevalence Reduction: </span><span class="sc">{</span>reduction<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb18-26"><a href="#cb18-26" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb18-27"><a href="#cb18-27" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Compare cumulative deaths</span></span>
-<span id="cb18-28"><a href="#cb18-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="st">'tb_deaths'</span> <span class="kw">in</span> result <span class="kw">and</span> <span class="st">'tb_deaths'</span> <span class="kw">in</span> baseline:</span>
-<span id="cb18-29"><a href="#cb18-29" aria-hidden="true" tabindex="-1"></a>            baseline_deaths <span class="op">=</span> np.<span class="bu">sum</span>(baseline[<span class="st">'tb_deaths'</span>])</span>
-<span id="cb18-30"><a href="#cb18-30" aria-hidden="true" tabindex="-1"></a>            intervention_deaths <span class="op">=</span> np.<span class="bu">sum</span>(result[<span class="st">'tb_deaths'</span>])</span>
-<span id="cb18-31"><a href="#cb18-31" aria-hidden="true" tabindex="-1"></a>            death_reduction <span class="op">=</span> ((baseline_deaths <span class="op">-</span> intervention_deaths) <span class="op">/</span> baseline_deaths) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb18-32"><a href="#cb18-32" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  Total TB Deaths: </span><span class="sc">{</span>intervention_deaths<span class="sc">:.0f}</span><span class="ss"> (vs </span><span class="sc">{</span>baseline_deaths<span class="sc">:.0f}</span><span class="ss">)"</span>)</span>
-<span id="cb18-33"><a href="#cb18-33" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  Death Reduction: </span><span class="sc">{</span>death_reduction<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb18-34"><a href="#cb18-34" aria-hidden="true" tabindex="-1"></a>        </span>
-<span id="cb18-35"><a href="#cb18-35" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Compare average incidence</span></span>
-<span id="cb18-36"><a href="#cb18-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="st">'tb_incidence'</span> <span class="kw">in</span> result <span class="kw">and</span> <span class="st">'tb_incidence'</span> <span class="kw">in</span> baseline:</span>
-<span id="cb18-37"><a href="#cb18-37" aria-hidden="true" tabindex="-1"></a>            baseline_avg_incidence <span class="op">=</span> np.mean(baseline[<span class="st">'tb_incidence'</span>])</span>
-<span id="cb18-38"><a href="#cb18-38" aria-hidden="true" tabindex="-1"></a>            intervention_avg_incidence <span class="op">=</span> np.mean(result[<span class="st">'tb_incidence'</span>])</span>
-<span id="cb18-39"><a href="#cb18-39" aria-hidden="true" tabindex="-1"></a>            incidence_reduction <span class="op">=</span> ((baseline_avg_incidence <span class="op">-</span> intervention_avg_incidence) <span class="op">/</span> baseline_avg_incidence) <span class="op">*</span> <span class="dv">100</span></span>
-<span id="cb18-40"><a href="#cb18-40" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  Average Incidence: </span><span class="sc">{</span>intervention_avg_incidence<span class="sc">:.3f}</span><span class="ss"> (vs </span><span class="sc">{</span>baseline_avg_incidence<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
-<span id="cb18-41"><a href="#cb18-41" aria-hidden="true" tabindex="-1"></a>            <span class="bu">print</span>(<span class="ss">f"  Incidence Reduction: </span><span class="sc">{</span>incidence_reduction<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
-<span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the analysis</span></span>
-<span id="cb18-44"><a href="#cb18-44" aria-hidden="true" tabindex="-1"></a>analyze_intervention_impact(results)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="intervention-impact-analysis">Intervention impact analysis</h2>
+<p>Let’s analyze the impact of each intervention by comparing key results with the baseline:</p>
+<div id="6a3dd684" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analyze_intervention_impact(msim):</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Compare the results of each scenario with the baseline """</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> {sim.label:sim <span class="cf">for</span> sim <span class="kw">in</span> msim.sims}</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'Baseline'</span> <span class="kw">not</span> <span class="kw">in</span> sims:</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">'Warning: no baseline scenario to compare with'</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    base <span class="op">=</span> sims[<span class="st">'Baseline'</span>].results.tb</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'Intervention impact (compared with the baseline):'</span>)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'='</span> <span class="op">*</span> <span class="dv">60</span>)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, sim <span class="kw">in</span> sims.items():</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="op">==</span> <span class="st">'Baseline'</span>:</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        res <span class="op">=</span> sim.results.tb</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'</span><span class="ch">\n</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">:'</span>)</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Final prevalence of active TB</span></span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>        before, after <span class="op">=</span> base.prevalence_active[<span class="op">-</span><span class="dv">1</span>], res.prevalence_active[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'  Final active TB prevalence: </span><span class="sc">{</span>after<span class="sc">:.4f}</span><span class="ss"> (vs </span><span class="sc">{</span>before<span class="sc">:.4f}</span><span class="ss">), </span><span class="sc">{</span>(after <span class="op">-</span> before)<span class="op">/</span>before<span class="sc">:+.0%}</span><span class="ss">'</span>)</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Cumulative TB deaths</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>        before, after <span class="op">=</span> base.tb_death.cum[<span class="op">-</span><span class="dv">1</span>], res.tb_death.cum[<span class="op">-</span><span class="dv">1</span>]</span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'  Total TB deaths: </span><span class="sc">{</span>after<span class="sc">:,.0f}</span><span class="ss"> (vs </span><span class="sc">{</span>before<span class="sc">:,.0f}</span><span class="ss">), </span><span class="sc">{</span>(after <span class="op">-</span> before)<span class="op">/</span>before<span class="sc">:+.0%}</span><span class="ss">'</span>)</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Mean new infections per month</span></span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        before, after <span class="op">=</span> np.mean(base.transmission), np.mean(res.transmission)</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'  Mean new infections per month: </span><span class="sc">{</span>after<span class="sc">:,.0f}</span><span class="ss"> (vs </span><span class="sc">{</span>before<span class="sc">:,.0f}</span><span class="ss">), </span><span class="sc">{</span>(after <span class="op">-</span> before)<span class="op">/</span>before<span class="sc">:+.0%}</span><span class="ss">'</span>)</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span></span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>analyze_intervention_impact(msim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Intervention Impact Analysis (compared to Baseline):
+<pre><code>Intervention impact (compared with the baseline):
 ============================================================
 
 Single BCG:
-  Final TB Prevalence: 0.000 (vs 0.000)
-  Prevalence Reduction: nan%</code></pre>
-</div>
-<div class="cell-output cell-output-stderr">
-<pre><code>/tmp/ipykernel_2920/3857901492.py:23: RuntimeWarning: invalid value encountered in scalar divide
-  reduction = ((baseline_final - intervention_final) / baseline_final) * 100</code></pre>
+  Final active TB prevalence: 0.0065 (vs 0.0060), +8%
+  Total TB deaths: 5,690 (vs 6,390), -11%
+  Mean new infections per month: 161 (vs 164), -2%
+
+TPT:
+  Final active TB prevalence: 0.0046 (vs 0.0060), -25%
+  Total TB deaths: 5,420 (vs 6,390), -15%
+  Mean new infections per month: 155 (vs 164), -6%
+
+Beta change:
+  Final active TB prevalence: 0.0036 (vs 0.0060), -41%
+  Total TB deaths: 2,050 (vs 6,390), -68%
+  Mean new infections per month: 88 (vs 164), -47%
+
+Care cascade:
+  Final active TB prevalence: 0.0003 (vs 0.0060), -95%
+  Total TB deaths: 2,550 (vs 6,390), -60%
+  Mean new infections per month: 100 (vs 164), -39%</code></pre>
 </div>
 </div>
 </section>
 <section id="advanced-custom-scenario-creation" class="level2">
-<h2 class="anchored" data-anchor-id="advanced-custom-scenario-creation">Advanced: Custom Scenario Creation</h2>
-<p>Let’s create a custom scenario to demonstrate how to define your own interventions:</p>
-<div id="d47c2735" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a custom scenario with multiple interventions</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>custom_scenario <span class="op">=</span> {</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'name'</span>: <span class="st">'Combined BCG + TPT + Beta Reduction'</span>,</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">'tbpars'</span>: <span class="bu">dict</span>(</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>        start<span class="op">=</span>ss.date(<span class="st">'1975-01-01'</span>), </span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>        stop<span class="op">=</span>ss.date(<span class="st">'2030-12-31'</span>),</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>        beta<span class="op">=</span><span class="fl">0.0020</span>  <span class="co"># Lower baseline transmission</span></span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'bcgintervention'</span>: <span class="bu">dict</span>(</span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a>        coverage<span class="op">=</span><span class="fl">0.85</span>,</span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>        start<span class="op">=</span>ss.date(<span class="st">'1980-01-01'</span>),</span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>        stop<span class="op">=</span>ss.date(<span class="st">'2020-12-31'</span>),</span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>        age_range<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">5</span>],</span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>    ),</span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">'betabyyear'</span>: <span class="bu">dict</span>(</span>
-<span id="cb21-16"><a href="#cb21-16" aria-hidden="true" tabindex="-1"></a>        years<span class="op">=</span>[<span class="dv">1990</span>, <span class="dv">2000</span>, <span class="dv">2010</span>], </span>
-<span id="cb21-17"><a href="#cb21-17" aria-hidden="true" tabindex="-1"></a>        x_beta<span class="op">=</span>[<span class="fl">0.8</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>]  <span class="co"># Gradual reduction in transmission</span></span>
-<span id="cb21-18"><a href="#cb21-18" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb21-19"><a href="#cb21-19" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb21-20"><a href="#cb21-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-21"><a href="#cb21-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Custom scenario created:"</span>)</span>
-<span id="cb21-22"><a href="#cb21-22" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Name: </span><span class="sc">{</span>custom_scenario[<span class="st">'name'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb21-23"><a href="#cb21-23" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  BCG coverage: </span><span class="sc">{</span>custom_scenario[<span class="st">'bcgintervention'</span>][<span class="st">'coverage'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb21-24"><a href="#cb21-24" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Beta reduction: </span><span class="sc">{</span>custom_scenario[<span class="st">'betabyyear'</span>][<span class="st">'x_beta'</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb21-25"><a href="#cb21-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-26"><a href="#cb21-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Run the custom scenario</span></span>
-<span id="cb21-27"><a href="#cb21-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Running custom scenario..."</span>)</span>
-<span id="cb21-28"><a href="#cb21-28" aria-hidden="true" tabindex="-1"></a>custom_sim <span class="op">=</span> build_sim(scenario<span class="op">=</span>custom_scenario)</span>
-<span id="cb21-29"><a href="#cb21-29" aria-hidden="true" tabindex="-1"></a>custom_sim.run()</span>
-<span id="cb21-30"><a href="#cb21-30" aria-hidden="true" tabindex="-1"></a>custom_results <span class="op">=</span> custom_sim.results.flatten()</span>
-<span id="cb21-31"><a href="#cb21-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-32"><a href="#cb21-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Custom scenario completed!"</span>)</span>
-<span id="cb21-33"><a href="#cb21-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-34"><a href="#cb21-34" aria-hidden="true" tabindex="-1"></a><span class="co"># Add to results for comparison</span></span>
-<span id="cb21-35"><a href="#cb21-35" aria-hidden="true" tabindex="-1"></a>results[<span class="st">'Custom Combined'</span>] <span class="op">=</span> custom_results</span>
-<span id="cb21-36"><a href="#cb21-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-37"><a href="#cb21-37" aria-hidden="true" tabindex="-1"></a>tbsim.plot(results, n_cols<span class="op">=</span><span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 class="anchored" data-anchor-id="advanced-custom-scenario-creation">Advanced: custom scenario creation</h2>
+<p>Let’s create a custom scenario that combines several interventions, with lower transmission than the default (<code>beta</code> is 9 contacts per person per year by default):</p>
+<div id="a01831ae" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>custom_scenario <span class="op">=</span> <span class="bu">dict</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    name       <span class="op">=</span> <span class="st">'Combined'</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    tbpars     <span class="op">=</span> <span class="bu">dict</span>(beta<span class="op">=</span><span class="dv">7</span>), <span class="co"># Lower baseline transmission</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    bcg        <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.85</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    tpt        <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.7</span>, start<span class="op">=</span><span class="st">'1990'</span>, stop<span class="op">=</span><span class="st">'2025'</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    betabyyear <span class="op">=</span> <span class="bu">dict</span>(years<span class="op">=</span>[<span class="st">'1990'</span>, <span class="st">'2000'</span>, <span class="st">'2010'</span>], by<span class="op">=</span>[<span class="fl">0.8</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>]), <span class="co"># A gradual fall in transmission</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Custom scenario:'</span>)</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> custom_scenario.items():</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>custom_sim <span class="op">=</span> build_sim(custom_scenario)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>custom_sim.run()</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.MultiSim([baseline_sim, custom_sim])</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>msim.plot(key<span class="op">=</span>[<span class="st">'tb_infectious'</span>, <span class="st">'tb_prevalence_active'</span>, <span class="st">'tb_transmission'</span>, <span class="st">'tb_tb_death'</span>])</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Custom scenario created:
-  Name: Combined BCG + TPT + Beta Reduction
-  BCG coverage: 0.85
-  Beta reduction: [0.8, 0.6, 0.4]
-
-Running custom scenario...
-Custom scenario completed!</code></pre>
+<pre><code>Custom scenario:
+  name: Combined
+  tbpars: {'beta': 7}
+  bcg: {'coverage': 0.85, 'start': '1980', 'stop': '2020'}
+  tpt: {'coverage': 0.7, 'start': '1990', 'stop': '2025'}
+  betabyyear: {'years': ['1990', '2000', '2010'], 'by': [0.8, 0.6, 0.4]}</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tb_interventions_tutorial_files/figure-html/cell-12-output-2.png" width="1993" height="1393" class="figure-img"></p>
-</figure>
-</div>
-</div>
-<div class="cell-output cell-output-display" data-execution_count="11">
-<div>
-<figure class="figure">
-<p><img src="tb_interventions_tutorial_files/figure-html/cell-12-output-3.png" width="1993" height="1393" class="figure-img"></p>
+<p><img src="tb_interventions_tutorial_files/figure-html/cell-13-output-2.png" width="758" height="566" class="figure-img"></p>
 </figure>
 </div>
 </div>
 </div>
+</section>
+<section id="the-care-cascade-step-by-step" class="level2">
+<h2 class="anchored" data-anchor-id="the-care-cascade-step-by-step">The care cascade, step by step</h2>
+<p><a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a> is one test followed by treatment. A cascade with more steps is built from the same pieces: here people with symptomatic TB who seek care are screened with computer-aided detection of chest X-rays (CAD), those who screen positive are confirmed with Xpert, and 90% of those confirmed start treatment (the TB model’s <code>diagnosis</code> transition). Each step after the first is given the people an earlier step found (<code>when=screen.positive</code>), and every step goes in the interventions:</p>
+<div id="86b448ba" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tb_pars).stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>])</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>screen <span class="op">=</span> ss.screen(tbsim.CAD(), who<span class="op">=</span>tb.symptomatic, coverage<span class="op">=</span><span class="fl">0.1</span>, when<span class="op">=</span>ss.schedule(every<span class="op">=</span>ss.months(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>), name<span class="op">=</span><span class="st">'screen'</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>confirm <span class="op">=</span> ss.screen(tbsim.Xpert(), when<span class="op">=</span>screen.positive, coverage<span class="op">=</span><span class="fl">0.8</span>, name<span class="op">=</span><span class="st">'confirm'</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>start_tx <span class="op">=</span> ss.treat(ss.Treatment(moves<span class="op">=</span><span class="st">'diagnosis'</span>), when<span class="op">=</span>confirm.positive, coverage<span class="op">=</span><span class="fl">0.9</span>, name<span class="op">=</span><span class="st">'start_tx'</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>cascade_sim <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>[screen, confirm, start_tx], <span class="op">**</span>sim_pars).run()</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> cascade_sim.results</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Screened:  </span><span class="sc">{</span>r<span class="sc">.</span>screen<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Confirmed: </span><span class="sc">{</span>r<span class="sc">.</span>confirm<span class="sc">.</span>positive<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss"> of </span><span class="sc">{</span>r<span class="sc">.</span>confirm<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss"> tested'</span>)</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Treated:   </span><span class="sc">{</span>r<span class="sc">.</span>start_tx<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Completed: </span><span class="sc">{</span>r<span class="sc">.</span>tb<span class="sc">.</span>completion<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">, failed: </span><span class="sc">{</span>r<span class="sc">.</span>tb<span class="sc">.</span>failure<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Screened:  5,700
+Confirmed: 2,580 of 2,900 tested
+Treated:   2,360
+Completed: 1,660, failed: 680</code></pre>
+</div>
+</div>
+</section>
+<section id="household-contact-tracing" class="level2">
+<h2 class="anchored" data-anchor-id="household-contact-tracing">Household contact tracing</h2>
+<p>When someone starts treatment, the people they live with can be traced: <code>tbsim.contact_tracing(tb)</code> tests the household contacts of everyone who starts treatment, starts treatment for those who test positive, and gives TPT to those with a latent infection who test negative. It needs to know who each person’s contacts are, so it runs as agents, with a household network:</p>
+<div id="e65a90e9" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tb_pars)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>household <span class="op">=</span> ssl.HouseholdNet(dhs_data<span class="op">=</span><span class="st">'default'</span>, dynamic<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>interventions <span class="op">=</span> [tbsim.care(tb, seeking<span class="op">=</span>ss.peryear(<span class="fl">1.0</span>)), tbsim.contact_tracing(tb)]</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>tracing_sim <span class="op">=</span> ss.Sim(tb, networks<span class="op">=</span>household, interventions<span class="op">=</span>interventions, solver<span class="op">=</span><span class="st">'abm'</span>, n_agents<span class="op">=</span><span class="dv">10_000</span>, start<span class="op">=</span><span class="dv">2000</span>, stop<span class="op">=</span><span class="dv">2010</span>, dt<span class="op">=</span>ss.weeks(<span class="dv">1</span>), verbose<span class="op">=</span><span class="dv">0</span>).run()</span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> tracing_sim.results</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Started treatment:  </span><span class="sc">{</span>r<span class="sc">.</span>tb<span class="sc">.</span>diagnosis<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Contacts tested:    </span><span class="sc">{</span>r<span class="sc">.</span>tracing<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">, of whom </span><span class="sc">{</span>r<span class="sc">.</span>tracing<span class="sc">.</span>positive<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss"> tested positive'</span>)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Contacts given TPT: </span><span class="sc">{</span>r<span class="sc">.</span>tracing_prevention<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Started treatment:  179
+Contacts tested:    415, of whom 52 tested positive
+Contacts given TPT: 201</code></pre>
+</div>
+</div>
+<p>Contact tracing is <code>ss.screen(..., when=tb.diagnosis, trace='householdnet')</code>: <code>trace=</code> delivers to the contacts, in a network, of the people <code>when=</code> selects, so any network can be traced, and any product delivered to the contacts.</p>
 </section>
 <section id="summary-and-key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="summary-and-key-takeaways">Summary and Key Takeaways</h2>
+<h2 class="anchored" data-anchor-id="summary-and-key-takeaways">Summary and key takeaways</h2>
 <p>In this tutorial, we’ve learned how to:</p>
 <ol type="1">
-<li><strong>Build TB simulations</strong> with intervention capabilities using <code>tbsim</code> and <code>starsim</code></li>
+<li><strong>Build TB simulations</strong> with interventions using <code>tbsim</code> and <code>starsim</code></li>
 <li><strong>Define different intervention types</strong>:
 <ul>
-<li><strong>BCG vaccination</strong>: Reduces TB transmission and severity</li>
-<li><strong>TPT (Tuberculosis Preventive Therapy)</strong>: Prevents progression from latent to active TB</li>
-<li><strong>Beta changes</strong>: Modifies transmission rates over time</li>
+<li><strong>BCG vaccination</strong> (<code>tbsim.BCG()</code> with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.vaccinate" title="0"><code>ss.vaccinate()</code></a>): slows progression to active TB, speeds recovery, and lowers TB mortality for those who respond</li>
+<li><strong>TPT</strong> (<code>tbsim.TPT()</code> with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.treat" title="0"><code>ss.treat()</code></a>): slows progression from latent infection to active TB while it protects</li>
+<li><strong>Changes in transmission</strong> (<a href="https://docs.starsim.org/api/connectors.html#starsim.connectors.modify" title="0"><code>ss.modify()</code></a> with an <code>ss.timeseries</code>): multiply the transmission rate from given years on</li>
+<li><strong>The care cascade</strong> (<a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a>, or tests chained with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen()</code></a>): finds and treats people with TB</li>
+<li><strong>Household contact tracing</strong> (<code>tbsim.contact_tracing()</code>): tests the contacts of people starting treatment, and treats them or gives them TPT</li>
 </ul></li>
-<li><strong>Run multiple scenarios</strong> and compare their impacts</li>
-<li><strong>Analyze intervention effectiveness</strong> through key metrics like prevalence, incidence, and mortality</li>
-<li><strong>Create custom scenarios</strong> with multiple interventions</li>
+<li><strong>Run multiple scenarios</strong> with <a href="https://docs.starsim.org/api/run.html#starsim.run.MultiSim" title="0"><code>ss.MultiSim</code></a> and compare their impacts</li>
+<li><strong>Analyze intervention effectiveness</strong> through prevalence, deaths, and new infections</li>
+<li><strong>Create custom scenarios</strong> that combine interventions</li>
 </ol>
 <section id="key-findings" class="level3">
-<h3 class="anchored" data-anchor-id="key-findings">Key Findings:</h3>
+<h3 class="anchored" data-anchor-id="key-findings">Key findings</h3>
+<p>In these simulations:</p>
 <ul>
-<li><strong>BCG vaccination</strong> shows significant impact on reducing TB prevalence, especially when targeting young children</li>
-<li><strong>TPT interventions</strong> can be effective in reducing TB incidence and mortality</li>
-<li><strong>Combined interventions</strong> often provide the best outcomes</li>
-<li><strong>Transmission rate modifications</strong> (beta changes) can simulate public health measures or environmental changes</li>
+<li><strong>The care cascade</strong> has the largest impact, since treating people with TB also stops them from transmitting</li>
+<li><strong>BCG</strong> and <strong>TPT</strong> lower TB more gradually, since they act on progression from latent infection</li>
+<li><strong>Combined interventions</strong> with lower transmission bring TB down the furthest</li>
+<li><strong>Changes in transmission</strong> can represent public health measures or changes in living conditions</li>
 </ul>
+<p>These simulations use 10,000 agents, so results vary from run to run; use more agents, or several runs with different seeds, for firm comparisons.</p>
 </section>
 <section id="next-steps" class="level3">
-<h3 class="anchored" data-anchor-id="next-steps">Next Steps:</h3>
-<p>You can extend this tutorial by: - Exploring different parameter combinations - Adding more complex intervention scenarios - Incorporating additional comorbidities (HIV, malnutrition) - Analyzing cost-effectiveness of interventions - Running sensitivity analyses on key parameters</p>
+<h3 class="anchored" data-anchor-id="next-steps">Next steps</h3>
+<p>You can extend this tutorial by:</p>
+<ul>
+<li>Exploring different parameter combinations</li>
+<li>Adding more complex intervention scenarios, such as a contact network (<code>networks=ss.RandomNet()</code>)</li>
+<li>Incorporating comorbidities (HIV, malnutrition)</li>
+<li>Analyzing cost-effectiveness: products take a <code>cost=</code></li>
+<li>Running sensitivity analyses on key parameters</li>
+</ul>
 </section>
 </section>
 <section id="references-and-further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="references-and-further-reading">References and Further Reading</h2>
+<h2 class="anchored" data-anchor-id="references-and-further-reading">References and further reading</h2>
 <ul>
-<li><strong>tbsim documentation</strong>: For detailed API reference and advanced features</li>
-<li><strong>starsim documentation</strong>: For general simulation framework capabilities</li>
-<li><strong>TB modeling literature</strong>: For epidemiological context and validation</li>
-<li><strong>Intervention studies</strong>: For real-world intervention effectiveness data</li>
+<li><strong>TBsim documentation</strong>: for the API reference and other tutorials, including <a href="../tutorials/resistance_tutorial.html">drug resistance</a></li>
+<li><strong>Starsim documentation</strong>: for products, deliveries, and running multiple simulations</li>
+<li><strong>TB modeling literature</strong>: for epidemiological context and validation</li>
+<li><strong>Intervention studies</strong>: for real-world intervention effectiveness data</li>
 </ul>
-<p>This tutorial provides a foundation for TB intervention modeling that can be adapted for specific research questions and policy analysis.</p>
 
 
 </section>
@@ -1142,15 +994,50 @@ Custom scenario completed!</code></pre>
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -1229,7 +1116,8 @@ Custom scenario completed!</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1238,8 +1126,69 @@ Custom scenario completed!</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1253,6 +1202,7 @@ Custom scenario completed!</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1415,44 +1365,54 @@ Custom scenario completed!</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1551,15 +1511,18 @@ Custom scenario completed!</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
       <a href="../tutorials/tuberculosis_sim.html" class="pagination-link" aria-label="How to create a TB simulation">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">How to create a TB simulation</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../tutorials/run_tbhiv_scens.html" class="pagination-link" aria-label="Running TB HIV scenarios">
-        <span class="nav-page-text">Running TB HIV scenarios</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../tutorials/run_tbhiv_scens.html" class="pagination-link" aria-label="Running TB-HIV scenarios">
+        <span class="nav-page-text">Running TB-HIV scenarios</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1570,7 +1533,7 @@ Custom scenario completed!</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v0.10.4 (2026-11-01).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
