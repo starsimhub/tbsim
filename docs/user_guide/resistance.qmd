@@ -61,7 +61,7 @@ def run(drugs=['RIF'], stop=2040, **kwargs):
 | Transmission bottleneck | Someone with several strains is as infectious as the fittest, and passes each on in proportion to its fitness |
 | Solver | The same model runs as an ODE (with no network), as a stochastic compartmental model, or as agents |
 
-Only the states of infection and disease (`infection`, `non_infectious`, `asymptomatic`, `symptomatic`, `treatment`) are split by strain; everything else about the model is unchanged, so every intervention for `tbsim.TB` works with it.
+Only the states of infection and disease (`infection`, `non_infectious`, `non_infectious_post`, `asymptomatic`, `symptomatic`, `treatment`) are split by strain; everything else about the model is unchanged, so every intervention for `tbsim.TB` works with it.
 
 ## Building a multi-strain simulation
 

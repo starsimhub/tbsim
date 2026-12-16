@@ -37,7 +37,7 @@ groups = dict(
     susceptible = ['susceptible'],
     latent      = ['infection'],
     cleared     = ['cleared', 'recovered', 'treated'],
-    active      = ['non_infectious', 'asymptomatic', 'symptomatic'],
+    active      = ['non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic'],
     infectious  = ['asymptomatic', 'symptomatic'],
 )
 

@@ -180,5 +180,6 @@ def nutrition_effects(tb, rr_activation=ones_rr, rr_clearance=ones_rr, rel_sus=c
         ss.modify(tb.latent_asy, multiply=per_agent(rr_activation), name='nutrition_latent_asy'),
         ss.modify(tb.latent_non, multiply=per_agent(rr_activation), name='nutrition_latent_non'),
         ss.modify(tb.recovery, multiply=per_agent(rr_clearance), name='nutrition_recovery'),
+        ss.modify(tb.recovery_post, multiply=per_agent(rr_clearance), name='nutrition_recovery_post'),
         ss.modify(tb.rel_sus, multiply=per_agent(rel_sus), name='nutrition_rel_sus'),
     ]

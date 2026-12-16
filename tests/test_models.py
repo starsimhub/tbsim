@@ -19,7 +19,7 @@ def test_lshtm_ode():
     sim = ss.Sim(tbsim.TB(init_n=dict(symptomatic=1000)), start=1920, stop=2020, **kw).run()
     res = sim.results.tb
     for key in ['SUSCEPTIBLE', 'INFECTION', 'CLEARED', 'RECOVERED', 'NON_INFECTIOUS', 'ASYMPTOMATIC', 'SYMPTOMATIC']:
-        model = res[f'{key.lower()}'].values # Both at the start of each year
+        model = res['non_infectious_total' if key == 'NON_INFECTIOUS' else key.lower()].values # Both at the start of each year; non-infectious TB is two states
         diff = np.abs(model - ref[key]).max()/ref[key].max()
         print(f'{key:15s} differs from the reference by {diff:0.1e}')
         assert diff < 1e-4
@@ -29,7 +29,7 @@ def test_lshtm_ode():
 @sc.timer()
 def test_resistant_ode():
     """ As an ODE, the model with resistance is the reference ODE (two_strain_ode.R, as ported to Python), in every compartment and for each strain """
-    names = dict(SUS='susceptible', CLE='cleared', REC='recovered', TRD='treated', L='infection', N='non_infectious', AS='asymptomatic', SY='symptomatic', TA='treat_asy', TY='treat_sym')
+    names = dict(SUS='susceptible', CLE='cleared', REC='recovered', TRD='treated', L='infection', N='non_infectious_total', AS='asymptomatic', SY='symptomatic', TA='treat_asy', TY='treat_sym')
     level = dict(A='DS', B='R', AB='DS+R') # The sets of strains carried
     flags = dict(transmission_independent=True, prog_resist_mix=False, prog_select_fitness=True, p_multi=0.5)
     for refpars,pars in [(dict(), dict()), (dict(rr_reinfection_asy=0.5, **flags), dict(rr_superinfection_asy=0.5, **flags))]:

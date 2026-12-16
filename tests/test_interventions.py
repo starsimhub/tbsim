@@ -25,7 +25,7 @@ def run(tb, interventions=None, solver='ode', **kwargs):
 def test_tests():
     """ A TB test has a sensitivity for each state, by age """
     xpert = tbsim.Xpert()
-    assert set(xpert.sensitivity) == {'symptomatic', 'asymptomatic', 'non_infectious'}
+    assert set(xpert.sensitivity) == {'symptomatic', 'asymptomatic', 'non_infectious', 'non_infectious_post'}
     assert xpert.sensitivity['symptomatic'].values == [0.73, 0.909]
     assert tbsim.CAD(by_age=False).sensitivity['symptomatic'] == 0.66
     custom = tbsim.test(dict(symptomatic=[0.5, 0.9]))

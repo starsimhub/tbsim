@@ -26,7 +26,7 @@ def run(drugs=['RIF'], stop=2040, **kwargs):
 
 def share_with_several(sim):
     """ The share of people with active TB who carry more than one strain """
-    active = sum(sim.results.tb[state].by('resistance') for state in ['non_infectious', 'asymptomatic', 'symptomatic'])
+    active = sum(sim.results.tb[state].by('resistance') for state in ['non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic'])
     several = [i for i,label in enumerate(active.columns) if '+' in label]
     return active.values[:, several].sum(axis=1)/active.values.sum(axis=1)
 ```
