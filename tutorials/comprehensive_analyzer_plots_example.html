@@ -537,14 +537,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>This notebook shows every plot of the <a href="../api/analyzers.html#tbsim.analyzers.DwellTime" title="0"><code>tbsim.DwellTime</code></a> analyzer, which records how long each agent spends in each TB state, and which state they go to next.</p>
-<div id="0142cc50" class="cell" data-execution_count="1">
+<div id="71a6e833" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="build-a-tb-simulation-with-the-dwell-time-analyzer" class="level2">
 <h2 class="anchored" data-anchor-id="build-a-tb-simulation-with-the-dwell-time-analyzer">Build a TB simulation with the dwell-time analyzer</h2>
 <p>The analyzer follows individual agents, so the simulation runs with agents (here on a random contact network, where <code>beta</code> is the transmission rate per contact per year). A quarter of the agents start with a latent infection, so that there are many transitions to record.</p>
-<div id="b6e34ce6" class="cell" data-execution_count="2">
+<div id="fec4032e" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_sim():</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Create an agent-based TB simulation with the dwell-time analyzer """</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.Sim(</span>
@@ -563,7 +563,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="run-the-simulation-and-get-the-analyzer" class="level2">
 <h2 class="anchored" data-anchor-id="run-the-simulation-and-get-the-analyzer">Run the simulation and get the analyzer</h2>
-<div id="dfad4469" class="cell" data-execution_count="3">
+<div id="3ff54100" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> build_sim()</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>analyzer <span class="op">=</span> sim.analyzers[<span class="dv">0</span>]</span>
@@ -658,7 +658,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="network-graph" class="level2">
 <h2 class="anchored" data-anchor-id="network-graph">1. Network graph</h2>
 <p>A directed graph of the transitions between states, labeled with their mean dwell times and counts.</p>
-<div id="789ad851" class="cell" data-execution_count="4">
+<div id="1816c1a3" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'network'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <pre><code>&lt;Figure size 1440x960 with 0 Axes&gt;</code></pre>
@@ -675,7 +675,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="histograms" class="level2">
 <h2 class="anchored" data-anchor-id="histograms">2. Histograms</h2>
 <p>Histograms of the dwell times in each state, by the state that comes next.</p>
-<div id="2956d946" class="cell" data-execution_count="5">
+<div id="e6856c32" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'histogram'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -689,7 +689,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="survival-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="survival-analysis">3. Survival analysis</h2>
 <p>Kaplan-Meier survival curves of the dwell times.</p>
-<div id="c29523de" class="cell" data-execution_count="6">
+<div id="71491d5f" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'kaplan_meier'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -703,7 +703,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="validation" class="level2">
 <h2 class="anchored" data-anchor-id="validation">4. Validation</h2>
 <p>Histograms of the observed dwell times in each state, to compare with the distributions the model expects.</p>
-<div id="55af78a2" class="cell" data-execution_count="7">
+<div id="30ecaf42" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>analyzer.plot(<span class="st">'validation'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -717,7 +717,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="loading-from-a-file" class="level2">
 <h2 class="anchored" data-anchor-id="loading-from-a-file">5. Loading from a file</h2>
 <p>You can save the dwell-time data to a CSV file, and later create a <a href="../api/analyzers.html#tbsim.analyzers.DwellTime" title="0"><code>tbsim.DwellTime</code></a> from it to plot it.</p>
-<div id="d08990e0" class="cell" data-execution_count="8">
+<div id="e49cadf6" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>file_path <span class="op">=</span> analyzer.save(<span class="st">'dwelltime.csv'</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Saved data file: </span><span class="sc">{</span>file_path<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1282,7 +1282,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

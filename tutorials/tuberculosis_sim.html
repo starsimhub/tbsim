@@ -559,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="packages" class="level2">
 <h2 class="anchored" data-anchor-id="packages">Packages</h2>
-<div id="87af7db5" class="cell" data-execution_count="1">
+<div id="2917f0b2" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -568,13 +568,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-simplest-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="the-simplest-simulation">The simplest simulation</h2>
 <p><a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a> is an <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> that comes with a TB model (<a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a>). TB parameters can be given to it directly, and go to the TB model. Here, <code>beta</code> is the number of effective contacts per person per year; by default, 5% of people start with a latent infection:</p>
-<div id="6ce32d26" class="cell" data-execution_count="2">
+<div id="2d63b7f6" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>ode <span class="op">=</span> tbsim.Sim(beta<span class="op">=</span><span class="dv">9</span>, start<span class="op">=</span><span class="dv">1990</span>, stop<span class="op">=</span><span class="dv">2020</span>, label<span class="op">=</span><span class="st">'ODE'</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>ode.run()</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>ode.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Sim "ODE": tb, 100,000 people, as an ODE, years 1990 to 2019.99 (the last whole step before 2020)
-  Done in 0.0088 s; tb: 28,224 infections; at most 128 infectious, on year 2019.99</code></pre>
+  Done in 0.0073 s; tb: 28,224 infections; at most 128 infectious, on year 2019.99</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
@@ -592,16 +592,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ul>
 <li><code>susceptible</code>: never infected</li>
 <li><code>infection</code>: latent infection</li>
-<li><code>non_infectious</code>, <code>asymptomatic</code>, and <code>symptomatic</code>: active TB (the last two are infectious, asymptomatic TB less so, by the factor <code>trans_asymp</code>)</li>
+<li><code>non_infectious</code>, <code>asymptomatic</code>, and <code>symptomatic</code>: active TB (the last two are infectious, asymptomatic TB less so, by the factor <code>trans_asymp</code>). Someone who becomes non-infectious again after being infectious is in <code>non_infectious_post</code>, which has the same rates, so that incidence counts each episode once</li>
 <li><code>treatment</code> and <code>treated</code>: on treatment, and after completing it</li>
 <li><code>cleared</code> and <code>recovered</code>: no longer infected, after clearing a latent infection or recovering from non-infectious TB</li>
 </ul>
 <p>The rates of the transitions are parameters (all per year), e.g.&nbsp;<code>inf_asy</code> (from latent infection to asymptomatic TB) or <code>sym_dead</code> (TB mortality). <a href="../api/tb.html#tbsim.tb.tb_pars" title="0"><code>tbsim.tb_pars()</code></a> lists every parameter with its default value:</p>
-<div id="9e2309aa" class="cell" data-execution_count="3">
+<div id="e17c2bd0" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tbsim.tb_pars()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>sc.objdict(
-    beta                       = par(peryear(9), bounds=[0, 50]),
+    beta                       = par(peryear(9), bounds=[0, 200]),
     trans_asymp                = 0.82,
     rr_reinfection_cleared     = 1.0,
     rr_reinfection_rec         = 0.21,
@@ -647,7 +647,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Simulation parameters</strong>: a weekly time step (<code>dt=ss.weeks(1)</code>), from 1990 to 2020.</p>
 <p>Since there is a network, the simulation runs with agents.</p>
 <p>To compare agents with an ODE, or to calibrate as an ODE and then run as agents, give the ODE the same network (<code>solver='ode'</code>): the per-contact <code>beta</code> then carries over unchanged. Converting a <code>beta</code> calibrated with homogeneous mixing is needed only to reuse an existing calibration. It matters most with few contacts, long steps, and a model near threshold, since a contact transmits at most once in a step. For K contacts per person and a step D (in years), the per-contact <code>beta</code> is b = −ln(1 − <code>beta</code>·D/K)/D. Each reinfection risk (<code>rr_reinfection_*</code>) and <code>trans_asymp</code> converts as rr′ = −ln(1 − rr·<code>beta</code>·D/K)/(b·D); the result is close to the homogeneous ODE but not exact.</p>
-<div id="e30d76d5" class="cell" data-execution_count="4">
+<div id="850263e2" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_tb():</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Create an agent-based TB simulation """</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(beta<span class="op">=</span><span class="dv">3</span>, init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.10</span>), mu<span class="op">=</span><span class="dv">0</span>)</span>
@@ -669,7 +669,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="run-the-simulation" class="level3">
 <h3 class="anchored" data-anchor-id="run-the-simulation">Run the simulation</h3>
 <p>Now we create and run the simulation. <code>make_tb()</code> returns a <a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a>, so we can use all the methods of <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a>, as well as TB conveniences such as <code>sim.get_tb()</code>.</p>
-<div id="396ccf48" class="cell" data-execution_count="5">
+<div id="b1a1e5da" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> make_tb()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -681,17 +681,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="analyzing-the-results" class="level2">
 <h2 class="anchored" data-anchor-id="analyzing-the-results">Analyzing the results</h2>
-<p>The results of the TB model are in <code>sim.results.tb</code>. For every state there is the number of people in it (e.g.&nbsp;<code>symptomatic</code>), and for every transition the number of people taking it in each time step (e.g.&nbsp;<code>latent_asy</code>, <code>transmission</code> for new infections, or <code>tb_death</code> for TB deaths), with its running total (e.g.&nbsp;<code>tb_death.cum</code>). There are also summary results: <code>infectious</code> (asymptomatic and symptomatic TB), <code>active</code> (also non-infectious TB), and <code>prevalence_active</code> (infectious TB, as a share of everyone). For more information about results, see the <a href="https://docs.starsim.org/api/results.html">Starsim results API</a>.</p>
-<div id="fa76b6fa" class="cell" data-execution_count="6">
+<p>The results of the TB model are in <code>sim.results.tb</code>. For every state there is the number of people in it (e.g.&nbsp;<code>symptomatic</code>), and for every transition the number of people taking it in each time step (e.g.&nbsp;<code>latent_asy</code>, <code>transmission</code> for new infections, or <code>tb_death</code> for TB deaths), with its running total (e.g.&nbsp;<code>tb_death.cum</code>). There are also summary results: <code>infectious</code> (asymptomatic and symptomatic TB), <code>non_infectious_total</code> (both non-infectious states), <code>active</code> (infectious and non-infectious TB), <code>prevalence_active</code> (infectious TB, as a share of everyone), and <code>incidence</code> (new episodes of TB in each time step, counted when someone first becomes infectious in an episode, or relapses after treatment). For more information about results, see the <a href="https://docs.starsim.org/api/results.html">Starsim results API</a>.</p>
+<div id="c5c916f2" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> sim.results.tb</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'The results that you can plot:</span><span class="ch">\n</span><span class="st">'</span>, res.keys())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>The results that you can plot:
- ['timevec', 'susceptible', 'infection', 'cleared', 'recovered', 'non_infectious', 'asymptomatic', 'symptomatic', 'treatment', 'treated', 'transmission', 'reinfect_cle', 'reinfect_rec', 'reinfect_trd', 'clearance', 'latent_non', 'latent_asy', 'recovery', 'worsening', 'improvement', 'symptoms', 'remission', 'tb_death', 'diagnosis', 'failure', 'completion', 'infectious', 'active', 'prevalence_active', 'infected', 'prevalence']</code></pre>
+ ['timevec', 'susceptible', 'infection', 'cleared', 'recovered', 'non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic', 'treatment', 'treated', 'transmission', 'reinfect_cle', 'reinfect_rec', 'reinfect_trd', 'clearance', 'latent_non', 'latent_asy', 'recovery', 'worsening', 'recovery_post', 'worsening_post', 'improvement', 'symptoms', 'remission', 'tb_death', 'diagnosis', 'failure', 'completion', 'infectious', 'non_infectious_total', 'active', 'prevalence_active', 'infected', 'prevalence', 'incidence']</code></pre>
 </div>
 </div>
 <p>Each result has the times it was recorded at (<code>timevec</code>), so it is simple to plot a single one:</p>
-<div id="bfe2afdf" class="cell" data-execution_count="7">
+<div id="4ea0feb7" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>plt.plot(res.timevec, res.prevalence_active)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Prevalence of infectious TB'</span>)</span>
@@ -699,7 +699,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="tuberculosis_sim_files/figure-html/cell-8-output-1.png" width="596" height="432" class="figure-img"></p>
+<p><img src="tuberculosis_sim_files/figure-html/cell-8-output-1.png" width="588" height="432" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -711,9 +711,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="using-starsim" class="level3">
 <h3 class="anchored" data-anchor-id="using-starsim">Using Starsim</h3>
 <p><code>sim.plot()</code> plots a selection of the TB results; give it a list of names to choose others:</p>
-<div id="4cff0d6e" class="cell" data-execution_count="8">
+<div id="aed87bb3" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sim.plot([<span class="st">'tb_infection'</span>, <span class="st">'tb_non_infectious'</span>, <span class="st">'tb_asymptomatic'</span>, <span class="st">'tb_symptomatic'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>sim.plot([<span class="st">'tb_infection'</span>, <span class="st">'tb_non_infectious_total'</span>, <span class="st">'tb_asymptomatic'</span>, <span class="st">'tb_symptomatic'</span>, <span class="st">'tb_incidence'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -733,7 +733,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="using-tbsim" class="level3">
 <h3 class="anchored" data-anchor-id="using-tbsim">Using TBsim</h3>
 <p><a href="../api/plots.html#tbsim.plots.plot" title="0"><code>tbsim.plot()</code></a> plots many results at once, for one or more simulations, each in its own color. Here we compare the ODE with the agent-based simulation. They differ, since with a network <code>beta</code> means something else, and the agents’ population grows. <a href="https://docs.python.org/3/library/select.html#module-select" title="1"><code>select</code></a> chooses which results to plot (see the <a href="../api/plots.html#tbsim.plots.plot" title="0"><code>tbsim.plot()</code></a> documentation for other ways to select them):</p>
-<div id="13453e71" class="cell" data-execution_count="9">
+<div id="3559b99d" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>tbsim.plot(ss.MultiSim([ode, sim]), select<span class="op">=</span>[<span class="st">'infectious'</span>, <span class="st">'prevalence_active'</span>, <span class="st">'transmission'</span>, <span class="st">'tb_death'</span>, <span class="st">'infection'</span>, <span class="st">'treatment'</span>], n_cols<span class="op">=</span><span class="dv">3</span>, row_height<span class="op">=</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -754,9 +754,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="using-your-own-function" class="level3">
 <h3 class="anchored" data-anchor-id="using-your-own-function">Using your own function</h3>
 <p>The results are arrays, so you can also plot them however you like:</p>
-<div id="08028a4b" class="cell" data-execution_count="10">
+<div id="7ebecf2f" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>plt.figure()</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> state <span class="kw">in</span> [<span class="st">'infection'</span>, <span class="st">'non_infectious'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>]:</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> state <span class="kw">in</span> [<span class="st">'infection'</span>, <span class="st">'non_infectious_total'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>]:</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> res[state]</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    plt.plot(res.timevec, result, label<span class="op">=</span>result.label)</span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
@@ -1349,7 +1349,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

@@ -537,14 +537,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>tbsim.hiv_effects(tb, hiv)</code> in the connectors: the modifiers through which HIV speeds progression from latent infection to active TB. Their multipliers by HIV state can be changed, e.g.&nbsp;<code>tbsim.hiv_effects(tb, hiv, aids=3.0)</code>.</li>
 </ul>
 <p>ART can also be delivered at given times, with <code>ss.Delivery(dict(art=True), ...)</code> in the interventions.</p>
-<div id="de7a7219" class="cell" data-execution_count="1">
+<div id="72cad16f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="building-a-tb-hiv-sim" class="level2">
 <h2 class="anchored" data-anchor-id="building-a-tb-hiv-sim">Building a TB-HIV sim</h2>
 <p>The scenarios differ in HIV incidence, the rate at which people start ART, and, in one of them, an ART campaign: a delivery that puts a share of the people with HIV on ART in a given year. With no incidence, there is no HIV. Nothing here needs agents, so the sim runs as an ODE, which is fast.</p>
-<div id="5974aa8a" class="cell" data-execution_count="2">
+<div id="65d4dd31" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim(label<span class="op">=</span><span class="va">None</span>, incidence<span class="op">=</span><span class="dv">0</span>, art_start<span class="op">=</span><span class="dv">0</span>, campaign<span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" A TB-HIV sim, with an ART campaign in the year `campaign` if given """</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>))</span>
@@ -568,7 +568,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="defining-the-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="defining-the-scenarios">Defining the scenarios</h2>
 <p>Incidence that varies in time is given with <code>ss.timeseries()</code>, which holds each value until the next. In the first epidemic, people are infected from 1990 to 2000 only; in the second, from 2000 onwards. People with HIV keep it, so the effect on TB outlasts the infections. <code>art_start</code> is the rate at which people with HIV start ART, per year: 0.02 is slow (about 2% a year) and 0.3 is fast.</p>
-<div id="8b8e06fd" class="cell" data-execution_count="3">
+<div id="caf5f196" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hiv_1990s <span class="op">=</span> ss.timeseries({<span class="dv">1980</span>: ss.peryear(<span class="fl">0.0</span>), <span class="dv">1990</span>: ss.peryear(<span class="fl">0.01</span>), <span class="dv">2001</span>: ss.peryear(<span class="fl">0.0</span>)})</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hiv_2000s <span class="op">=</span> ss.timeseries({<span class="dv">1980</span>: ss.peryear(<span class="fl">0.0</span>), <span class="dv">2000</span>: ss.peryear(<span class="fl">0.02</span>)})</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -584,7 +584,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="running-the-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-scenarios">Running the scenarios</h2>
-<div id="241b782b" class="cell" data-execution_count="4">
+<div id="a3b75012" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> []</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, kwargs <span class="kw">in</span> scenarios.items():</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Running scenario: </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">'</span>)</span>
@@ -605,7 +605,7 @@ Running scenario: HIV from 2000, ART campaign in 2010</code></pre>
 <section id="plotting-the-results" class="level2">
 <h2 class="anchored" data-anchor-id="plotting-the-results">Plotting the results</h2>
 <p><a href="../api/plots.html#tbsim.plots.plot" title="0"><code>tbsim.plot()</code></a> plots the same results for every scenario; <a href="https://docs.python.org/3/library/select.html#module-select" title="1"><code>select</code></a> picks which ones.</p>
-<div id="b969e452" class="cell" data-execution_count="5">
+<div id="60db3d79" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tbsim.plot(msim, select<span class="op">=</span>[<span class="st">'prevalence_active'</span>, <span class="st">'active'</span>, <span class="st">'symptomatic'</span>, <span class="st">'infected'</span>, <span class="st">'hiv_prevalence'</span>, <span class="st">'aids'</span>], n_cols<span class="op">=</span><span class="dv">2</span>, row_height<span class="op">=</span><span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -623,7 +623,7 @@ Running scenario: HIV from 2000, ART campaign in 2010</code></pre>
 </div>
 </div>
 <p>More HIV means more active TB. ART does not act on TB directly, but by slowing progression to AIDS, where the TB risk is highest, so the effect of ART grows over time. The number of people on ART is <code>infected</code> split by the dimension <code>art</code>:</p>
-<div id="aa88980e" class="cell" data-execution_count="6">
+<div id="1e096cfb" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sim <span class="kw">in</span> sims:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> sim.results</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    on_art <span class="op">=</span> res.hiv.infected.by(<span class="st">'art'</span>).values[<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]</span>
@@ -1185,7 +1185,7 @@ HIV from 2000, ART campaign in 2010  HIV prevalence: 33.8%   on ART:   9,780   a
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

@@ -750,7 +750,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>resistance.resistant_share(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    sim,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    drug<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    states<span class="op">=</span>(<span class="st">'non_infectious'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    states<span class="op">=</span>(<span class="st">'non_infectious'</span>, <span class="st">'non_infectious_post'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>),</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    disease<span class="op">=</span><span class="st">'tb'</span>,</span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The share of people with active TB (or in other states) who carry a strain resistant to a drug, at each time</p>
@@ -782,7 +782,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>states</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#list">list</a></td>
 <td>the states to count</td>
-<td><code>('non_infectious', 'asymptomatic', 'symptomatic')</code></td>
+<td><code>('non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic')</code></td>
 </tr>
 <tr class="even">
 <td>disease</td>
@@ -1346,7 +1346,7 @@ plt.plot(sim.timevec, tbsim.resistant_share(sim))</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

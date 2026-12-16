@@ -544,7 +544,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <p>Every simulation here starts with 5% of people with a latent infection and 0.5% with symptomatic TB. With no network, people mix homogeneously and the model runs as an ODE, so each run takes about a second.</p>
-<div id="b8d87f4c" class="cell" data-execution_count="1">
+<div id="95444a10" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
@@ -559,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> share_with_several(sim):</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The share of people with active TB who carry more than one strain """</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    active <span class="op">=</span> <span class="bu">sum</span>(sim.results.tb[state].by(<span class="st">'resistance'</span>) <span class="cf">for</span> state <span class="kw">in</span> [<span class="st">'non_infectious'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>])</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    active <span class="op">=</span> <span class="bu">sum</span>(sim.results.tb[state].by(<span class="st">'resistance'</span>) <span class="cf">for</span> state <span class="kw">in</span> [<span class="st">'non_infectious'</span>, <span class="st">'non_infectious_post'</span>, <span class="st">'asymptomatic'</span>, <span class="st">'symptomatic'</span>])</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    several <span class="op">=</span> [i <span class="cf">for</span> i,label <span class="kw">in</span> <span class="bu">enumerate</span>(active.columns) <span class="cf">if</span> <span class="st">'+'</span> <span class="kw">in</span> label]</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> active.values[:, several].<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)<span class="op">/</span>active.values.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -568,7 +568,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="defining-strains">1. Defining strains</h2>
 <p>A strain is the set of drugs it is resistant to: <code>DS</code> (drug-susceptible) for none, then <code>RIF</code>, <code>INH</code>, <code>RIF/INH</code>, and so on. With <code>n</code> drugs there are <code>2ⁿ</code> strains. Resistance to each drug has a transmission fitness cost (<code>fitness</code>, relative to a drug-susceptible strain), and a strain’s fitness is the product over the drugs it is resistant to.</p>
 <p>The TB model makes the strains for its drugs (<code>tb.strains</code>, an <a href="https://docs.starsim.org/api/strains.html#starsim.strains.Strains" title="0"><code>ss.Strains</code></a> called <code>resistance</code>). People can carry several strains at once (up to <code>max_strains</code>, by default 2), so the levels of the model’s <code>resistance</code> dimension are the sets of strains people carry, such as <code>DS+RIF</code>:</p>
-<div id="85bf18ee" class="cell" data-execution_count="2">
+<div id="4e35b68c" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>strains <span class="op">=</span> tbsim.TB(drugs<span class="op">=</span>[<span class="st">'RIF'</span>, <span class="st">'INH'</span>]).strains</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>fitness <span class="op">=</span> <span class="bu">dict</span>(RIF<span class="op">=</span><span class="fl">0.5</span>, INH<span class="op">=</span><span class="fl">0.8</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> strains.names:</span>
@@ -586,7 +586,7 @@ Sets of strains people can carry: ['DS', 'RIF', 'INH', 'RIF/INH', 'DS+RIF', 'DS+
 <section id="the-transmission-bottleneck" class="level3">
 <h3 class="anchored" data-anchor-id="the-transmission-bottleneck">The transmission bottleneck</h3>
 <p>Someone who carries several strains is as infectious as the fittest of them (so superinfection does not reduce how infectious they are), and passes each strain on in proportion to its fitness. Someone carrying <code>RIF</code> (fitness 0.5) and <code>RIF/INH</code> (fitness 0.4) is half as infectious as someone with a drug-susceptible strain, and passes on <code>RIF</code> 56% of the time and <code>RIF/INH</code> 44% of the time:</p>
-<div id="4f60c408" class="cell" data-execution_count="3">
+<div id="bb1ee12d" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>carried <span class="op">=</span> <span class="bu">dict</span>(RIF<span class="op">=</span><span class="fl">0.5</span>, RIF_INH<span class="op">=</span><span class="fl">0.5</span><span class="op">*</span><span class="fl">0.8</span>)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>total <span class="op">=</span> <span class="bu">sum</span>(carried.values())</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Relative infectiousness: </span><span class="sc">{</span><span class="bu">max</span>(carried.values())<span class="sc">:.2f}</span><span class="ss">'</span>)</span>
@@ -604,7 +604,7 @@ Passes on RIF_INH: 44%</code></pre>
 <section id="a-multi-strain-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="a-multi-strain-simulation">2. A multi-strain simulation</h2>
 <p>Give <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> the drugs, the fitness cost of resistance to each, and the share of each set of strains among the people infected at the start (<code>strains</code>). Here we run a two-drug epidemic that starts mostly drug-susceptible with a little resistance, in which people with active TB start treatment at a rate of 0.5 per year (<code>theta</code>):</p>
-<div id="1cb06a45" class="cell" data-execution_count="4">
+<div id="df8eefcd" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> run(</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    drugs   <span class="op">=</span> [<span class="st">'RIF'</span>, <span class="st">'INH'</span>],</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    strains <span class="op">=</span> <span class="bu">dict</span>(DS<span class="op">=</span><span class="fl">0.85</span>, RIF<span class="op">=</span><span class="fl">0.12</span>, INH<span class="op">=</span><span class="fl">0.03</span>),</span>
@@ -629,7 +629,7 @@ Passes on RIF_INH: 44%</code></pre>
 </div>
 </div>
 <p><code>tbsim.resistant_share(sim, drug)</code> gives the share of people with active TB who carry a strain resistant to the drug (or to any drug, if none is given). Every result of a state or transition can also be split by the sets of strains, e.g.&nbsp;the number of people with symptomatic TB:</p>
-<div id="e63c0ec9" class="cell" data-execution_count="5">
+<div id="d7e4c2c9" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim.results.tb.symptomatic.by(<span class="st">'resistance'</span>).plot()</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -645,7 +645,7 @@ Passes on RIF_INH: 44%</code></pre>
 <h2 class="anchored" data-anchor-id="superinfection-competition-and-reinfection">3. Superinfection, competition, and reinfection</h2>
 <p>People with a latent infection or TB can be infected with a strain they do not carry, and then carry it as well (superinfection). The rate, relative to the force of infection, is set for each state: <code>rr_superinfection_latent</code> and <code>rr_superinfection_non</code> (both 1 by default), and <code>rr_superinfection_asy</code> and <code>rr_superinfection_sym</code> (both 0 by default, so people with infectious TB cannot be superinfected). Setting them to 0 turns superinfection off.</p>
 <p>Fitness costs drive competition: without treatment, a less-fit resistant strain is out-competed. Here one drug has a 30% fitness cost, and 30% of infections start resistant:</p>
-<div id="5c71762c" class="cell" data-execution_count="6">
+<div id="72aad145" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, axs <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">10</span>, <span class="dv">4</span>))</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rr <span class="kw">in</span> [<span class="dv">0</span>, <span class="dv">1</span>]:</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> run(fitness<span class="op">=</span><span class="fl">0.7</span>, strains<span class="op">=</span><span class="bu">dict</span>(DS<span class="op">=</span><span class="fl">0.7</span>, RIF<span class="op">=</span><span class="fl">0.3</span>), q_prog<span class="op">=</span><span class="dv">0</span>, stop<span class="op">=</span><span class="dv">2050</span>, rr_superinfection_latent<span class="op">=</span>rr, rr_superinfection_non<span class="op">=</span>rr)</span>
@@ -669,7 +669,7 @@ Passes on RIF_INH: 44%</code></pre>
 <section id="resistance-acquired-on-progression" class="level2">
 <h2 class="anchored" data-anchor-id="resistance-acquired-on-progression">4. Resistance acquired on progression</h2>
 <p>Resistance can also arise when a latent infection progresses to TB, with a chance <code>q_prog</code> for each drug (by default 1 in 10,000). With <code>prog_resist_mix=True</code> (the default), the resistant strain is added to the one the person carries, so they carry both; with <code>prog_resist_mix=False</code>, it replaces it. Here every infection starts drug-susceptible, <code>q_prog</code> is high to make the effect easy to see, and superinfection is off:</p>
-<div id="331104b2" class="cell" data-execution_count="7">
+<div id="4dce3cfe" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> mix <span class="kw">in</span> [<span class="va">True</span>, <span class="va">False</span>]:</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> run(fitness<span class="op">=</span><span class="fl">0.9</span>, q_prog<span class="op">=</span><span class="fl">0.02</span>, prog_resist_mix<span class="op">=</span>mix, stop<span class="op">=</span><span class="dv">2050</span>, rr_superinfection_latent<span class="op">=</span><span class="dv">0</span>, rr_superinfection_non<span class="op">=</span><span class="dv">0</span>)</span>
@@ -693,7 +693,7 @@ Passes on RIF_INH: 44%</code></pre>
 <h2 class="anchored" data-anchor-id="treatment-and-acquired-resistance">5. Treatment and acquired resistance</h2>
 <p>People with active TB start treatment at the rate <code>theta</code> (or through a care cascade such as <a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a>; see the <a href="../tutorials/tb_interventions_tutorial.html">interventions tutorial</a>), and treatment ends at the rate <code>delta + phi</code>. Each strain a person carries is cured independently: a drug-susceptible strain with chance <code>delta/(delta + phi)</code> (the regimen’s success, here from <code>tbsim.regimen('dots')</code>), times <code>rr_cure</code> for each drug the strain is resistant to. People with every strain cured complete treatment; the others go back to symptomatic TB with the strains not cured, each of which can become resistant to each drug with chance <code>q_treat</code>.</p>
 <p>Treatment that cures the drug-susceptible strain well but the resistant strain poorly selects for resistance. Here transmission is higher than by default (<code>beta=15</code>), so that TB stays endemic with treatment, and 5% of infections start resistant:</p>
-<div id="93ea24d2" class="cell" data-execution_count="8">
+<div id="01f3d3b6" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>kw <span class="op">=</span> <span class="bu">dict</span>(beta<span class="op">=</span><span class="dv">15</span>, fitness<span class="op">=</span><span class="fl">0.6</span>, strains<span class="op">=</span><span class="bu">dict</span>(DS<span class="op">=</span><span class="fl">0.95</span>, RIF<span class="op">=</span><span class="fl">0.05</span>), rr_cure<span class="op">=</span><span class="fl">0.25</span>, q_treat<span class="op">=</span><span class="fl">0.04</span>, <span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>))</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>untreated <span class="op">=</span> run(<span class="op">**</span>kw)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>treated <span class="op">=</span> run(theta<span class="op">=</span><span class="fl">0.5</span>, <span class="op">**</span>kw)</span>
@@ -721,7 +721,7 @@ Passes on RIF_INH: 44%</code></pre>
 <section id="testing-for-resistance" class="level2">
 <h2 class="anchored" data-anchor-id="testing-for-resistance">6. Testing for resistance</h2>
 <p>A test for resistance (such as a drug-susceptibility test, or Xpert MTB/RIF) is an <a href="https://docs.starsim.org/api/products.html#starsim.products.Diagnostic" title="0"><code>ss.Diagnostic</code></a> that detects carrying a resistant strain, <code>tb.resistance != 'DS'</code>, delivered with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen()</code></a>. Here people with symptomatic TB seek care, are tested with Xpert, and start treatment (<a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a>), and once a year half of the people with symptomatic TB are tested for resistance, as in a drug-resistance survey:</p>
-<div id="25bca65d" class="cell" data-execution_count="9">
+<div id="e61f4aa5" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(drugs<span class="op">=</span>[<span class="st">'RIF'</span>], strains<span class="op">=</span><span class="bu">dict</span>(DS<span class="op">=</span><span class="fl">0.8</span>, RIF<span class="op">=</span><span class="fl">0.2</span>), init<span class="op">=</span>init, <span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>))</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>care <span class="op">=</span> tbsim.care(tb, test<span class="op">=</span>tbsim.Xpert(by_age<span class="op">=</span><span class="va">False</span>))</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>dst <span class="op">=</span> ss.Diagnostic(detects<span class="op">=</span>tb.resistance <span class="op">!=</span> <span class="st">'DS'</span>, name<span class="op">=</span><span class="st">'dst'</span>)</span>
@@ -739,7 +739,7 @@ Started treatment:     1,543</code></pre>
 </div>
 </div>
 <p>Here the test only counts who would be found resistant. For treatment to depend on its result, give the model a second-line regimen (<code>second_line=True</code> for <code>tbsim.regimen('second_line_combo')</code>, or a regimen of your own), and the care cascade a test for resistance (<code>tbsim.DST()</code>): people found resistant then start the second-line regimen, which cures resistant strains as well as drug-susceptible ones, and the others first-line treatment:</p>
-<div id="e7bca515" class="cell" data-execution_count="10">
+<div id="f62c12b4" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> second_line <span class="kw">in</span> [<span class="va">None</span>, <span class="va">True</span>]:</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(drugs<span class="op">=</span>[<span class="st">'RIF'</span>], strains<span class="op">=</span><span class="bu">dict</span>(DS<span class="op">=</span><span class="fl">0.8</span>, RIF<span class="op">=</span><span class="fl">0.2</span>), init<span class="op">=</span>init, rr_cure<span class="op">=</span><span class="fl">0.25</span>, second_line<span class="op">=</span>second_line, <span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>))</span>
@@ -762,7 +762,7 @@ Started treatment:     1,543</code></pre>
 </div>
 </div>
 <p>How well first-line treatment cures resistant strains matters too. Comparing values of <code>rr_cure</code>, which apply to everyone on first-line treatment:</p>
-<div id="78bc6d61" class="cell" data-execution_count="11">
+<div id="0f168bd0" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> rr_cure <span class="kw">in</span> [<span class="fl">0.25</span>, <span class="fl">0.6</span>, <span class="fl">1.0</span>]:</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> run(theta<span class="op">=</span><span class="fl">0.5</span>, <span class="op">**</span>(kw <span class="op">|</span> <span class="bu">dict</span>(rr_cure<span class="op">=</span>rr_cure)))</span>
@@ -783,7 +783,7 @@ Started treatment:     1,543</code></pre>
 <section id="where-resistance-comes-from" class="level2">
 <h2 class="anchored" data-anchor-id="where-resistance-comes-from">7. Where resistance comes from</h2>
 <p>Resistant TB comes from three places: resistance acquired on progression (de novo), resistance acquired on treatment failure, and transmission of a resistant strain. Since each is a transition with its own result, they can be added up directly. Here, with the settings of section 5 and <code>q_prog=0.001</code>, transmission is counted as new infections and reinfections with the resistant strain (superinfections are left out):</p>
-<div id="2aa3a30d" class="cell" data-execution_count="12">
+<div id="26f3cd9c" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> run(theta<span class="op">=</span><span class="fl">0.5</span>, q_prog<span class="op">=</span><span class="fl">0.001</span>, <span class="op">**</span>kw)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> sim.results.tb</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>infections <span class="op">=</span> <span class="bu">sum</span>(res[key].by(<span class="st">'resistance'</span>) <span class="cf">for</span> key <span class="kw">in</span> [<span class="st">'transmission'</span>, <span class="st">'reinfect_cle'</span>, <span class="st">'reinfect_rec'</span>, <span class="st">'reinfect_trd'</span>])</span>
@@ -813,7 +813,7 @@ Started treatment:     1,543</code></pre>
 <section id="running-as-agents" class="level2">
 <h2 class="anchored" data-anchor-id="running-as-agents">8. Running as agents</h2>
 <p>The model is the same whichever way it runs: give the sim <code>solver='abm'</code> (or a network) and it runs as agents, with the same parameters and results.</p>
-<div id="d2c47cb5" class="cell" data-execution_count="13">
+<div id="1d422a1f" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>ode <span class="op">=</span> run(theta<span class="op">=</span><span class="fl">0.5</span>, <span class="op">**</span>kw)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>abm <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tbsim.TB(drugs<span class="op">=</span>[<span class="st">'RIF'</span>], init<span class="op">=</span>init, theta<span class="op">=</span><span class="fl">0.5</span>, <span class="op">**</span>kw), solver<span class="op">=</span><span class="st">'abm'</span>, n_agents<span class="op">=</span><span class="dv">50_000</span>, start<span class="op">=</span><span class="dv">2000</span>, stop<span class="op">=</span><span class="dv">2040</span>, dt<span class="op">=</span>ss.months(<span class="dv">1</span>), verbose<span class="op">=</span><span class="dv">0</span>).run()</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1392,7 +1392,7 @@ Started treatment:     1,543</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

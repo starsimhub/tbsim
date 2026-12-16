@@ -621,7 +621,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
-<div id="e33047b5" class="cell" data-execution_count="1">
+<div id="0a597a4d" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
@@ -631,7 +631,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="building-the-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="building-the-simulation">Building the simulation</h2>
 <p><code>make_sim()</code> builds a TB sim with the malnutrition model, with or without the effects of nutrition on TB. With them, BMI acts on progression to active TB, and micronutrient status on susceptibility (the default):</p>
-<div id="22c1733f" class="cell" data-execution_count="2">
+<div id="cf78757f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim(nutrition<span class="op">=</span><span class="va">True</span>, label<span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>)) <span class="co"># 25% start with a latent infection</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    effects <span class="op">=</span> tbsim.nutrition_effects(tb, rr_activation<span class="op">=</span>tbsim.lonnroth_bmi_rr) <span class="cf">if</span> nutrition <span class="cf">else</span> <span class="va">None</span></span>
@@ -653,7 +653,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="running-the-simulations" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-simulations">Running the simulations</h2>
-<div id="1dea2b6f" class="cell" data-execution_count="3">
+<div id="6afe44ff" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> [</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    make_sim(nutrition<span class="op">=</span><span class="va">False</span>, label<span class="op">=</span><span class="st">'No nutrition effects'</span>),</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    make_sim(nutrition<span class="op">=</span><span class="va">True</span>, label<span class="op">=</span><span class="st">'With nutrition effects'</span>),</span>
@@ -666,7 +666,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="results" class="level2">
 <h2 class="anchored" data-anchor-id="results">Results</h2>
 <p>With the effects of nutrition, more people have a latent infection (through the higher susceptibility of those with poor micronutrient status), and more progress to active TB:</p>
-<div id="23d20dff" class="cell" data-execution_count="4">
+<div id="fd9f5afe" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tbsim.plot(msim, select<span class="op">=</span>[<span class="st">'prevalence_active'</span>, <span class="st">'active'</span>, <span class="st">'infection'</span>, <span class="st">'symptomatic'</span>], n_cols<span class="op">=</span><span class="dv">2</span>, row_height<span class="op">=</span><span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -684,7 +684,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>The risk ratio for progression depends on each agent’s BMI, which comes from their weight and height:</p>
-<div id="fad2f10f" class="cell" data-execution_count="5">
+<div id="a2e20a44" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> sims[<span class="dv">1</span>]</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>mn <span class="op">=</span> sim.diseases.malnutrition</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>uids <span class="op">=</span> sim.people.auids</span>
@@ -699,7 +699,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="malnutrition_tutorial_files/figure-html/cell-6-output-1.png" width="606" height="431" class="figure-img"></p>
+<p><img src="malnutrition_tutorial_files/figure-html/cell-6-output-1.png" width="605" height="431" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -1256,7 +1256,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

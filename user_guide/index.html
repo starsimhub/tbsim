@@ -529,7 +529,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong><code>susceptible</code></strong>: never infected</li>
 <li><strong><code>infection</code></strong>: latent infection</li>
 <li><strong><code>cleared</code></strong>, <strong><code>recovered</code></strong>, and <strong><code>treated</code></strong>: no longer infected, after clearing a latent infection, recovering from non-infectious TB, or completing treatment; each has its own risk of reinfection</li>
-<li><strong><code>non_infectious</code></strong>: subclinical TB that is not infectious</li>
+<li><strong><code>non_infectious</code></strong>: subclinical TB that is not infectious, in someone not yet infectious in this episode of TB</li>
+<li><strong><code>non_infectious_post</code></strong>: the same, in someone who was infectious earlier in the episode (it has the same rates; it is separate so that incidence counts each episode once)</li>
 <li><strong><code>asymptomatic</code></strong>: infectious TB without symptoms</li>
 <li><strong><code>symptomatic</code></strong>: infectious TB with symptoms, from which people can die of TB</li>
 <li><strong><code>treatment</code></strong>: on treatment, which ends in completion or failure</li>
@@ -1125,7 +1126,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

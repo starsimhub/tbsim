@@ -537,7 +537,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="basic-tb-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="basic-tb-simulation">Basic TB simulation</h2>
 <p>The simplest way to run a TB simulation is with <a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a>, an <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> that comes with the TB model. With no contact network, it runs as an ODE:</p>
-<div id="a9883560" class="cell" data-execution_count="1">
+<div id="67d9a926" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim()</span>
@@ -545,7 +545,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Sim: tb, 100,000 people, as an ODE, 2000-01-01 to 2009-12-26 (the last whole step before 2010-01-01)
-  Done in 0.0058 s; tb: 8,580 infections; at most 116 infectious, on 2009-12-26</code></pre>
+  Done in 0.0048 s; tb: 8,580 infections; at most 116 infectious, on 2009-12-26</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
@@ -559,7 +559,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="tb-with-interventions" class="level2">
 <h2 class="anchored" data-anchor-id="tb-with-interventions">TB with interventions</h2>
 <p>Interventions are Starsim deliveries of TB products. Here, BCG vaccination reaches 80% of children as they are born (and before age 5), and TB preventive therapy (TPT) is offered every year to 30% of people with a latent infection. Since BCG depends on age, the TB model is stratified by age, at 5 years:</p>
-<div id="5b902dfd" class="cell" data-execution_count="2">
+<div id="2f7f9b9e" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -571,7 +571,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Diagnosis and treatment are the care cascade, <a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a>: people with symptomatic TB seek care, are tested (by default with Xpert), and start treatment if they test positive.</p>
-<div id="3eb0ae23" class="cell" data-execution_count="3">
+<div id="9cd55712" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>)).stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>]) <span class="co"># Xpert's sensitivity differs for children and adults</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>tbsim.care(tb), verbose<span class="op">=</span><span class="dv">0</span>)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -580,7 +580,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="tb-hiv-comorbidity" class="level2">
 <h2 class="anchored" data-anchor-id="tb-hiv-comorbidity">TB-HIV comorbidity</h2>
 <p>Modeling TB and HIV together: people are infected with HIV at a given incidence and start ART at a given rate, and <code>tbsim.hiv_effects()</code> makes progression to active TB faster for people with HIV. With no network, the simulation runs as an ODE, with TB and HIV tracked jointly:</p>
-<div id="8e810102" class="cell" data-execution_count="4">
+<div id="094647a8" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB()</span>
@@ -592,7 +592,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="household-networks" class="level2">
 <h2 class="anchored" data-anchor-id="household-networks">Household networks</h2>
 <p>Using household-based contact networks, as agents. With a network, <code>beta</code> is the transmission rate per contact per year:</p>
-<div id="9656751c" class="cell" data-execution_count="5">
+<div id="f33162ba" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim.library <span class="im">as</span> ssl</span>
@@ -613,7 +613,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="advanced-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="advanced-analysis">Advanced analysis</h2>
 <p>Using the built-in analyzers, e.g.&nbsp;the dwell time in each TB state. The analyzer follows individual agents, so the simulation runs with agents:</p>
-<div id="cadbf109" class="cell" data-execution_count="6">
+<div id="a3fc1e7e" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(analyzers<span class="op">=</span>tbsim.DwellTime(scenario_name<span class="op">=</span><span class="st">'Baseline'</span>), solver<span class="op">=</span><span class="st">'abm'</span>, n_agents<span class="op">=</span><span class="dv">2000</span>)</span>
@@ -629,7 +629,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="parameter-sweeps" class="level2">
 <h2 class="anchored" data-anchor-id="parameter-sweeps">Parameter sweeps</h2>
 <p>Running several values of a parameter, here the transmission rate (contacts per person per year), and comparing the prevalence of infectious TB at the end:</p>
-<div id="9c6cd445" class="cell" data-execution_count="7">
+<div id="9b746b62" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1202,7 +1202,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

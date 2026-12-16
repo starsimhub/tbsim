@@ -467,6 +467,7 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#whats-new" id="toc-whats-new" class="nav-link active" data-scroll-target="#whats-new">What’s new</a>
   <ul>
+  <li><a href="#version-1.0.1-2026-12-15" id="toc-version-1.0.1-2026-12-15" class="nav-link" data-scroll-target="#version-1.0.1-2026-12-15">Version 1.0.1 (2026-12-15)</a></li>
   <li><a href="#version-1.0.0-2026-12-15" id="toc-version-1.0.0-2026-12-15" class="nav-link" data-scroll-target="#version-1.0.0-2026-12-15">Version 1.0.0 (2026-12-15)</a></li>
   <li><a href="#version-0.10.4-2026-11-01" id="toc-version-0.10.4-2026-11-01" class="nav-link" data-scroll-target="#version-0.10.4-2026-11-01">Version 0.10.4 (2026-11-01)</a></li>
   <li><a href="#version-0.10.3-2026-08-29" id="toc-version-0.10.3-2026-08-29" class="nav-link" data-scroll-target="#version-0.10.3-2026-08-29">Version 0.10.3 (2026-08-29)</a></li>
@@ -491,6 +492,17 @@ ul.task-list li input[type="checkbox"] {
 <section id="whats-new" class="level1">
 <h1>What’s new</h1>
 <p>All notable changes to the codebase are documented in this file.</p>
+<section id="version-1.0.1-2026-12-15" class="level2">
+<h2 class="anchored" data-anchor-id="version-1.0.1-2026-12-15">Version 1.0.1 (2026-12-15)</h2>
+<ul>
+<li><strong>Incidence</strong>: <a href="./api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> and <a href="./api/models.html#tbsim.models.LSHTMResistant" title="0"><code>tbsim.LSHTMResistant</code></a> have an <code>incidence</code> result: new episodes of TB, counted when someone first becomes infectious in an episode (or relapses after treatment), as both an ODE and as agents. Adding up the transitions into asymptomatic TB instead counts about twice as many, since people move back and forth between asymptomatic and non-infectious TB within an episode (closes issue <a href="https://github.com/starsimhub/tbsim/issues/455">455</a>).</li>
+<li>For this, non-infectious TB is two states with the same rates: <code>non_infectious</code> (not yet infectious in this episode) and <code>non_infectious_post</code> (after being infectious, entered by <code>improvement</code> and left by <code>recovery_post</code> and <code>worsening_post</code>). The model’s dynamics are unchanged. <em>Migration</em>: the result <code>non_infectious</code> now counts only the first; <code>non_infectious_total</code> counts both (and <code>active</code> includes both, as before).</li>
+<li>The upper bound of <code>beta</code> is now 200 (was 50), so a calibration can try higher values; Starsim checks bounds whenever a sim is built. Its description now says it’s the effective contact rate (closes issue <a href="https://github.com/starsimhub/tbsim/issues/454">454</a>).</li>
+<li>The upper bound of <code>tbsim.HIV</code>’s <code>incidence</code> is now 1 per year (was 0.2).</li>
+<li>Starting states by age as agents (issue <a href="https://github.com/starsimhub/tbsim/issues/456">456</a>) are fixed in Starsim 4.0.3, which is now the minimum version.</li>
+<li>Closes issues already addressed by version 1.0.0: <a href="https://github.com/starsimhub/tbsim/issues/59">59</a>, <a href="https://github.com/starsimhub/tbsim/issues/286">286</a>, <a href="https://github.com/starsimhub/tbsim/issues/348">348</a>, <a href="https://github.com/starsimhub/tbsim/issues/399">399</a>, <a href="https://github.com/starsimhub/tbsim/issues/431">431</a>, <a href="https://github.com/starsimhub/tbsim/issues/432">432</a>, and <a href="https://github.com/starsimhub/tbsim/issues/446">446</a>.</li>
+</ul>
+</section>
 <section id="version-1.0.0-2026-12-15" class="level2">
 <h2 class="anchored" data-anchor-id="version-1.0.0-2026-12-15">Version 1.0.0 (2026-12-15)</h2>
 <ul>
@@ -1164,7 +1176,7 @@ ul.task-list li input[type="checkbox"] {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

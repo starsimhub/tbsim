@@ -562,7 +562,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="required-packages" class="level2">
 <h2 class="anchored" data-anchor-id="required-packages">Required packages</h2>
 <p>First, let’s import the necessary libraries:</p>
-<div id="0867d429" class="cell" data-execution_count="1">
+<div id="fee99d13" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
@@ -574,7 +574,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="default-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="default-parameters">Default parameters</h2>
 <p>Let’s define the default parameters for our simulations. The sims run as agents (<code>solver='abm'</code>), with 10,000 agents standing for a population of 100,000 people who mix homogeneously; to use a contact network instead, pass one with <code>networks=</code>, e.g.&nbsp;<a href="https://docs.starsim.org/api/networks.html#starsim.networks.RandomNet" title="0"><code>ss.RandomNet()</code></a>. A quarter of people start with a latent TB infection, and treatment follows the DOTS regimen (<code>tbsim.regimen('dots')</code> gives the parameters of the TB model for it).</p>
-<div id="143e7750" class="cell" data-execution_count="2">
+<div id="32304991" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sim_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    start     <span class="op">=</span> <span class="st">'1975-01-01'</span>,</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    stop      <span class="op">=</span> <span class="st">'2030-12-31'</span>,</span>
@@ -618,7 +618,7 @@ TB parameters:
 <section id="building-the-simulation-function" class="level2">
 <h2 class="anchored" data-anchor-id="building-the-simulation-function">Building the simulation function</h2>
 <p>Each intervention needs the TB model it acts on (e.g.&nbsp;to be eligible for TPT, people must have a latent infection, <code>tb.infection</code>) and conditions on people are written with <code>ss.person</code> (e.g.&nbsp;BCG is for children, <code>ss.person.age &lt; 5</code>), so we write a small function for each that makes it from the model:</p>
-<div id="fd3ab3c6" class="cell" data-execution_count="3">
+<div id="5a6db153" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bcg(tb, coverage<span class="op">=</span><span class="fl">0.8</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>, max_age<span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" BCG vaccination: each child under max_age is offered it once """</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.vaccinate(tbsim.BCG(), who<span class="op">=</span>ss.person.age <span class="op">&lt;</span> max_age, coverage<span class="op">=</span>coverage, start<span class="op">=</span>start, stop<span class="op">=</span>stop, name<span class="op">=</span><span class="st">'bcg_vx'</span>)</span>
@@ -638,7 +638,7 @@ TB parameters:
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>intervention_makers <span class="op">=</span> <span class="bu">dict</span>(bcg<span class="op">=</span>bcg, tpt<span class="op">=</span>tpt, betabyyear<span class="op">=</span>beta_change, care<span class="op">=</span>care)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now let’s create a function that builds a complete TB simulation for a scenario:</p>
-<div id="53b9ea09" class="cell" data-execution_count="4">
+<div id="3c16df22" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_sim(scenario<span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Build a TB simulation for a scenario</span></span>
@@ -659,7 +659,7 @@ TB parameters:
 <section id="defining-intervention-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="defining-intervention-scenarios">Defining intervention scenarios</h2>
 <p>Let’s define the scenarios:</p>
-<div id="e5bda2ab" class="cell" data-execution_count="5">
+<div id="5cb2aacb" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_scenarios():</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The scenarios: each is a dict of the scenario's name, and the parameters of each of its interventions """</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
@@ -713,7 +713,7 @@ Care cascade: Care cascade
 <section id="running-a-single-scenario" class="level2">
 <h2 class="anchored" data-anchor-id="running-a-single-scenario">Running a single scenario</h2>
 <p>Let’s start by running the baseline scenario:</p>
-<div id="c23f91c7" class="cell" data-execution_count="6">
+<div id="8f5e4751" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>baseline_sim <span class="op">=</span> build_sim(scenarios[<span class="st">'Baseline'</span>])</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>baseline_sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
@@ -724,7 +724,7 @@ Care cascade: Care cascade
 <section id="exploring-baseline-results" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-baseline-results">Exploring baseline results</h2>
 <p>The results of the TB model are in <code>sim.results.tb</code>: the number in each state (<code>infection</code>, <code>symptomatic</code>, …), the number of people making each transition (<code>transmission</code>, <code>tb_death</code>, <code>diagnosis</code>, …) and its running total (<code>tb_death.cum</code>, …), and summaries such as <code>infectious</code>, <code>active</code>, and <code>prevalence_active</code>:</p>
-<div id="af8d94e3" class="cell" data-execution_count="7">
+<div id="05ae1e46" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> baseline_sim.results.tb</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'TB results:'</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sc.strjoin(res.keys()))</span>
@@ -736,22 +736,22 @@ Care cascade: Care cascade
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'  Infections in all: </span><span class="sc">{</span>res<span class="sc">.</span>transmission<span class="sc">.</span>cum[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:,.0f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>TB results:
-timevec, susceptible, infection, cleared, recovered, non_infectious, asymptomatic, symptomatic, treatment, treated, relapsing, transmission, reinfect_cle, reinfect_rec, reinfect_trd, clearance, latent_non, latent_asy, recovery, worsening, improvement, symptoms, remission, tb_death, diagnosis, failure, completion, completion.treated, completion.relapsing, relapse, births, replace, deaths, infectious, active, prevalence_active, infected, prevalence
+timevec, susceptible, infection, cleared, recovered, non_infectious, non_infectious_post, asymptomatic, symptomatic, treatment, treated, relapsing, transmission, reinfect_cle, reinfect_rec, reinfect_trd, clearance, latent_non, latent_asy, recovery, worsening, recovery_post, worsening_post, improvement, symptoms, remission, tb_death, diagnosis, failure, completion, completion.treated, completion.relapsing, relapse, births, replace, deaths, infectious, non_infectious_total, active, prevalence_active, infected, prevalence, incidence
 
 Key TB results at the end:
-  infection: 1,940
-  active: 2,710
-  infectious: 610
-  prevalence_active: 0.006038
-  TB deaths in all: 6,390
-  Infections in all: 110,500</code></pre>
+  infection: 2,260
+  active: 2,750
+  infectious: 700
+  prevalence_active: 0.00692
+  TB deaths in all: 5,690
+  Infections in all: 106,870</code></pre>
 </div>
 </div>
 </section>
 <section id="plotting-baseline-results" class="level2">
 <h2 class="anchored" data-anchor-id="plotting-baseline-results">Plotting baseline results</h2>
 <p><code>sim.plot()</code> plots a selection of the TB results:</p>
-<div id="ca386466" class="cell" data-execution_count="8">
+<div id="78e34761" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>baseline_sim.plot()</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -766,7 +766,7 @@ Key TB results at the end:
 <section id="running-multiple-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="running-multiple-scenarios">Running multiple scenarios</h2>
 <p>Now let’s run several scenarios and compare them. <a href="https://docs.starsim.org/api/run.html#starsim.run.parallel" title="0"><code>ss.parallel()</code></a> runs a list of sims (here one after another, with <code>workers=1</code>), and the MultiSim it returns plots them together:</p>
-<div id="045b5fab" class="cell" data-execution_count="9">
+<div id="9cf7d035" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_scenarios(scenario_names<span class="op">=</span><span class="va">None</span>, plot<span class="op">=</span><span class="va">True</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Run several scenarios, and optionally plot them together """</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    all_scenarios <span class="op">=</span> get_scenarios()</span>
@@ -782,7 +782,7 @@ Key TB results at the end:
 <section id="creating-comparison-plots" class="level2">
 <h2 class="anchored" data-anchor-id="creating-comparison-plots">Creating comparison plots</h2>
 <p>Let’s run every scenario and plot the results together:</p>
-<div id="633e1a46" class="cell" data-execution_count="10">
+<div id="98991d77" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> run_scenarios()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -797,7 +797,7 @@ Key TB results at the end:
 <section id="intervention-impact-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="intervention-impact-analysis">Intervention impact analysis</h2>
 <p>Let’s analyze the impact of each intervention by comparing key results with the baseline:</p>
-<div id="6a3dd684" class="cell" data-execution_count="11">
+<div id="5ea90ea3" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analyze_intervention_impact(msim):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Compare the results of each scenario with the baseline """</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> {sim.label:sim <span class="cf">for</span> sim <span class="kw">in</span> msim.sims}</span>
@@ -833,31 +833,31 @@ Key TB results at the end:
 ============================================================
 
 Single BCG:
-  Final active TB prevalence: 0.0065 (vs 0.0060), +8%
-  Total TB deaths: 5,690 (vs 6,390), -11%
-  Mean new infections per month: 161 (vs 164), -2%
+  Final active TB prevalence: 0.0071 (vs 0.0069), +2%
+  Total TB deaths: 5,250 (vs 5,690), -8%
+  Mean new infections per month: 156 (vs 159), -2%
 
 TPT:
-  Final active TB prevalence: 0.0046 (vs 0.0060), -25%
-  Total TB deaths: 5,420 (vs 6,390), -15%
-  Mean new infections per month: 155 (vs 164), -6%
+  Final active TB prevalence: 0.0042 (vs 0.0069), -40%
+  Total TB deaths: 5,280 (vs 5,690), -7%
+  Mean new infections per month: 150 (vs 159), -6%
 
 Beta change:
-  Final active TB prevalence: 0.0036 (vs 0.0060), -41%
-  Total TB deaths: 2,050 (vs 6,390), -68%
-  Mean new infections per month: 88 (vs 164), -47%
+  Final active TB prevalence: 0.0088 (vs 0.0069), +27%
+  Total TB deaths: 2,830 (vs 5,690), -50%
+  Mean new infections per month: 121 (vs 159), -24%
 
 Care cascade:
-  Final active TB prevalence: 0.0003 (vs 0.0060), -95%
-  Total TB deaths: 2,550 (vs 6,390), -60%
-  Mean new infections per month: 100 (vs 164), -39%</code></pre>
+  Final active TB prevalence: 0.0001 (vs 0.0069), -99%
+  Total TB deaths: 2,460 (vs 5,690), -57%
+  Mean new infections per month: 97 (vs 159), -39%</code></pre>
 </div>
 </div>
 </section>
 <section id="advanced-custom-scenario-creation" class="level2">
 <h2 class="anchored" data-anchor-id="advanced-custom-scenario-creation">Advanced: custom scenario creation</h2>
 <p>Let’s create a custom scenario that combines several interventions, with lower transmission than the default (<code>beta</code> is 9 contacts per person per year by default):</p>
-<div id="a01831ae" class="cell" data-execution_count="12">
+<div id="cb25f518" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>custom_scenario <span class="op">=</span> <span class="bu">dict</span>(</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    name       <span class="op">=</span> <span class="st">'Combined'</span>,</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    tbpars     <span class="op">=</span> <span class="bu">dict</span>(beta<span class="op">=</span><span class="dv">7</span>), <span class="co"># Lower baseline transmission</span></span>
@@ -896,7 +896,7 @@ Care cascade:
 <section id="the-care-cascade-step-by-step" class="level2">
 <h2 class="anchored" data-anchor-id="the-care-cascade-step-by-step">The care cascade, step by step</h2>
 <p><a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a> is one test followed by treatment. A cascade with more steps is built from the same pieces: here people with symptomatic TB who seek care are screened with computer-aided detection of chest X-rays (CAD), those who screen positive are confirmed with Xpert, and 90% of those confirmed start treatment (the TB model’s <code>diagnosis</code> transition). Each step after the first is given the people an earlier step found (<code>when=screen.positive</code>), and every step goes in the interventions:</p>
-<div id="86b448ba" class="cell" data-execution_count="13">
+<div id="c7fb4d94" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tb_pars).stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>])</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>screen <span class="op">=</span> ss.screen(tbsim.CAD(), who<span class="op">=</span>tb.symptomatic, coverage<span class="op">=</span><span class="fl">0.1</span>, when<span class="op">=</span>ss.schedule(every<span class="op">=</span>ss.months(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>), name<span class="op">=</span><span class="st">'screen'</span>)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>confirm <span class="op">=</span> ss.screen(tbsim.Xpert(), when<span class="op">=</span>screen.positive, coverage<span class="op">=</span><span class="fl">0.8</span>, name<span class="op">=</span><span class="st">'confirm'</span>)</span>
@@ -909,17 +909,17 @@ Care cascade:
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Treated:   </span><span class="sc">{</span>r<span class="sc">.</span>start_tx<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
 <span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Completed: </span><span class="sc">{</span>r<span class="sc">.</span>tb<span class="sc">.</span>completion<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">, failed: </span><span class="sc">{</span>r<span class="sc">.</span>tb<span class="sc">.</span>failure<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Screened:  5,700
-Confirmed: 2,580 of 2,900 tested
-Treated:   2,360
-Completed: 1,660, failed: 680</code></pre>
+<pre><code>Screened:  5,260
+Confirmed: 2,330 of 2,640 tested
+Treated:   2,150
+Completed: 1,520, failed: 590</code></pre>
 </div>
 </div>
 </section>
 <section id="household-contact-tracing" class="level2">
 <h2 class="anchored" data-anchor-id="household-contact-tracing">Household contact tracing</h2>
 <p>When someone starts treatment, the people they live with can be traced: <code>tbsim.contact_tracing(tb)</code> tests the household contacts of everyone who starts treatment, starts treatment for those who test positive, and gives TPT to those with a latent infection who test negative. It needs to know who each person’s contacts are, so it runs as agents, with a household network:</p>
-<div id="e65a90e9" class="cell" data-execution_count="14">
+<div id="8e4bd4a7" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tb_pars)</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>household <span class="op">=</span> ssl.HouseholdNet(dhs_data<span class="op">=</span><span class="st">'default'</span>, dynamic<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>interventions <span class="op">=</span> [tbsim.care(tb, seeking<span class="op">=</span>ss.peryear(<span class="fl">1.0</span>)), tbsim.contact_tracing(tb)]</span>
@@ -930,9 +930,9 @@ Completed: 1,660, failed: 680</code></pre>
 <span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Contacts tested:    </span><span class="sc">{</span>r<span class="sc">.</span>tracing<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">, of whom </span><span class="sc">{</span>r<span class="sc">.</span>tracing<span class="sc">.</span>positive<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss"> tested positive'</span>)</span>
 <span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Contacts given TPT: </span><span class="sc">{</span>r<span class="sc">.</span>tracing_prevention<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Started treatment:  179
-Contacts tested:    415, of whom 52 tested positive
-Contacts given TPT: 201</code></pre>
+<pre><code>Started treatment:  185
+Contacts tested:    440, of whom 56 tested positive
+Contacts given TPT: 200</code></pre>
 </div>
 </div>
 <p>Contact tracing is <code>ss.screen(..., when=tb.diagnosis, trace='householdnet')</code>: <code>trace=</code> delivers to the contacts, in a network, of the people <code>when=</code> selects, so any network can be traced, and any product delivered to the contacts.</p>
@@ -1533,7 +1533,7 @@ Contacts given TPT: 201</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

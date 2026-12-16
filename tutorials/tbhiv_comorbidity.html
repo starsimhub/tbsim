@@ -644,14 +644,14 @@ TB progression from latent infection to active TB
 </section>
 <section id="example" class="level2">
 <h2 class="anchored" data-anchor-id="example">Example</h2>
-<div id="c8e0d014" class="cell" data-execution_count="1">
+<div id="e379fe62" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="creating-the-simulation" class="level3">
 <h3 class="anchored" data-anchor-id="creating-the-simulation">Creating the simulation</h3>
 <p>There is no HIV until 1990; HIV incidence then rises, peaks in the late 1990s, and falls after 2010. ART is delivered in 2005, 2010, 2015, and 2020, each time to half of the people with HIV (people already on ART stay on it):</p>
-<div id="d3cdb7a7" class="cell" data-execution_count="2">
+<div id="112cc43c" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim():</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>)) <span class="co"># 25% start with a latent infection</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    incidence <span class="op">=</span> ss.timeseries({</span>
@@ -676,7 +676,7 @@ TB progression from latent infection to active TB
 </section>
 <section id="running-the-simulation" class="level3">
 <h3 class="anchored" data-anchor-id="running-the-simulation">Running the simulation</h3>
-<div id="8e5d8ba9" class="cell" data-execution_count="3">
+<div id="83e3139e" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> make_sim()</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -687,7 +687,7 @@ TB progression from latent infection to active TB
 <section id="plotting-the-results" class="level3">
 <h3 class="anchored" data-anchor-id="plotting-the-results">Plotting the results</h3>
 <p><code>sim.plot()</code> shows the main TB results; the rise in active TB after 1990 is the effect of HIV:</p>
-<div id="60039640" class="cell" data-execution_count="4">
+<div id="13ea639f" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -698,7 +698,7 @@ TB progression from latent infection to active TB
 </div>
 </div>
 <p>The HIV results are in <code>sim.results.hiv</code>, e.g.&nbsp;the number of people with HIV and HIV prevalence:</p>
-<div id="71190f51" class="cell" data-execution_count="5">
+<div id="56ea3677" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>sim.plot(key<span class="op">=</span>[<span class="st">'hiv_infected'</span>, <span class="st">'hiv_hiv_prevalence'</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
@@ -709,7 +709,7 @@ TB progression from latent infection to active TB
 </div>
 </div>
 <p>The number of people with HIV off ART and on it is <code>infected</code> split by the dimension <code>art</code>:</p>
-<div id="022948aa" class="cell" data-execution_count="6">
+<div id="69e49ff3" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>on_art <span class="op">=</span> sim.results.hiv.infected.by(<span class="st">'art'</span>)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>on_art.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
@@ -720,7 +720,7 @@ TB progression from latent infection to active TB
 </div>
 </div>
 </div>
-<div id="f8440b71" class="cell" data-execution_count="7">
+<div id="7b3bc93c" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> sim.results</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'HIV prevalence at the end: </span><span class="sc">{</span>res<span class="sc">.</span>hiv<span class="sc">.</span>hiv_prevalence[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1%}</span><span class="ss">'</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Share of people with HIV on ART at the end: </span><span class="sc">{</span>on_art<span class="sc">.</span>values[<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]<span class="op">/</span>res<span class="sc">.</span>hiv<span class="sc">.</span>infected[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1%}</span><span class="ss">'</span>)</span>
@@ -1280,7 +1280,7 @@ Active TB prevalence at the end: 1.13%</code></pre>
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>Docs built for TBsim v1.0.0 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
+<p>Docs built for TBsim v1.0.1 (2026-12-15).<br>© 2023–2026, Gates Foundation and collaborators. All rights reserved. <a href="https://www.gatesfoundation.org/Privacy-and-Cookies-Notice">Privacy and Cookies Notice</a> | <a href="https://www.gatesfoundation.org/Terms-of-Use">Terms of Use</a></p>
 <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/starsimhub/tbsim/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
