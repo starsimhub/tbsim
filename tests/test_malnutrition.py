@@ -68,7 +68,7 @@ class TestTBNutritionConnector:
         tb = tbsim.TB()
         mods = tbsim.nutrition_effects(tb, rr_activation=tbsim.lonnroth_bmi_rr)
         assert all(isinstance(m, ss.modify) for m in mods)
-        assert [m.target_name or m.target_kind for m in mods] == ['latent_asy', 'latent_non', 'recovery', 'rel_sus']
+        assert [m.target_name or m.target_kind for m in mods] == ['latent_asy', 'latent_non', 'recovery', 'recovery_post', 'rel_sus']
 
     def test_ones_rr_function(self):
         """ones_rr returns neutral risk ratios"""

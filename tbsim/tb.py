@@ -11,7 +11,7 @@ __all__ = ['TB', 'tb_pars', 'tpt_pars', 'treatment', 'get_tb']
 def tb_pars():
     """ The parameters of the TB model: rates are per year (as in the LSHTM model, lshtm_ode.R) """
     return sc.objdict(
-        beta                   = ss.par(ss.peryear(9.0), bounds=[0, 50], doc='Contacts per person per year (with homogeneous mixing; per contact with a network)'),
+        beta                   = ss.par(ss.peryear(9.0), bounds=[0, 200], doc='Effective contacts per person per year: contacts that would infect a susceptible person (with homogeneous mixing; per contact with a network)'),
         trans_asymp            = 0.82,             # Infectiousness of asymptomatic TB, relative to symptomatic (kappa)
         rr_reinfection_cleared = 1.00,             # Relative risk of reinfection after clearing latent infection
         rr_reinfection_rec     = 0.21,             # ... after recovering from non-infectious TB (pi)
@@ -47,7 +47,7 @@ def tpt_pars():
         drugs          = None,             # The drugs of the regimen, with a model with drugs (default: all of them)
         clearance      = ss.peryear(0.0),  # The rate at which it clears the strains it acts on, while held
         acquisition    = 0.0,              # With drugs: the rate per year at which a strain it does not clear becomes resistant to each of its drugs, while held (a number, or a dict by drug)
-        rr_acquisition = dict(infection=0.05, non_infectious=0.5, asymptomatic=1.0, symptomatic=1.0), # The acquisition, relative to the above, by state
+        rr_acquisition = dict(infection=0.05, non_infectious=0.5, non_infectious_post=0.5, asymptomatic=1.0, symptomatic=1.0), # The acquisition, relative to the above, by state
     )
 
 
@@ -60,8 +60,10 @@ class TB(ss.Disease):
     It runs as an ODE (where it is `compartmental/lshtm_ode.R`), as a stochastic compartmental
     model, or as agents (with networks, if any), from the same object: see `ss.Sim(solver=...)`.
 
-    States: `susceptible`, `infection` (latent), `non_infectious`, `asymptomatic` and
-    `symptomatic` (both infectious), `treatment`, and three states for people who are no
+    States: `susceptible`, `infection` (latent), `non_infectious` (not yet infectious in this
+    episode of TB), `non_infectious_post` (non-infectious again, after being infectious; the
+    same rates as `non_infectious`), `asymptomatic` and `symptomatic` (both infectious),
+    `treatment`, and three states for people who are no
     longer infected, which differ in their risk of reinfection: `cleared` (from latent
     infection), `recovered` (from non-infectious TB), and `treated` (after treatment).
     Optionally, `infection_remote` (with `k_latent > 0`: latent infections become remote,
@@ -71,13 +73,16 @@ class TB(ss.Disease):
     The transitions are named so that interventions and other conditions can act on them
     (e.g. `ss.modify(tb.latent_asy, multiply=0.5, who=...)`): `transmission` and `reinfect_*`;
     `clearance`, `latent_non`, and `latent_asy` (from latent infection); `recovery` and
-    `worsening` (from non-infectious TB); `improvement` and `symptoms` (from asymptomatic TB);
+    `worsening` (from non-infectious TB; `recovery_post` and `worsening_post` from
+    `non_infectious_post`); `improvement` and `symptoms` (from asymptomatic TB);
     `remission` and `tb_death` (from symptomatic TB); `diagnosis` (into
     treatment: driven by a delivery, see `tbsim.care()`), `failure`, and `completion`.
 
     Results, besides those of every state and transition: `infectious` (asymptomatic and
-    symptomatic), `active` (also non-infectious), and `prevalence_active` (infectious, as
-    a share of everyone).
+    symptomatic), `non_infectious_total` (both non-infectious states), `active` (infectious
+    and non-infectious), `prevalence_active` (infectious, as a share of everyone), and
+    `incidence`: new episodes of TB, counted when someone first becomes infectious in an
+    episode (from latent infection, or from `non_infectious`), or relapses after treatment.
 
     With `drugs`, there are strains resistant to them, which people can carry several of
     at once: the model has strains (`tb.strains`, an `ss.Strains` called `resistance`; see
@@ -145,7 +150,7 @@ class TB(ss.Disease):
             regimens.append(treatment('completion', 'treatment', p.delta, p.phi, p.p_relapse.raw))
             if second: # People found to carry a resistant strain
                 regimens.append(treatment('completion_second_line', 'second_line', second.delta, second.phi, second.p_relapse, rr_cure=second.rr_cure, q_treat=second.q_treat))
-            bottleneck = ['latent_asy', 'worsening'] + (['remote_asy'] if front else []) # The transitions to asymptomatic TB
+            bottleneck = ['latent_asy', 'worsening', 'worsening_post'] + (['remote_asy'] if front else []) # The transitions to asymptomatic TB
             tpt_strains = sc.mergedicts(tpt, dict(on=on_tpt, latent=latent)) if tpt else None
             resistance = tbsim.make_strains(drugs, max_strains=max_strains, split=strains, regimens=regimens, tpt=tpt_strains, alone=bottleneck, **res_kw)
 
@@ -163,6 +168,7 @@ class TB(ss.Disease):
             cleared        = ss.State('Cleared (from latent)'),
             recovered      = ss.State('Recovered (from non-infectious)'),
             non_infectious = ss.State('Non-infectious TB'),
+            non_infectious_post = ss.State('Non-infectious TB, after being infectious'),
             asymptomatic   = ss.State('Asymptomatic TB'),
             symptomatic    = ss.State('Symptomatic TB'),
             treatment      = ss.State('On treatment'),
@@ -200,18 +206,20 @@ class TB(ss.Disease):
                 remote_asy       = self.infection_remote >> self.asymptomatic     @ p.inf_asy_remote,
             )
 
-        # The spectrum of TB disease, and death from it
+        # The spectrum of TB disease, and death from it; non-infectious TB is two states with the same rates, before and after being infectious, so that incidence counts each episode once
         self.define_transitions(
-            recovery    = self.non_infectious >> self.recovered      @ p.non_rec,
-            worsening   = self.non_infectious >> self.asymptomatic   @ p.non_asy,
-            improvement = self.asymptomatic   >> self.non_infectious @ p.asy_non,
+            recovery       = self.non_infectious      >> self.recovered           @ p.non_rec,
+            worsening      = self.non_infectious      >> self.asymptomatic        @ p.non_asy,
+            recovery_post  = self.non_infectious_post >> self.recovered           @ p.non_rec,
+            worsening_post = self.non_infectious_post >> self.asymptomatic        @ p.non_asy,
+            improvement    = self.asymptomatic        >> self.non_infectious_post @ p.asy_non,
             symptoms    = self.asymptomatic   >> self.symptomatic    @ p.asy_sym,
             remission   = self.symptomatic    >> self.asymptomatic   @ p.sym_asy,
             tb_death    = ss.death(self.symptomatic, rate=p.sym_dead),
         )
 
         # Treatment: started by diagnosis (driven by a delivery, e.g. tbsim.care()); with drugs, it ends by the strains (below)
-        active = [self.non_infectious, self.asymptomatic, self.symptomatic]
+        active = [self.non_infectious, self.non_infectious_post, self.asymptomatic, self.symptomatic]
         self.define_transitions(diagnosis=ss.Transition(active, self.treatment, rate=p.theta))
         if not drugs:
             self.define_transitions(
@@ -263,10 +271,10 @@ class TB(ss.Disease):
         # Drug resistance: superinfection, progression and treatment by strain, and resistance acquired
         if drugs:
             tbsim.add_resistance(self, resistance, foi,
-                superinfect = dict(infection='rr_superinfection_latent', non_infectious='rr_superinfection_non', asymptomatic='rr_superinfection_asy', symptomatic='rr_superinfection_sym'),
+                superinfect = dict(infection='rr_superinfection_latent', non_infectious='rr_superinfection_non', non_infectious_post='rr_superinfection_non', asymptomatic='rr_superinfection_asy', symptomatic='rr_superinfection_sym'),
                 bottleneck  = bottleneck,
                 symptoms    = ['symptoms'],
-                clear       = ['clearance', 'recovery'] + (['clearance_remote'] if front else []),
+                clear       = ['clearance', 'recovery', 'recovery_post'] + (['clearance_remote'] if front else []),
                 denovo      = ['latent_non', 'latent_asy'] + (['remote_non', 'remote_asy'] if front else []),
                 regimens    = regimens,
                 tpt         = tpt_strains,
@@ -275,10 +283,18 @@ class TB(ss.Disease):
 
         # Results, besides those of every state and transition
         infectious = self.asymptomatic + self.symptomatic
+        non_infectious = self.non_infectious + self.non_infectious_post
+        episodes = self.latent_asy + self.worsening # New episodes: the first time someone is infectious in an episode, or a relapse
+        if front:
+            episodes = episodes + self.remote_asy
+        if relapse:
+            episodes = episodes + self.relapse
         self.define_results(
-            infectious        = infectious,
-            active            = self.non_infectious + infectious,
-            prevalence_active = infectious.frac, # As a share of everyone
+            infectious           = infectious,
+            non_infectious_total = non_infectious,
+            active               = non_infectious + infectious,
+            prevalence_active    = infectious.frac, # As a share of everyone
+            incidence            = episodes,
         )
         self.tpt = tpt
         return

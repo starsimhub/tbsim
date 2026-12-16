@@ -7,7 +7,7 @@ import starsim as ss
 import tbsim
 
 kw = dict(start=2000, stop=2020, dt=ss.weeks(1), unit='year', total_pop=1e5, verbose=0)
-states = ['susceptible', 'infection', 'cleared', 'recovered', 'non_infectious', 'asymptomatic', 'symptomatic', 'treatment', 'treated']
+states = ['susceptible', 'infection', 'cleared', 'recovered', 'non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic', 'treatment', 'treated']
 
 
 def run(tb, solver='ode', **kwargs):
@@ -23,7 +23,7 @@ def test_natural_history():
         total = sum(res[s].values for s in states)
         assert np.allclose(total, 1e5, rtol=0.02 if solver == 'abm' else 1e-9), f'The population should stay the same size with {solver}'
         assert np.allclose(res.infectious, res.asymptomatic + res.symptomatic)
-        assert np.allclose(res.active, res.infectious + res.non_infectious)
+        assert np.allclose(res.active, res.infectious + res.non_infectious + res.non_infectious_post)
         assert np.allclose(res.prevalence_active, res.infectious/total, rtol=0.02)
         assert res.transmission.sum() > 0 and res.reinfect_rec.sum() > 0
         assert res.infectious[-1] > 50, f'TB should persist with {solver}'
@@ -70,6 +70,17 @@ def test_treatment_and_relapse():
 
 
 @sc.timer()
+def test_incidence():
+    """ Incidence counts each episode of TB once, when someone first becomes infectious in it, not each return to infectious TB """
+    res = run(tbsim.TB(), stop=2050)
+    assert np.allclose(res.incidence, res.latent_asy + res.worsening)
+    assert res.worsening_post.sum() > 0.2*res.incidence.sum(), 'Many people become infectious again within an episode'
+    res = run(tbsim.TB(theta=1, p_relapse=0.1), stop=2050)
+    assert np.allclose(res.incidence, res.latent_asy + res.worsening + res.relapse)
+    return res
+
+
+@sc.timer()
 def test_waning():
     """ With dur_reinfection_protection, people who cleared TB go back to being susceptible """
     res = run(tbsim.TB(dur_reinfection_protection=ss.years(5)))
@@ -83,6 +94,7 @@ def test_sim():
     """ tbsim.Sim takes TB parameters directly, runs as an ODE without a network, and as agents with one """
     sim = tbsim.Sim(beta=12, verbose=0).run()
     assert isinstance(sim.solver, ss.solvers.ode) and sim.get_tb().pars.beta.raw == ss.peryear(12)
+    tbsim.Sim(beta=100, verbose=0).init() # A high beta is within its bounds, e.g. for a calibration's prior
     sim = tbsim.Sim(networks=ss.RandomNet(n_contacts=5), beta=2, n_agents=2000, verbose=0).run()
     assert isinstance(sim.solver, ss.solvers.abm)
     sim = tbsim.demo(plot=False, verbose=0)
@@ -95,5 +107,6 @@ if __name__ == '__main__':
     test_solvers_agree()
     test_front_loading()
     test_treatment_and_relapse()
+    test_incidence()
     test_waning()
     test_sim()

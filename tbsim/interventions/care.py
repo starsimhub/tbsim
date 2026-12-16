@@ -32,12 +32,14 @@ def test(kind='xpert', by_age=True, specificity=1.0, **kwargs):
 
     Args:
         kind (str/dict): one of `tbsim.tests` ('xpert', 'oralswab', 'fujilam', 'cad'), or a dict of the
-            probability of a positive result for each state, as [children, adults]
+            probability of a positive result for each state, as [children, adults] (`non_infectious` gives that of `non_infectious_post` too)
         by_age (bool): whether the sensitivity differs by age; needs the TB model to be stratified by age at 15 (`tb.stratify(age=[0, 15])`). If False, the adult values are used
         specificity (float): the probability that someone without active TB tests negative
         kwargs (dict): passed to `ss.Diagnostic`, e.g. `cost=` or `result_delay=`
     """
     table = tests[kind.lower()] if isinstance(kind, str) else kind
+    if 'non_infectious' in table and 'non_infectious_post' not in table: # Non-infectious TB is two states (see tbsim.TB), tested alike
+        table = dict(table, non_infectious_post=table['non_infectious'])
     sensitivity = {state:(ss.by(age=vals) if by_age else vals[-1]) for state,vals in table.items()}
     kwargs.setdefault('name', kind.lower() if isinstance(kind, str) else None)
     return ss.Diagnostic(sensitivity=sensitivity, specificity=specificity, **kwargs)

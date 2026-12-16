@@ -39,7 +39,7 @@ The TB model (the LSHTM spectrum-of-disease model) is declared as states and the
 
 - `susceptible`: never infected
 - `infection`: latent infection
-- `non_infectious`, `asymptomatic`, and `symptomatic`: active TB (the last two are infectious, asymptomatic TB less so, by the factor `trans_asymp`)
+- `non_infectious`, `asymptomatic`, and `symptomatic`: active TB (the last two are infectious, asymptomatic TB less so, by the factor `trans_asymp`). Someone who becomes non-infectious again after being infectious is in `non_infectious_post`, which has the same rates, so that incidence counts each episode once
 - `treatment` and `treated`: on treatment, and after completing it
 - `cleared` and `recovered`: no longer infected, after clearing a latent infection or recovering from non-infectious TB
 
@@ -104,7 +104,7 @@ As the model grows, it may be convenient to give `make_tb()` arguments (e.g. for
 
 ## Analyzing the results
 
-The results of the TB model are in `sim.results.tb`. For every state there is the number of people in it (e.g. `symptomatic`), and for every transition the number of people taking it in each time step (e.g. `latent_asy`, `transmission` for new infections, or `tb_death` for TB deaths), with its running total (e.g. `tb_death.cum`). There are also summary results: `infectious` (asymptomatic and symptomatic TB), `active` (also non-infectious TB), and `prevalence_active` (infectious TB, as a share of everyone). For more information about results, see the [Starsim results API](https://docs.starsim.org/api/results.html).
+The results of the TB model are in `sim.results.tb`. For every state there is the number of people in it (e.g. `symptomatic`), and for every transition the number of people taking it in each time step (e.g. `latent_asy`, `transmission` for new infections, or `tb_death` for TB deaths), with its running total (e.g. `tb_death.cum`). There are also summary results: `infectious` (asymptomatic and symptomatic TB), `non_infectious_total` (both non-infectious states), `active` (infectious and non-infectious TB), `prevalence_active` (infectious TB, as a share of everyone), and `incidence` (new episodes of TB in each time step, counted when someone first becomes infectious in an episode, or relapses after treatment). For more information about results, see the [Starsim results API](https://docs.starsim.org/api/results.html).
 
 ```{python}
 res = sim.results.tb
@@ -130,7 +130,7 @@ Once you are familiar with the results, you can plot them in several ways.
 
 ```{python}
 sim.plot()
-sim.plot(['tb_infection', 'tb_non_infectious', 'tb_asymptomatic', 'tb_symptomatic'])
+sim.plot(['tb_infection', 'tb_non_infectious_total', 'tb_asymptomatic', 'tb_symptomatic', 'tb_incidence'])
 ```
 
 ### Using TBsim
@@ -147,7 +147,7 @@ The results are arrays, so you can also plot them however you like:
 
 ```{python}
 plt.figure()
-for state in ['infection', 'non_infectious', 'asymptomatic', 'symptomatic']:
+for state in ['infection', 'non_infectious_total', 'asymptomatic', 'symptomatic']:
     result = res[state]
     plt.plot(res.timevec, result, label=result.label)
 plt.legend()

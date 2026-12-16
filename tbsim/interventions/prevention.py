@@ -75,7 +75,7 @@ class TPT(ss.Treatment):
             keys = ['latent_asy', 'latent_non']
         else:
             latent = {'infection', 'infection_remote'}
-            active = {'non_infectious', 'asymptomatic', 'symptomatic'}
+            active = {'non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic'}
             keys = [name for name,tr in tb.graph.transitions.items() if set(s.name for s in tr.source) <= latent and any(s.name in active for s in tr.dest)]
         if drugs is not None: # The share of the strains people carry that the regimen covers, at each level of resistance
             resistant(tb, drugs) # Checks that the model has these drugs

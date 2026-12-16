@@ -9,7 +9,8 @@ TBsim is a tuberculosis model built on Starsim. Its model of TB is declared as s
 - **`susceptible`**: never infected
 - **`infection`**: latent infection
 - **`cleared`**, **`recovered`**, and **`treated`**: no longer infected, after clearing a latent infection, recovering from non-infectious TB, or completing treatment; each has its own risk of reinfection
-- **`non_infectious`**: subclinical TB that is not infectious
+- **`non_infectious`**: subclinical TB that is not infectious, in someone not yet infectious in this episode of TB
+- **`non_infectious_post`**: the same, in someone who was infectious earlier in the episode (it has the same rates; it is separate so that incidence counts each episode once)
 - **`asymptomatic`**: infectious TB without symptoms
 - **`symptomatic`**: infectious TB with symptoms, from which people can die of TB
 - **`treatment`**: on treatment, which ends in completion or failure

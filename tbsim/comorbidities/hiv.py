@@ -11,7 +11,7 @@ __all__ = ['HIV', 'hiv_pars', 'hiv_effects']
 def hiv_pars():
     """ The parameters of the HIV model """
     return sc.objdict(
-        incidence       = ss.par(ss.peryear(0.0), bounds=[0, 0.2], doc='New HIV infections per person at risk per year'),
+        incidence       = ss.par(ss.peryear(0.0), bounds=[0, 1], doc='New HIV infections per person at risk per year'),
         acute_to_latent = ss.peryear(52/12),     # ACUTE -> LATENT (12 weeks)
         latent_to_aids  = ss.peryear(1/8),      # LATENT -> AIDS (8 years)
         art_start       = ss.peryear(0.0),      # The rate at which people with HIV start ART (0: none, or by a delivery, e.g. ss.Delivery(dict(art=True), coverage=0.8, when=2010))

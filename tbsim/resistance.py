@@ -180,11 +180,13 @@ def add_resistance(dis, strains, foi, superinfect=None, bottleneck=None, symptom
     base = {name:getattr(dis, name) for name in names_used} # The transitions as given, before their rates are changed by level
 
     # Superinfection: infected with a strain they do not carry, people carry it as well
+    made = {} # One parameter for each key, which several states can share
     for state,key in (superinfect or {}).items():
-        rr = kwargs.get(key)
+        rr = made.get(key, kwargs.get(key))
         if not isinstance(rr, ss.par): # A number, or the default (a new parameter, so that each model has its own)
             default = resistance_pars()[key]
             rr = ss.par(default.raw if rr is None else rr, doc=default.doc, name=key)
+        made[key] = rr
         src = getattr(dis, state)
         dis.define_transitions(ss.Transition(src, src, rate=rr*foi, name=f'superinfection_{state}'))
 
@@ -300,7 +302,7 @@ def resistant(tb, drugs=None):
     return functools.reduce(operator.or_, [s.cond for s in tb.strains if drugs_of(s) & drugs])
 
 
-def resistant_share(sim, drug=None, states=('non_infectious', 'asymptomatic', 'symptomatic'), disease='tb'):
+def resistant_share(sim, drug=None, states=('non_infectious', 'non_infectious_post', 'asymptomatic', 'symptomatic'), disease='tb'):
     """
     The share of people with active TB (or in other states) who carry a strain resistant to a drug, at each time
 

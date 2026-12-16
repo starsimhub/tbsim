@@ -21,7 +21,7 @@ __all__ = ['LSHTMResistant']
 def reference_pars():
     """ The parameters of the reference model, per year (as in two_strain_ode.R); see also `tbsim.resistance_pars()` """
     pars = tb_pars()
-    pars.beta = ss.par(ss.peryear(16.45), bounds=[0, 50], doc=pars.beta.doc)
+    pars.beta = ss.par(ss.peryear(16.45), bounds=[0, 200], doc=pars.beta.doc)
     for key in ['theta', 'phi', 'rr_reinfection_inf', 'dur_reinfection_protection', 'k_latent', 'inf_non_remote', 'inf_asy_remote', 'p_relapse', 'dur_relapse']: # Not in the reference model
         pars.pop(key)
     pars.update(
@@ -58,7 +58,7 @@ class LSHTMResistant(ss.Disease):
         # Treatment ends at one rate, starting from asymptomatic or symptomatic TB; its outcome depends on the strains, and a failure returns people to where they were
         regimens = [dict(name=f'completion_{kind}', src=f'treat_{kind}', cured='treated', failed=back, rate=p.delta, cure=cure) for kind,back in [('asy', 'asymptomatic'), ('sym', 'symptomatic')]]
         split = sc.ifelse(strains, {'DS':100/101, drugs[0]:1/101}) # By default, 1% of infections resistant to the first drug
-        bottleneck = ['latent_asy', 'worsening'] # The transitions to asymptomatic TB
+        bottleneck = ['latent_asy', 'worsening', 'worsening_post'] # The transitions to asymptomatic TB
         strains = tbsim.make_strains(drugs, max_strains=max_strains, split=split, regimens=regimens, alone=bottleneck, **res_kw)
 
         super().__init__(
@@ -76,6 +76,7 @@ class LSHTMResistant(ss.Disease):
             treated        = ss.State('Completed treatment'),
             infection      = ss.State('Latent infection'),
             non_infectious = ss.State('Non-infectious TB'),
+            non_infectious_post = ss.State('Non-infectious TB, after being infectious'),
             asymptomatic   = ss.State('Asymptomatic TB'),
             symptomatic    = ss.State('Symptomatic TB'),
             treat_asy      = ss.State('On treatment, from asymptomatic'),
@@ -91,17 +92,19 @@ class LSHTMResistant(ss.Disease):
             reinfect_trd = self.treated     >> self.infection @ p.rr_reinfection_treat*foi,
         )
 
-        # Latent infection, and the spectrum of TB disease (as in tbsim.TB)
+        # Latent infection, and the spectrum of TB disease (as in tbsim.TB, with non-infectious TB in two states, before and after being infectious)
         self.define_transitions(
-            clearance   = self.infection      >> self.cleared        @ p.inf_cle,
-            latent_non  = self.infection      >> self.non_infectious @ p.inf_non,
-            latent_asy  = self.infection      >> self.asymptomatic   @ p.inf_asy,
-            recovery    = self.non_infectious >> self.recovered      @ p.non_rec,
-            worsening   = self.non_infectious >> self.asymptomatic   @ p.non_asy,
-            improvement = self.asymptomatic   >> self.non_infectious @ p.asy_non,
-            symptoms    = self.asymptomatic   >> self.symptomatic    @ p.asy_sym,
-            remission   = self.symptomatic    >> self.asymptomatic   @ p.sym_asy,
-            tb_death    = ss.death(self.symptomatic, rate=p.sym_dead),
+            clearance      = self.infection           >> self.cleared             @ p.inf_cle,
+            latent_non     = self.infection           >> self.non_infectious      @ p.inf_non,
+            latent_asy     = self.infection           >> self.asymptomatic        @ p.inf_asy,
+            recovery       = self.non_infectious      >> self.recovered           @ p.non_rec,
+            worsening      = self.non_infectious      >> self.asymptomatic        @ p.non_asy,
+            recovery_post  = self.non_infectious_post >> self.recovered           @ p.non_rec,
+            worsening_post = self.non_infectious_post >> self.asymptomatic        @ p.non_asy,
+            improvement    = self.asymptomatic        >> self.non_infectious_post @ p.asy_non,
+            symptoms       = self.asymptomatic        >> self.symptomatic         @ p.asy_sym,
+            remission      = self.symptomatic         >> self.asymptomatic        @ p.sym_asy,
+            tb_death       = ss.death(self.symptomatic, rate=p.sym_dead),
         )
 
         # Treatment starts at a rate from asymptomatic and from symptomatic TB
@@ -112,10 +115,10 @@ class LSHTMResistant(ss.Disease):
 
         # Drug resistance: superinfection, progression and treatment by strain, and resistance acquired
         tbsim.add_resistance(self, strains, foi,
-            superinfect = dict(infection='rr_superinfection_latent', non_infectious='rr_superinfection_non', asymptomatic='rr_superinfection_asy', symptomatic='rr_superinfection_sym'),
+            superinfect = dict(infection='rr_superinfection_latent', non_infectious='rr_superinfection_non', non_infectious_post='rr_superinfection_non', asymptomatic='rr_superinfection_asy', symptomatic='rr_superinfection_sym'),
             bottleneck  = bottleneck,
             symptoms    = ['symptoms'],
-            clear       = ['clearance', 'recovery'],
+            clear       = ['clearance', 'recovery', 'recovery_post'],
             denovo      = ['latent_non', 'latent_asy'],
             regimens    = regimens,
             **res_kw,
@@ -130,8 +133,11 @@ class LSHTMResistant(ss.Disease):
 
         # Results, besides those of every state and transition
         infectious = self.asymptomatic + self.symptomatic
+        non_infectious = self.non_infectious + self.non_infectious_post
         self.define_results(
-            infectious = infectious,
-            active     = self.non_infectious + infectious,
+            infectious           = infectious,
+            non_infectious_total = non_infectious,
+            active               = non_infectious + infectious,
+            incidence            = self.latent_asy + self.worsening, # New episodes: the first time someone is infectious in an episode (see tbsim.TB)
         )
         return
