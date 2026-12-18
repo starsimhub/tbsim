@@ -1,4 +1,4 @@
-quartodoc
+quartopydoc
 sphobjinv
 jupyter
 jupyter-cache
