@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e805060568bc9dd50a4f59f74dc6968c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -546,7 +546,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>interventions.care</h1>
 <p><code>interventions.care</code></p>
 <p>Diagnosis and treatment: tests, treatment regimens, and the care cascade (seeking care, testing, starting treatment)</p>
-<p>These are Starsim v4 products and deliveries, so they run under every solver. A treatment course is part of the TB model (its <code>treatment</code> state): a delivery starts it, and the model’s <code>completion</code>, <code>failure</code>, and <code>relapse</code> transitions end it (see <code>regimen()</code> for their values). With drug resistance, a test for it (<code>DST()</code>) can start a second-line regimen instead (see <code>tbsim.TB(second_line=...)</code>).</p>
+<p>These are Starsim v4 products and deliveries, so they run under every solver. A treatment course is part of the TB model (its <code>treatment</code> state): a delivery starts it, and the model’s <code>completion</code>, <code>failure</code>, and <code>relapse</code> transitions end it (see <code>regimen()</code> for their values). With drug resistance, a test for it (<code>DST()</code>) can start a second-line regimen instead (see <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB(second_line=...)</code></a>).</p>
 <section id="functions" class="level2">
 <h2 class="anchored" data-anchor-id="functions">Functions</h2>
 <table class="caption-top table">
@@ -575,7 +575,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><a href="#tbsim.interventions.care.regimen">regimen</a></td>
-<td>The parameters of <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> that describe a treatment regimen: <code>tbsim.TB(**tbsim.regimen('dots'))</code></td>
+<td>The parameters of <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> that describe a treatment regimen: <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB(**tbsim.regimen('dots'))</code></a></td>
 </tr>
 <tr class="even">
 <td><a href="#tbsim.interventions.care.start_treatment">start_treatment</a></td>
@@ -593,15 +593,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="tbsim.interventions.care.DST" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.DST">DST</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>interventions.care.DST(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">DST</span>(</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    drugs<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    sensitivity<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    specificity<span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">drugs</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">sensitivity</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">specificity</span><span class="op">=</span><span class="fl">1.0</span>,</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>kwargs,</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A drug-susceptibility test: an <a href="https://docs.starsim.org/api/products.html#starsim.products.Diagnostic" title="0"><code>ss.Diagnostic</code></a> that is positive for people who carry a strain resistant to any of some drugs</p>
-<p>Use it in the care cascade, so that people found resistant start the second-line regimen (<code>tbsim.care(tb, dst=tbsim.DST(tb))</code>), or with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen()</code></a>.</p>
+<p>Use it in the care cascade, so that people found resistant start the second-line regimen (<a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care(tb, dst=tbsim.DST(tb))</code></a>), or with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen()</code></a>.</p>
 <section id="parameters" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters">Parameters</h4>
 <table class="caption-top table">
@@ -642,7 +642,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to <a href="https://docs.starsim.org/api/products.html#starsim.products.Diagnostic" title="0"><code>ss.Diagnostic</code></a>, e.g.&nbsp;<code>cost=</code> or <code>result_delay=</code></td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -650,21 +650,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="tbsim.interventions.care.care" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.care">care</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>interventions.care.care(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">care</span>(</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    test<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    seeking<span class="op">=</span>ss.perday(<span class="fl">0.1</span>),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    who<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    every<span class="op">=</span>ss.weeks(<span class="dv">1</span>),</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    treat<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    dst<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    retreatment<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'care'</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">test</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">seeking</span><span class="op">=</span>ss.<span class="fu">perday</span>(<span class="fl">0.1</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">who</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">every</span><span class="op">=</span>ss.<span class="fu">weeks</span>(<span class="dv">1</span>),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">treat</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">dst</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">retreatment</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">stop</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="st">'care'</span>,</span>
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The care cascade: people with symptomatic TB seek care, are tested, and those who test positive start treatment</p>
-<p>With <code>dst</code>, those who test positive are also tested for resistance: those found resistant start the second-line regimen (<code>diagnosis_second_line</code>; see <code>tbsim.TB(second_line=...)</code>), and the others first-line treatment. With <code>retreatment</code> as well, only people treated within that time before are tested for resistance (agents only; see <code>start_treatment()</code>).</p>
+<p>With <code>dst</code>, those who test positive are also tested for resistance: those found resistant start the second-line regimen (<code>diagnosis_second_line</code>; see <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB(second_line=...)</code></a>), and the others first-line treatment. With <code>retreatment</code> as well, only people treated within that time before are tested for resistance (agents only; see <code>start_treatment()</code>).</p>
 <p>Seeking care is a round of testing every <code>every</code>, offered to each eligible person with the chance of seeking care in that time. A positive test starts treatment (the model’s <code>diagnosis</code> transition, into <code>treatment</code>) for a share <code>treat</code> of those who test positive.</p>
 <section id="parameters-1" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-1">Parameters</h4>
@@ -730,7 +730,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>start, stop</td>
 <td></td>
 <td>the period of the cascade</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="even">
 <td>name</td>
@@ -763,19 +763,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="tbsim.interventions.care.contact_tracing" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.contact_tracing">contact_tracing</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>interventions.care.contact_tracing(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">contact_tracing</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    network<span class="op">=</span><span class="st">'householdnet'</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    test<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    tpt<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    coverage<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    treat<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    dst<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    when<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'tracing'</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">network</span><span class="op">=</span><span class="st">'householdnet'</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">test</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">tpt</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">coverage</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">treat</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">dst</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">when</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="st">'tracing'</span>,</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Household contact tracing: the contacts of people who start treatment are tested; those who test positive start treatment, and those with a latent infection who test negative receive TPT</p>
-<p>This is agent-based only, since it needs to know who each person’s contacts are (it uses <code>ss.screen(trace=...)</code>).</p>
+<p>This is agent-based only, since it needs to know who each person’s contacts are (it uses <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen(trace=...)</code></a>).</p>
 <section id="parameters-2" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-2">Parameters</h4>
 <table class="caption-top table">
@@ -853,18 +853,18 @@ sim = ss.Sim(tb, networks=household, interventions=interventions, solver='abm')<
 </section>
 <section id="tbsim.interventions.care.monitoring" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.monitoring">monitoring</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interventions.care.monitoring(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">monitoring</span>(</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    dst<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    every<span class="op">=</span>ss.months(<span class="dv">2</span>),</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    coverage<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    switch<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    start<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    stop<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'monitoring'</span>,</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">dst</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">every</span><span class="op">=</span>ss.<span class="fu">months</span>(<span class="dv">2</span>),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">coverage</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">switch</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">stop</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="st">'monitoring'</span>,</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Treatment monitoring: people on first-line treatment are tested for resistance at intervals, and those found resistant switch to the second-line regimen</p>
-<p>The switch is the model’s <code>switch_second_line</code> transition (see <code>tbsim.TB(second_line=...)</code>).</p>
+<p>The switch is the model’s <code>switch_second_line</code> transition (see <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB(second_line=...)</code></a>).</p>
 <section id="parameters-3" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-3">Parameters</h4>
 <table class="caption-top table">
@@ -911,7 +911,7 @@ sim = ss.Sim(tb, networks=household, interventions=interventions, solver='abm')<
 <td>start, stop</td>
 <td></td>
 <td>the period of monitoring</td>
-<td><em>required</em></td>
+<td></td>
 </tr>
 <tr class="odd">
 <td>name</td>
@@ -928,8 +928,8 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
 </section>
 <section id="tbsim.interventions.care.regimen" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.regimen">regimen</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>interventions.care.regimen(kind<span class="op">=</span><span class="st">'dots'</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The parameters of <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> that describe a treatment regimen: <code>tbsim.TB(**tbsim.regimen('dots'))</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">regimen</span>(<span class="va">kind</span><span class="op">=</span><span class="st">'dots'</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The parameters of <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB</code></a> that describe a treatment regimen: <a href="../api/tb.html#tbsim.tb.TB" title="0"><code>tbsim.TB(**tbsim.regimen('dots'))</code></a></p>
 <p>A course ends in success (completion, to <code>treated</code>) with probability <code>cure × adherence</code>, and otherwise in failure (back to symptomatic TB), after a time of mean <code>duration</code>; a share <code>relapse</code> of successes relapse later.</p>
 <section id="parameters-4" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-4">Parameters</h4>
@@ -953,7 +953,7 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>values to use instead of the regimen’s (cure, adherence, duration, relapse)</td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -961,13 +961,13 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
 </section>
 <section id="tbsim.interventions.care.start_treatment" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.start_treatment">start_treatment</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>interventions.care.start_treatment(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">start_treatment</span>(</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    tb,</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    who,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    treat<span class="op">=</span><span class="fl">1.0</span>,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    dst<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    retreatment<span class="op">=</span><span class="va">None</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    name<span class="op">=</span><span class="st">'care'</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">treat</span><span class="op">=</span><span class="fl">1.0</span>,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">dst</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">retreatment</span><span class="op">=</span><span class="va">None</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span><span class="op">=</span><span class="st">'care'</span>,</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The follow-up of a positive test for TB: a share <code>treat</code> start treatment (the model’s <code>diagnosis</code>)</p>
 <p>With <code>dst</code>, they are tested for resistance first, and those found resistant start the second-line regimen (<code>diagnosis_second_line</code>) instead. With <code>retreatment</code> as well, only people who started treatment within that time before are tested for resistance, which their records show (<code>&lt;name&gt;_history</code>, a test that is always right); the others start first-line treatment. This needs agents, which keep when each person was last treated.</p>
@@ -1038,7 +1038,7 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
 </section>
 <section id="tbsim.interventions.care.test" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.test">test</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>interventions.care.test(kind<span class="op">=</span><span class="st">'xpert'</span>, by_age<span class="op">=</span><span class="va">True</span>, specificity<span class="op">=</span><span class="fl">1.0</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">test</span>(<span class="va">kind</span><span class="op">=</span><span class="st">'xpert'</span>, <span class="va">by_age</span><span class="op">=</span><span class="va">True</span>, <span class="va">specificity</span><span class="op">=</span><span class="fl">1.0</span>, <span class="op">**</span>kwargs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A TB test: an <a href="https://docs.starsim.org/api/products.html#starsim.products.Diagnostic" title="0"><code>ss.Diagnostic</code></a> whose sensitivity depends on the TB state, and on age (children under 15, and adults)</p>
 <section id="parameters-6" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-6">Parameters</h4>
@@ -1074,7 +1074,7 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
 <td>kwargs</td>
 <td><a href="https://docs.python.org/3/builtins/stdtypes.html#dict">dict</a></td>
 <td>passed to <a href="https://docs.starsim.org/api/products.html#starsim.products.Diagnostic" title="0"><code>ss.Diagnostic</code></a>, e.g.&nbsp;<code>cost=</code> or <code>result_delay=</code></td>
-<td><code>{}</code></td>
+<td></td>
 </tr>
 </tbody>
 </table>
@@ -1082,7 +1082,7 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
 </section>
 <section id="tbsim.interventions.care.treated_within" class="level3">
 <h3 class="anchored" data-anchor-id="tbsim.interventions.care.treated_within">treated_within</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>interventions.care.treated_within(tb, within)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>interventions.care.<span class="fu">treated_within</span>(tb, within)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Whether people started treatment (first- or second-line) within some time before: a condition, for <code>who=</code> or <code>detects=</code> (agents only)</p>
 <section id="parameters-7" class="level4 doc-section doc-section-parameters">
 <h4 class="doc-section doc-section-parameters anchored" data-anchor-id="parameters-7">Parameters</h4>
@@ -1240,6 +1240,28 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1256,6 +1278,9 @@ interventions = [tbsim.care(tb), tbsim.monitoring(tb)]</code></pre>
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

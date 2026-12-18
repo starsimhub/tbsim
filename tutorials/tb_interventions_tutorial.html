@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e805060568bc9dd50a4f59f74dc6968c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -562,7 +562,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="required-packages" class="level2">
 <h2 class="anchored" data-anchor-id="required-packages">Required packages</h2>
 <p>First, let’s import the necessary libraries:</p>
-<div id="fee99d13" class="cell" data-execution_count="1">
+<div id="c02e53a5" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
@@ -574,28 +574,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="default-parameters" class="level2">
 <h2 class="anchored" data-anchor-id="default-parameters">Default parameters</h2>
 <p>Let’s define the default parameters for our simulations. The sims run as agents (<code>solver='abm'</code>), with 10,000 agents standing for a population of 100,000 people who mix homogeneously; to use a contact network instead, pass one with <code>networks=</code>, e.g.&nbsp;<a href="https://docs.starsim.org/api/networks.html#starsim.networks.RandomNet" title="0"><code>ss.RandomNet()</code></a>. A quarter of people start with a latent TB infection, and treatment follows the DOTS regimen (<code>tbsim.regimen('dots')</code> gives the parameters of the TB model for it).</p>
-<div id="32304991" class="cell" data-execution_count="2">
+<div id="c40559b9" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sim_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    start     <span class="op">=</span> <span class="st">'1975-01-01'</span>,</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    stop      <span class="op">=</span> <span class="st">'2030-12-31'</span>,</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    dt        <span class="op">=</span> ss.months(<span class="dv">1</span>),</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    solver    <span class="op">=</span> <span class="st">'abm'</span>,</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    n_agents  <span class="op">=</span> <span class="dv">10_000</span>,</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    rand_seed <span class="op">=</span> <span class="dv">123</span>,</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    verbose   <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">start</span>     <span class="op">=</span> <span class="st">'1975-01-01'</span>,</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">stop</span>      <span class="op">=</span> <span class="st">'2030-12-31'</span>,</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">dt</span>        <span class="op">=</span> ss.<span class="fu">months</span>(<span class="dv">1</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">solver</span>    <span class="op">=</span> <span class="st">'abm'</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">n_agents</span>  <span class="op">=</span> <span class="dv">10_000</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="va">rand_seed</span> <span class="op">=</span> <span class="dv">123</span>,</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">verbose</span>   <span class="op">=</span> <span class="dv">0</span>,</span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>tb_pars <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    init <span class="op">=</span> <span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>, symptomatic<span class="op">=</span><span class="fl">0.005</span>),</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">init</span> <span class="op">=</span> <span class="bu">dict</span>(<span class="va">infection</span><span class="op">=</span><span class="fl">0.25</span>, <span class="va">symptomatic</span><span class="op">=</span><span class="fl">0.005</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>tbsim.<span class="fu">regimen</span>(<span class="st">'dots'</span>),</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Simulation parameters:'</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> sim_pars.items():</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> sim_pars.<span class="fu">items</span>():</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">TB parameters:'</span>)</span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> tb_pars.items():</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> tb_pars.<span class="fu">items</span>():</span>
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Simulation parameters:
@@ -618,28 +618,28 @@ TB parameters:
 <section id="building-the-simulation-function" class="level2">
 <h2 class="anchored" data-anchor-id="building-the-simulation-function">Building the simulation function</h2>
 <p>Each intervention needs the TB model it acts on (e.g.&nbsp;to be eligible for TPT, people must have a latent infection, <code>tb.infection</code>) and conditions on people are written with <code>ss.person</code> (e.g.&nbsp;BCG is for children, <code>ss.person.age &lt; 5</code>), so we write a small function for each that makes it from the model:</p>
-<div id="5a6db153" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> bcg(tb, coverage<span class="op">=</span><span class="fl">0.8</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>, max_age<span class="op">=</span><span class="dv">5</span>):</span>
+<div id="37247c9c" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">bcg</span>(tb, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.8</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1980'</span>, <span class="va">stop</span><span class="op">=</span><span class="st">'2020'</span>, <span class="va">max_age</span><span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" BCG vaccination: each child under max_age is offered it once """</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.vaccinate(tbsim.BCG(), who<span class="op">=</span>ss.person.age <span class="op">&lt;</span> max_age, coverage<span class="op">=</span>coverage, start<span class="op">=</span>start, stop<span class="op">=</span>stop, name<span class="op">=</span><span class="st">'bcg_vx'</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.<span class="fu">vaccinate</span>(tbsim.<span class="fu">BCG</span>(), <span class="va">who</span><span class="op">=</span>ss.person.age <span class="op">&lt;</span> max_age, <span class="va">coverage</span><span class="op">=</span>coverage, <span class="va">start</span><span class="op">=</span>start, <span class="va">stop</span><span class="op">=</span>stop, <span class="va">name</span><span class="op">=</span><span class="st">'bcg_vx'</span>)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tpt(tb, coverage<span class="op">=</span><span class="fl">0.7</span>, start<span class="op">=</span><span class="st">'1990'</span>, stop<span class="op">=</span><span class="st">'2025'</span>, min_age<span class="op">=</span><span class="dv">15</span>):</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">tpt</span>(tb, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.7</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>, <span class="va">stop</span><span class="op">=</span><span class="st">'2025'</span>, <span class="va">min_age</span><span class="op">=</span><span class="dv">15</span>):</span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" TB preventive therapy: yearly rounds for adults with a latent infection """</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.treat(tbsim.TPT(), who<span class="op">=</span>tb.infection <span class="op">&amp;</span> (ss.person.age <span class="op">&gt;=</span> min_age), coverage<span class="op">=</span>coverage, when<span class="op">=</span>ss.schedule(every<span class="op">=</span>ss.years(<span class="dv">1</span>), start<span class="op">=</span>start, stop<span class="op">=</span>stop), name<span class="op">=</span><span class="st">'tpt_tx'</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.<span class="fu">treat</span>(tbsim.<span class="fu">TPT</span>(), <span class="va">who</span><span class="op">=</span>tb.infection <span class="op">&amp;</span> (ss.person.age <span class="op">&gt;=</span> min_age), <span class="va">coverage</span><span class="op">=</span>coverage, <span class="va">when</span><span class="op">=</span>ss.<span class="fu">schedule</span>(<span class="va">every</span><span class="op">=</span>ss.<span class="fu">years</span>(<span class="dv">1</span>), <span class="va">start</span><span class="op">=</span>start, <span class="va">stop</span><span class="op">=</span>stop), <span class="va">name</span><span class="op">=</span><span class="st">'tpt_tx'</span>)</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> beta_change(tb, years<span class="op">=</span>(<span class="st">'1990'</span>, <span class="st">'2000'</span>), by<span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.4</span>)):</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">beta_change</span>(tb, <span class="va">years</span><span class="op">=</span>(<span class="st">'1990'</span>, <span class="st">'2000'</span>), <span class="va">by</span><span class="op">=</span>(<span class="fl">0.5</span>, <span class="fl">1.4</span>)):</span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Transmission multiplied by each value from each year on """</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.modify(tb.pars.beta, multiply<span class="op">=</span>ss.timeseries(<span class="bu">dict</span>(<span class="bu">zip</span>(years, by))), name<span class="op">=</span><span class="st">'beta_change'</span>)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ss.<span class="fu">modify</span>(tb.pars.beta, <span class="va">multiply</span><span class="op">=</span>ss.<span class="fu">timeseries</span>(<span class="bu">dict</span>(<span class="bu">zip</span>(years, by))), <span class="va">name</span><span class="op">=</span><span class="st">'beta_change'</span>)</span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> care(tb, seeking<span class="op">=</span>ss.peryear(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>):</span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">care</span>(tb, <span class="va">seeking</span><span class="op">=</span>ss.<span class="fu">peryear</span>(<span class="dv">1</span>), <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>):</span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The care cascade: people with symptomatic TB seek care, are tested with Xpert, and start treatment """</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tbsim.care(tb, seeking<span class="op">=</span>seeking, every<span class="op">=</span>ss.months(<span class="dv">1</span>), start<span class="op">=</span>start)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tbsim.<span class="fu">care</span>(tb, <span class="va">seeking</span><span class="op">=</span>seeking, <span class="va">every</span><span class="op">=</span>ss.<span class="fu">months</span>(<span class="dv">1</span>), <span class="va">start</span><span class="op">=</span>start)</span>
 <span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>intervention_makers <span class="op">=</span> <span class="bu">dict</span>(bcg<span class="op">=</span>bcg, tpt<span class="op">=</span>tpt, betabyyear<span class="op">=</span>beta_change, care<span class="op">=</span>care)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>intervention_makers <span class="op">=</span> <span class="bu">dict</span>(<span class="va">bcg</span><span class="op">=</span>bcg, <span class="va">tpt</span><span class="op">=</span>tpt, <span class="va">betabyyear</span><span class="op">=</span>beta_change, <span class="va">care</span><span class="op">=</span>care)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Now let’s create a function that builds a complete TB simulation for a scenario:</p>
-<div id="3c16df22" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_sim(scenario<span class="op">=</span><span class="va">None</span>):</span>
+<div id="5fe00a6c" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">build_sim</span>(<span class="va">scenario</span><span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Build a TB simulation for a scenario</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -649,44 +649,44 @@ TB parameters:
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns:</span></span>
 <span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co">        tbsim.Sim: the simulation, ready to run</span></span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    scenario <span class="op">=</span> sc.mergedicts(scenario)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>sc.mergedicts(tb_pars, scenario.get(<span class="st">'tbpars'</span>)))</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    tb.stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>]) <span class="co"># By age, for the sensitivity of the tests in children and adults</span></span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> [make(tb, <span class="op">**</span>scenario[key]) <span class="cf">for</span> key,make <span class="kw">in</span> intervention_makers.items() <span class="cf">if</span> key <span class="kw">in</span> scenario]</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>interventions, label<span class="op">=</span>scenario.get(<span class="st">'name'</span>), <span class="op">**</span>sim_pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    scenario <span class="op">=</span> sc.<span class="fu">mergedicts</span>(scenario)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.<span class="fu">TB</span>(<span class="op">**</span>sc.<span class="fu">mergedicts</span>(tb_pars, scenario.<span class="fu">get</span>(<span class="st">'tbpars'</span>)))</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    tb.<span class="fu">stratify</span>(<span class="va">age</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>]) <span class="co"># By age, for the sensitivity of the tests in children and adults</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    interventions <span class="op">=</span> [<span class="fu">make</span>(tb, <span class="op">**</span>scenario[key]) <span class="cf">for</span> key,make <span class="kw">in</span> intervention_makers.<span class="fu">items</span>() <span class="cf">if</span> key <span class="kw">in</span> scenario]</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> tbsim.<span class="fu">Sim</span>(<span class="va">tb</span><span class="op">=</span>tb, <span class="va">interventions</span><span class="op">=</span>interventions, <span class="va">label</span><span class="op">=</span>scenario.<span class="fu">get</span>(<span class="st">'name'</span>), <span class="op">**</span>sim_pars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="defining-intervention-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="defining-intervention-scenarios">Defining intervention scenarios</h2>
 <p>Let’s define the scenarios:</p>
-<div id="5cb2aacb" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_scenarios():</span>
+<div id="76af620a" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">get_scenarios</span>():</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" The scenarios: each is a dict of the scenario's name, and the parameters of each of its interventions """</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Baseline'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'No interventions'</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            <span class="va">name</span> <span class="op">=</span> <span class="st">'No interventions'</span>,</span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        ),</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Single BCG'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'BCG vaccination'</span>,</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            bcg  <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.8</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>, max_age<span class="op">=</span><span class="dv">5</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>            <span class="va">name</span> <span class="op">=</span> <span class="st">'BCG vaccination'</span>,</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            <span class="va">bcg</span>  <span class="op">=</span> <span class="bu">dict</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.8</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1980'</span>, <span class="va">stop</span><span class="op">=</span><span class="st">'2020'</span>, <span class="va">max_age</span><span class="op">=</span><span class="dv">5</span>),</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        ),</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="st">'TPT'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'TB preventive therapy'</span>,</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            tpt  <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.7</span>, start<span class="op">=</span><span class="st">'1990'</span>, stop<span class="op">=</span><span class="st">'2025'</span>),</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            <span class="va">name</span> <span class="op">=</span> <span class="st">'TB preventive therapy'</span>,</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="va">tpt</span>  <span class="op">=</span> <span class="bu">dict</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.7</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>, <span class="va">stop</span><span class="op">=</span><span class="st">'2025'</span>),</span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>        ),</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Beta change'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            name       <span class="op">=</span> <span class="st">'Change in transmission'</span>,</span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            betabyyear <span class="op">=</span> <span class="bu">dict</span>(years<span class="op">=</span>[<span class="st">'1990'</span>, <span class="st">'2000'</span>], by<span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">1.4</span>]),</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>            <span class="va">name</span>       <span class="op">=</span> <span class="st">'Change in transmission'</span>,</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            <span class="va">betabyyear</span> <span class="op">=</span> <span class="bu">dict</span>(<span class="va">years</span><span class="op">=</span>[<span class="st">'1990'</span>, <span class="st">'2000'</span>], <span class="va">by</span><span class="op">=</span>[<span class="fl">0.5</span>, <span class="fl">1.4</span>]),</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>        ),</span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">'Care cascade'</span>: <span class="bu">dict</span>(</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>            name <span class="op">=</span> <span class="st">'Care cascade'</span>,</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            care <span class="op">=</span> <span class="bu">dict</span>(seeking<span class="op">=</span>ss.peryear(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>),</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>            <span class="va">name</span> <span class="op">=</span> <span class="st">'Care cascade'</span>,</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>            <span class="va">care</span> <span class="op">=</span> <span class="bu">dict</span>(<span class="va">seeking</span><span class="op">=</span>ss.<span class="fu">peryear</span>(<span class="dv">1</span>), <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>),</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>        ),</span>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>    }</span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> get_scenarios()</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> <span class="fu">get_scenarios</span>()</span>
 <span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Available scenarios:'</span>)</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, scenario <span class="kw">in</span> scenarios.items():</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, scenario <span class="kw">in</span> scenarios.<span class="fu">items</span>():</span>
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="ch">\n</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>scenario[<span class="st">"name"</span>]<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> key <span class="kw">in</span> intervention_makers:</span>
 <span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> key <span class="kw">in</span> scenario:</span>
@@ -713,9 +713,9 @@ Care cascade: Care cascade
 <section id="running-a-single-scenario" class="level2">
 <h2 class="anchored" data-anchor-id="running-a-single-scenario">Running a single scenario</h2>
 <p>Let’s start by running the baseline scenario:</p>
-<div id="8f5e4751" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>baseline_sim <span class="op">=</span> build_sim(scenarios[<span class="st">'Baseline'</span>])</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>baseline_sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="c8956e34" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>baseline_sim <span class="op">=</span> <span class="fu">build_sim</span>(scenarios[<span class="st">'Baseline'</span>])</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>baseline_sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>Sim(No interventions; n=100000 (10000 agents); 1975-01-01—2030-12-31; diseases=tb)</code></pre>
 </div>
@@ -724,10 +724,10 @@ Care cascade: Care cascade
 <section id="exploring-baseline-results" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-baseline-results">Exploring baseline results</h2>
 <p>The results of the TB model are in <code>sim.results.tb</code>: the number in each state (<code>infection</code>, <code>symptomatic</code>, …), the number of people making each transition (<code>transmission</code>, <code>tb_death</code>, <code>diagnosis</code>, …) and its running total (<code>tb_death.cum</code>, …), and summaries such as <code>infectious</code>, <code>active</code>, and <code>prevalence_active</code>:</p>
-<div id="05ae1e46" class="cell" data-execution_count="7">
+<div id="ca5f787f" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> baseline_sim.results.tb</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'TB results:'</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sc.strjoin(res.keys()))</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sc.<span class="fu">strjoin</span>(res.<span class="fu">keys</span>()))</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'</span><span class="ch">\n</span><span class="st">Key TB results at the end:'</span>)</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key <span class="kw">in</span> [<span class="st">'infection'</span>, <span class="st">'active'</span>, <span class="st">'infectious'</span>, <span class="st">'prevalence_active'</span>]:</span>
@@ -751,9 +751,9 @@ Key TB results at the end:
 <section id="plotting-baseline-results" class="level2">
 <h2 class="anchored" data-anchor-id="plotting-baseline-results">Plotting baseline results</h2>
 <p><code>sim.plot()</code> plots a selection of the TB results:</p>
-<div id="78e34761" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>baseline_sim.plot()</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="4fac701c" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>baseline_sim.<span class="fu">plot</span>()</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">show</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -766,24 +766,24 @@ Key TB results at the end:
 <section id="running-multiple-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="running-multiple-scenarios">Running multiple scenarios</h2>
 <p>Now let’s run several scenarios and compare them. <a href="https://docs.starsim.org/api/run.html#starsim.run.parallel" title="0"><code>ss.parallel()</code></a> runs a list of sims (here one after another, with <code>workers=1</code>), and the MultiSim it returns plots them together:</p>
-<div id="9cf7d035" class="cell" data-execution_count="9">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_scenarios(scenario_names<span class="op">=</span><span class="va">None</span>, plot<span class="op">=</span><span class="va">True</span>):</span>
+<div id="4b365a14" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">run_scenarios</span>(<span class="va">scenario_names</span><span class="op">=</span><span class="va">None</span>, <span class="va">plot</span><span class="op">=</span><span class="va">True</span>):</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Run several scenarios, and optionally plot them together """</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    all_scenarios <span class="op">=</span> get_scenarios()</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    scenario_names <span class="op">=</span> sc.ifelse(scenario_names, <span class="bu">list</span>(all_scenarios.keys()))</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> [build_sim(sc.mergedicts(all_scenarios[name], <span class="bu">dict</span>(name<span class="op">=</span>name))) <span class="cf">for</span> name <span class="kw">in</span> scenario_names]</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    msim <span class="op">=</span> ss.parallel(sims, workers<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    all_scenarios <span class="op">=</span> <span class="fu">get_scenarios</span>()</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    scenario_names <span class="op">=</span> sc.<span class="fu">ifelse</span>(scenario_names, <span class="bu">list</span>(all_scenarios.<span class="fu">keys</span>()))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> [<span class="fu">build_sim</span>(sc.<span class="fu">mergedicts</span>(all_scenarios[name], <span class="bu">dict</span>(<span class="va">name</span><span class="op">=</span>name))) <span class="cf">for</span> name <span class="kw">in</span> scenario_names]</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    msim <span class="op">=</span> ss.<span class="fu">parallel</span>(sims, <span class="va">workers</span><span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> plot:</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        msim.plot(key<span class="op">=</span>[<span class="st">'tb_infectious'</span>, <span class="st">'tb_prevalence_active'</span>, <span class="st">'tb_transmission'</span>, <span class="st">'tb_tb_death'</span>])</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        plt.show()</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        msim.<span class="fu">plot</span>(<span class="va">key</span><span class="op">=</span>[<span class="st">'tb_infectious'</span>, <span class="st">'tb_prevalence_active'</span>, <span class="st">'tb_transmission'</span>, <span class="st">'tb_tb_death'</span>])</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        plt.<span class="fu">show</span>()</span>
 <span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> msim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="creating-comparison-plots" class="level2">
 <h2 class="anchored" data-anchor-id="creating-comparison-plots">Creating comparison plots</h2>
 <p>Let’s run every scenario and plot the results together:</p>
-<div id="98991d77" class="cell" data-execution_count="10">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> run_scenarios()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="859a50db" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> <span class="fu">run_scenarios</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -797,8 +797,8 @@ Key TB results at the end:
 <section id="intervention-impact-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="intervention-impact-analysis">Intervention impact analysis</h2>
 <p>Let’s analyze the impact of each intervention by comparing key results with the baseline:</p>
-<div id="5ea90ea3" class="cell" data-execution_count="11">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> analyze_intervention_impact(msim):</span>
+<div id="af2c302c" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">analyze_intervention_impact</span>(msim):</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" Compare the results of each scenario with the baseline """</span></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    sims <span class="op">=</span> {sim.label:sim <span class="cf">for</span> sim <span class="kw">in</span> msim.sims}</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">'Baseline'</span> <span class="kw">not</span> <span class="kw">in</span> sims:</span>
@@ -808,7 +808,7 @@ Key TB results at the end:
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'Intervention impact (compared with the baseline):'</span>)</span>
 <span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'='</span> <span class="op">*</span> <span class="dv">60</span>)</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, sim <span class="kw">in</span> sims.items():</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> name, sim <span class="kw">in</span> sims.<span class="fu">items</span>():</span>
 <span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> name <span class="op">==</span> <span class="st">'Baseline'</span>:</span>
 <span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">continue</span></span>
 <span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>        res <span class="op">=</span> sim.results.tb</span>
@@ -823,11 +823,11 @@ Key TB results at the end:
 <span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'  Total TB deaths: </span><span class="sc">{</span>after<span class="sc">:,.0f}</span><span class="ss"> (vs </span><span class="sc">{</span>before<span class="sc">:,.0f}</span><span class="ss">), </span><span class="sc">{</span>(after <span class="op">-</span> before)<span class="op">/</span>before<span class="sc">:+.0%}</span><span class="ss">'</span>)</span>
 <span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Mean new infections per month</span></span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        before, after <span class="op">=</span> np.mean(base.transmission), np.mean(res.transmission)</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>        before, after <span class="op">=</span> np.<span class="fu">mean</span>(base.transmission), np.<span class="fu">mean</span>(res.transmission)</span>
 <span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f'  Mean new infections per month: </span><span class="sc">{</span>after<span class="sc">:,.0f}</span><span class="ss"> (vs </span><span class="sc">{</span>before<span class="sc">:,.0f}</span><span class="ss">), </span><span class="sc">{</span>(after <span class="op">-</span> before)<span class="op">/</span>before<span class="sc">:+.0%}</span><span class="ss">'</span>)</span>
 <span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span></span>
 <span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>analyze_intervention_impact(msim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a><span class="fu">analyze_intervention_impact</span>(msim)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Intervention impact (compared with the baseline):
 ============================================================
@@ -857,25 +857,25 @@ Care cascade:
 <section id="advanced-custom-scenario-creation" class="level2">
 <h2 class="anchored" data-anchor-id="advanced-custom-scenario-creation">Advanced: custom scenario creation</h2>
 <p>Let’s create a custom scenario that combines several interventions, with lower transmission than the default (<code>beta</code> is 9 contacts per person per year by default):</p>
-<div id="cb25f518" class="cell" data-execution_count="12">
+<div id="4fc74287" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>custom_scenario <span class="op">=</span> <span class="bu">dict</span>(</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    name       <span class="op">=</span> <span class="st">'Combined'</span>,</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    tbpars     <span class="op">=</span> <span class="bu">dict</span>(beta<span class="op">=</span><span class="dv">7</span>), <span class="co"># Lower baseline transmission</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    bcg        <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.85</span>, start<span class="op">=</span><span class="st">'1980'</span>, stop<span class="op">=</span><span class="st">'2020'</span>),</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    tpt        <span class="op">=</span> <span class="bu">dict</span>(coverage<span class="op">=</span><span class="fl">0.7</span>, start<span class="op">=</span><span class="st">'1990'</span>, stop<span class="op">=</span><span class="st">'2025'</span>),</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    betabyyear <span class="op">=</span> <span class="bu">dict</span>(years<span class="op">=</span>[<span class="st">'1990'</span>, <span class="st">'2000'</span>, <span class="st">'2010'</span>], by<span class="op">=</span>[<span class="fl">0.8</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>]), <span class="co"># A gradual fall in transmission</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">name</span>       <span class="op">=</span> <span class="st">'Combined'</span>,</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">tbpars</span>     <span class="op">=</span> <span class="bu">dict</span>(<span class="va">beta</span><span class="op">=</span><span class="dv">7</span>), <span class="co"># Lower baseline transmission</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">bcg</span>        <span class="op">=</span> <span class="bu">dict</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.85</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1980'</span>, <span class="va">stop</span><span class="op">=</span><span class="st">'2020'</span>),</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="va">tpt</span>        <span class="op">=</span> <span class="bu">dict</span>(<span class="va">coverage</span><span class="op">=</span><span class="fl">0.7</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>, <span class="va">stop</span><span class="op">=</span><span class="st">'2025'</span>),</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    <span class="va">betabyyear</span> <span class="op">=</span> <span class="bu">dict</span>(<span class="va">years</span><span class="op">=</span>[<span class="st">'1990'</span>, <span class="st">'2000'</span>, <span class="st">'2010'</span>], <span class="va">by</span><span class="op">=</span>[<span class="fl">0.8</span>, <span class="fl">0.6</span>, <span class="fl">0.4</span>]), <span class="co"># A gradual fall in transmission</span></span>
 <span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">'Custom scenario:'</span>)</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> custom_scenario.items():</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> key, value <span class="kw">in</span> custom_scenario.<span class="fu">items</span>():</span>
 <span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'  </span><span class="sc">{</span>key<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>value<span class="sc">}</span><span class="ss">'</span>)</span>
 <span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>custom_sim <span class="op">=</span> build_sim(custom_scenario)</span>
-<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>custom_sim.run()</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>custom_sim <span class="op">=</span> <span class="fu">build_sim</span>(custom_scenario)</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>custom_sim.<span class="fu">run</span>()</span>
 <span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.MultiSim([baseline_sim, custom_sim])</span>
-<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>msim.plot(key<span class="op">=</span>[<span class="st">'tb_infectious'</span>, <span class="st">'tb_prevalence_active'</span>, <span class="st">'tb_transmission'</span>, <span class="st">'tb_tb_death'</span>])</span>
-<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">MultiSim</span>([baseline_sim, custom_sim])</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>msim.<span class="fu">plot</span>(<span class="va">key</span><span class="op">=</span>[<span class="st">'tb_infectious'</span>, <span class="st">'tb_prevalence_active'</span>, <span class="st">'tb_transmission'</span>, <span class="st">'tb_tb_death'</span>])</span>
+<span id="cb17-18"><a href="#cb17-18" aria-hidden="true" tabindex="-1"></a>plt.<span class="fu">show</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Custom scenario:
   name: Combined
@@ -896,12 +896,12 @@ Care cascade:
 <section id="the-care-cascade-step-by-step" class="level2">
 <h2 class="anchored" data-anchor-id="the-care-cascade-step-by-step">The care cascade, step by step</h2>
 <p><a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a> is one test followed by treatment. A cascade with more steps is built from the same pieces: here people with symptomatic TB who seek care are screened with computer-aided detection of chest X-rays (CAD), those who screen positive are confirmed with Xpert, and 90% of those confirmed start treatment (the TB model’s <code>diagnosis</code> transition). Each step after the first is given the people an earlier step found (<code>when=screen.positive</code>), and every step goes in the interventions:</p>
-<div id="c7fb4d94" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tb_pars).stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>])</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>screen <span class="op">=</span> ss.screen(tbsim.CAD(), who<span class="op">=</span>tb.symptomatic, coverage<span class="op">=</span><span class="fl">0.1</span>, when<span class="op">=</span>ss.schedule(every<span class="op">=</span>ss.months(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>), name<span class="op">=</span><span class="st">'screen'</span>)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>confirm <span class="op">=</span> ss.screen(tbsim.Xpert(), when<span class="op">=</span>screen.positive, coverage<span class="op">=</span><span class="fl">0.8</span>, name<span class="op">=</span><span class="st">'confirm'</span>)</span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>start_tx <span class="op">=</span> ss.treat(ss.Treatment(moves<span class="op">=</span><span class="st">'diagnosis'</span>), when<span class="op">=</span>confirm.positive, coverage<span class="op">=</span><span class="fl">0.9</span>, name<span class="op">=</span><span class="st">'start_tx'</span>)</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>cascade_sim <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>[screen, confirm, start_tx], <span class="op">**</span>sim_pars).run()</span>
+<div id="114453d1" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.<span class="fu">TB</span>(<span class="op">**</span>tb_pars).<span class="fu">stratify</span>(<span class="va">age</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>])</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>screen <span class="op">=</span> ss.<span class="fu">screen</span>(tbsim.<span class="fu">CAD</span>(), <span class="va">who</span><span class="op">=</span>tb.symptomatic, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.1</span>, <span class="va">when</span><span class="op">=</span>ss.<span class="fu">schedule</span>(<span class="va">every</span><span class="op">=</span>ss.<span class="fu">months</span>(<span class="dv">1</span>), <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>), <span class="va">name</span><span class="op">=</span><span class="st">'screen'</span>)</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>confirm <span class="op">=</span> ss.<span class="fu">screen</span>(tbsim.<span class="fu">Xpert</span>(), <span class="va">when</span><span class="op">=</span>screen.positive, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.8</span>, <span class="va">name</span><span class="op">=</span><span class="st">'confirm'</span>)</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>start_tx <span class="op">=</span> ss.<span class="fu">treat</span>(ss.<span class="fu">Treatment</span>(<span class="va">moves</span><span class="op">=</span><span class="st">'diagnosis'</span>), <span class="va">when</span><span class="op">=</span>confirm.positive, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.9</span>, <span class="va">name</span><span class="op">=</span><span class="st">'start_tx'</span>)</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>cascade_sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">tb</span><span class="op">=</span>tb, <span class="va">interventions</span><span class="op">=</span>[screen, confirm, start_tx], <span class="op">**</span>sim_pars).<span class="fu">run</span>()</span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> cascade_sim.results</span>
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Screened:  </span><span class="sc">{</span>r<span class="sc">.</span>screen<span class="sc">.</span>delivered<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
@@ -919,11 +919,11 @@ Completed: 1,520, failed: 590</code></pre>
 <section id="household-contact-tracing" class="level2">
 <h2 class="anchored" data-anchor-id="household-contact-tracing">Household contact tracing</h2>
 <p>When someone starts treatment, the people they live with can be traced: <code>tbsim.contact_tracing(tb)</code> tests the household contacts of everyone who starts treatment, starts treatment for those who test positive, and gives TPT to those with a latent infection who test negative. It needs to know who each person’s contacts are, so it runs as agents, with a household network:</p>
-<div id="8e4bd4a7" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tb_pars)</span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>household <span class="op">=</span> ssl.HouseholdNet(dhs_data<span class="op">=</span><span class="st">'default'</span>, dynamic<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>interventions <span class="op">=</span> [tbsim.care(tb, seeking<span class="op">=</span>ss.peryear(<span class="fl">1.0</span>)), tbsim.contact_tracing(tb)]</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>tracing_sim <span class="op">=</span> ss.Sim(tb, networks<span class="op">=</span>household, interventions<span class="op">=</span>interventions, solver<span class="op">=</span><span class="st">'abm'</span>, n_agents<span class="op">=</span><span class="dv">10_000</span>, start<span class="op">=</span><span class="dv">2000</span>, stop<span class="op">=</span><span class="dv">2010</span>, dt<span class="op">=</span>ss.weeks(<span class="dv">1</span>), verbose<span class="op">=</span><span class="dv">0</span>).run()</span>
+<div id="157d9cec" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.<span class="fu">TB</span>(<span class="op">**</span>tb_pars)</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>household <span class="op">=</span> ssl.<span class="fu">HouseholdNet</span>(<span class="va">dhs_data</span><span class="op">=</span><span class="st">'default'</span>, <span class="va">dynamic</span><span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>interventions <span class="op">=</span> [tbsim.<span class="fu">care</span>(tb, <span class="va">seeking</span><span class="op">=</span>ss.<span class="fu">peryear</span>(<span class="fl">1.0</span>)), tbsim.<span class="fu">contact_tracing</span>(tb)]</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>tracing_sim <span class="op">=</span> ss.<span class="fu">Sim</span>(tb, <span class="va">networks</span><span class="op">=</span>household, <span class="va">interventions</span><span class="op">=</span>interventions, <span class="va">solver</span><span class="op">=</span><span class="st">'abm'</span>, <span class="va">n_agents</span><span class="op">=</span><span class="dv">10_000</span>, <span class="va">start</span><span class="op">=</span><span class="dv">2000</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2010</span>, <span class="va">dt</span><span class="op">=</span>ss.<span class="fu">weeks</span>(<span class="dv">1</span>), <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>).<span class="fu">run</span>()</span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>r <span class="op">=</span> tracing_sim.results</span>
 <span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Started treatment:  </span><span class="sc">{</span>r<span class="sc">.</span>tb<span class="sc">.</span>diagnosis<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:,.0f}</span><span class="ss">'</span>)</span>
@@ -935,7 +935,7 @@ Contacts tested:    440, of whom 56 tested positive
 Contacts given TPT: 200</code></pre>
 </div>
 </div>
-<p>Contact tracing is <code>ss.screen(..., when=tb.diagnosis, trace='householdnet')</code>: <code>trace=</code> delivers to the contacts, in a network, of the people <code>when=</code> selects, so any network can be traced, and any product delivered to the contacts.</p>
+<p>Contact tracing is <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.screen" title="0"><code>ss.screen(..., when=tb.diagnosis, trace='householdnet')</code></a>: <code>trace=</code> delivers to the contacts, in a network, of the people <code>when=</code> selects, so any network can be traced, and any product delivered to the contacts.</p>
 </section>
 <section id="summary-and-key-takeaways" class="level2">
 <h2 class="anchored" data-anchor-id="summary-and-key-takeaways">Summary and key takeaways</h2>
@@ -1112,6 +1112,28 @@ Contacts given TPT: 200</code></pre>
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1128,6 +1150,9 @@ Contacts given TPT: 200</code></pre>
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

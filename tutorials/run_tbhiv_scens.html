@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e805060568bc9dd50a4f59f74dc6968c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -536,31 +536,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><code>tbsim.HIV()</code> in the diseases: the HIV model, in which people are infected at a given <code>incidence</code> (which can vary in time), and start ART at the rate <code>art_start</code>.</li>
 <li><code>tbsim.hiv_effects(tb, hiv)</code> in the connectors: the modifiers through which HIV speeds progression from latent infection to active TB. Their multipliers by HIV state can be changed, e.g.&nbsp;<code>tbsim.hiv_effects(tb, hiv, aids=3.0)</code>.</li>
 </ul>
-<p>ART can also be delivered at given times, with <code>ss.Delivery(dict(art=True), ...)</code> in the interventions.</p>
-<div id="72cad16f" class="cell" data-execution_count="1">
+<p>ART can also be delivered at given times, with <a href="https://docs.starsim.org/api/interventions.html#starsim.interventions.Delivery" title="0"><code>ss.Delivery(dict(art=True), ...)</code></a> in the interventions.</p>
+<div id="b3416e62" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="building-a-tb-hiv-sim" class="level2">
 <h2 class="anchored" data-anchor-id="building-a-tb-hiv-sim">Building a TB-HIV sim</h2>
 <p>The scenarios differ in HIV incidence, the rate at which people start ART, and, in one of them, an ART campaign: a delivery that puts a share of the people with HIV on ART in a given year. With no incidence, there is no HIV. Nothing here needs agents, so the sim runs as an ODE, which is fast.</p>
-<div id="65d4dd31" class="cell" data-execution_count="2">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_sim(label<span class="op">=</span><span class="va">None</span>, incidence<span class="op">=</span><span class="dv">0</span>, art_start<span class="op">=</span><span class="dv">0</span>, campaign<span class="op">=</span><span class="va">None</span>):</span>
+<div id="f4e8e47d" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> <span class="fu">make_sim</span>(<span class="va">label</span><span class="op">=</span><span class="va">None</span>, <span class="va">incidence</span><span class="op">=</span><span class="dv">0</span>, <span class="va">art_start</span><span class="op">=</span><span class="dv">0</span>, <span class="va">campaign</span><span class="op">=</span><span class="va">None</span>):</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">""" A TB-HIV sim, with an ART campaign in the year `campaign` if given """</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.TB(init<span class="op">=</span><span class="bu">dict</span>(infection<span class="op">=</span><span class="fl">0.25</span>))</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    hiv <span class="op">=</span> tbsim.HIV(incidence<span class="op">=</span>incidence, art_start<span class="op">=</span>art_start)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    tb <span class="op">=</span> tbsim.<span class="fu">TB</span>(<span class="va">init</span><span class="op">=</span><span class="bu">dict</span>(<span class="va">infection</span><span class="op">=</span><span class="fl">0.25</span>))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    hiv <span class="op">=</span> tbsim.<span class="fu">HIV</span>(<span class="va">incidence</span><span class="op">=</span>incidence, <span class="va">art_start</span><span class="op">=</span>art_start)</span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    art <span class="op">=</span> <span class="va">None</span></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> campaign:</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        art <span class="op">=</span> ss.Delivery(<span class="bu">dict</span>(art<span class="op">=</span><span class="va">True</span>), coverage<span class="op">=</span><span class="fl">0.75</span>, when<span class="op">=</span>campaign, who<span class="op">=</span>hiv.acute <span class="op">|</span> hiv.latent <span class="op">|</span> hiv.aids)</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.Sim(</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        tb <span class="op">=</span> tb,</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        diseases <span class="op">=</span> hiv,</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        connectors <span class="op">=</span> tbsim.hiv_effects(tb, hiv),</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        interventions <span class="op">=</span> art,</span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        start <span class="op">=</span> <span class="dv">1980</span>,</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        stop <span class="op">=</span> <span class="dv">2026</span>,</span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        verbose <span class="op">=</span> <span class="dv">0</span>,</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        label <span class="op">=</span> label,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>        art <span class="op">=</span> ss.<span class="fu">Delivery</span>(<span class="bu">dict</span>(<span class="va">art</span><span class="op">=</span><span class="va">True</span>), <span class="va">coverage</span><span class="op">=</span><span class="fl">0.75</span>, <span class="va">when</span><span class="op">=</span>campaign, <span class="va">who</span><span class="op">=</span>hiv.acute <span class="op">|</span> hiv.latent <span class="op">|</span> hiv.aids)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="va">tb</span> <span class="op">=</span> tb,</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="va">diseases</span> <span class="op">=</span> hiv,</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        <span class="va">connectors</span> <span class="op">=</span> tbsim.<span class="fu">hiv_effects</span>(tb, hiv),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        <span class="va">interventions</span> <span class="op">=</span> art,</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        <span class="va">start</span> <span class="op">=</span> <span class="dv">1980</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="va">stop</span> <span class="op">=</span> <span class="dv">2026</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>        <span class="va">verbose</span> <span class="op">=</span> <span class="dv">0</span>,</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>        <span class="va">label</span> <span class="op">=</span> label,</span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sim</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -568,30 +568,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="defining-the-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="defining-the-scenarios">Defining the scenarios</h2>
 <p>Incidence that varies in time is given with <code>ss.timeseries()</code>, which holds each value until the next. In the first epidemic, people are infected from 1990 to 2000 only; in the second, from 2000 onwards. People with HIV keep it, so the effect on TB outlasts the infections. <code>art_start</code> is the rate at which people with HIV start ART, per year: 0.02 is slow (about 2% a year) and 0.3 is fast.</p>
-<div id="caf5f196" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hiv_1990s <span class="op">=</span> ss.timeseries({<span class="dv">1980</span>: ss.peryear(<span class="fl">0.0</span>), <span class="dv">1990</span>: ss.peryear(<span class="fl">0.01</span>), <span class="dv">2001</span>: ss.peryear(<span class="fl">0.0</span>)})</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hiv_2000s <span class="op">=</span> ss.timeseries({<span class="dv">1980</span>: ss.peryear(<span class="fl">0.0</span>), <span class="dv">2000</span>: ss.peryear(<span class="fl">0.02</span>)})</span>
+<div id="5cc0869d" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>hiv_1990s <span class="op">=</span> ss.<span class="fu">timeseries</span>({<span class="dv">1980</span>: ss.<span class="fu">peryear</span>(<span class="fl">0.0</span>), <span class="dv">1990</span>: ss.<span class="fu">peryear</span>(<span class="fl">0.01</span>), <span class="dv">2001</span>: ss.<span class="fu">peryear</span>(<span class="fl">0.0</span>)})</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>hiv_2000s <span class="op">=</span> ss.<span class="fu">timeseries</span>({<span class="dv">1980</span>: ss.<span class="fu">peryear</span>(<span class="fl">0.0</span>), <span class="dv">2000</span>: ss.<span class="fu">peryear</span>(<span class="fl">0.02</span>)})</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>scenarios <span class="op">=</span> {</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">'No HIV'</span>: <span class="bu">dict</span>(),</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV 1990-2000, slow ART'</span>: <span class="bu">dict</span>(incidence<span class="op">=</span>hiv_1990s, art_start<span class="op">=</span><span class="fl">0.02</span>),</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, no ART'</span>: <span class="bu">dict</span>(incidence<span class="op">=</span>hiv_2000s),</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, slow ART'</span>: <span class="bu">dict</span>(incidence<span class="op">=</span>hiv_2000s, art_start<span class="op">=</span><span class="fl">0.02</span>),</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, fast ART'</span>: <span class="bu">dict</span>(incidence<span class="op">=</span>hiv_2000s, art_start<span class="op">=</span><span class="fl">0.3</span>),</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, ART campaign in 2010'</span>: <span class="bu">dict</span>(incidence<span class="op">=</span>hiv_2000s, campaign<span class="op">=</span><span class="dv">2010</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV 1990-2000, slow ART'</span>: <span class="bu">dict</span>(<span class="va">incidence</span><span class="op">=</span>hiv_1990s, <span class="va">art_start</span><span class="op">=</span><span class="fl">0.02</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, no ART'</span>: <span class="bu">dict</span>(<span class="va">incidence</span><span class="op">=</span>hiv_2000s),</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, slow ART'</span>: <span class="bu">dict</span>(<span class="va">incidence</span><span class="op">=</span>hiv_2000s, <span class="va">art_start</span><span class="op">=</span><span class="fl">0.02</span>),</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, fast ART'</span>: <span class="bu">dict</span>(<span class="va">incidence</span><span class="op">=</span>hiv_2000s, <span class="va">art_start</span><span class="op">=</span><span class="fl">0.3</span>),</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">'HIV from 2000, ART campaign in 2010'</span>: <span class="bu">dict</span>(<span class="va">incidence</span><span class="op">=</span>hiv_2000s, <span class="va">campaign</span><span class="op">=</span><span class="dv">2010</span>),</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="running-the-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="running-the-scenarios">Running the scenarios</h2>
-<div id="a3b75012" class="cell" data-execution_count="4">
+<div id="e5bfc539" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sims <span class="op">=</span> []</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, kwargs <span class="kw">in</span> scenarios.items():</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> label, kwargs <span class="kw">in</span> scenarios.<span class="fu">items</span>():</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'Running scenario: </span><span class="sc">{</span>label<span class="sc">}</span><span class="ss">'</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> make_sim(label<span class="op">=</span>label, <span class="op">**</span>kwargs)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    sim.run()</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    sims.append(sim)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.MultiSim(sims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> <span class="fu">make_sim</span>(<span class="va">label</span><span class="op">=</span>label, <span class="op">**</span>kwargs)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    sim.<span class="fu">run</span>()</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    sims.<span class="fu">append</span>(sim)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>msim <span class="op">=</span> ss.<span class="fu">MultiSim</span>(sims)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Running scenario: No HIV
 Running scenario: HIV 1990-2000, slow ART
@@ -605,8 +605,8 @@ Running scenario: HIV from 2000, ART campaign in 2010</code></pre>
 <section id="plotting-the-results" class="level2">
 <h2 class="anchored" data-anchor-id="plotting-the-results">Plotting the results</h2>
 <p><a href="../api/plots.html#tbsim.plots.plot" title="0"><code>tbsim.plot()</code></a> plots the same results for every scenario; <a href="https://docs.python.org/3/library/select.html#module-select" title="1"><code>select</code></a> picks which ones.</p>
-<div id="60db3d79" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tbsim.plot(msim, select<span class="op">=</span>[<span class="st">'prevalence_active'</span>, <span class="st">'active'</span>, <span class="st">'symptomatic'</span>, <span class="st">'infected'</span>, <span class="st">'hiv_prevalence'</span>, <span class="st">'aids'</span>], n_cols<span class="op">=</span><span class="dv">2</span>, row_height<span class="op">=</span><span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="66594b0b" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>tbsim.<span class="fu">plot</span>(msim, <span class="va">select</span><span class="op">=</span>[<span class="st">'prevalence_active'</span>, <span class="st">'active'</span>, <span class="st">'symptomatic'</span>, <span class="st">'infected'</span>, <span class="st">'hiv_prevalence'</span>, <span class="st">'aids'</span>], <span class="va">n_cols</span><span class="op">=</span><span class="dv">2</span>, <span class="va">row_height</span><span class="op">=</span><span class="fl">2.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -623,10 +623,10 @@ Running scenario: HIV from 2000, ART campaign in 2010</code></pre>
 </div>
 </div>
 <p>More HIV means more active TB. ART does not act on TB directly, but by slowing progression to AIDS, where the TB risk is highest, so the effect of ART grows over time. The number of people on ART is <code>infected</code> split by the dimension <code>art</code>:</p>
-<div id="1e096cfb" class="cell" data-execution_count="6">
+<div id="73b2e5bf" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> sim <span class="kw">in</span> sims:</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    res <span class="op">=</span> sim.results</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    on_art <span class="op">=</span> res.hiv.infected.by(<span class="st">'art'</span>).values[<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    on_art <span class="op">=</span> res.hiv.infected.<span class="fu">by</span>(<span class="st">'art'</span>).values[<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>]</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f'</span><span class="sc">{</span>sim<span class="sc">.</span>label<span class="sc">:36s}</span><span class="ss"> HIV prevalence: </span><span class="sc">{</span>res<span class="sc">.</span>hiv<span class="sc">.</span>hiv_prevalence[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:5.1%}</span><span class="ss">   on ART: </span><span class="sc">{</span>on_art<span class="sc">:7,.0f}</span><span class="ss">   active TB prevalence: </span><span class="sc">{</span>res<span class="sc">.</span>tb<span class="sc">.</span>prevalence_active[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2%}</span><span class="ss">'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>No HIV                               HIV prevalence:  0.0%   on ART:       0   active TB prevalence: 0.42%
@@ -764,6 +764,28 @@ HIV from 2000, ART campaign in 2010  HIV prevalence: 33.8%   on ART:   9,780   a
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -780,6 +802,9 @@ HIV from 2000, ART campaign in 2010  HIV prevalence: 33.8%   on ART:   9,780   a
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.12.99">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -81,14 +81,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-3218d7d29a29f08bc4fdf3802c3e3ca5.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-5de16f5e46225c21e2daa90d340bf64f.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-def3cfbc858f0fdcd1fbfcb24e629d84.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-e245705f882940e90beafad8d6c9ed53.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6a2338ccf6af4c9ce73ffb2b6ae8b80f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-17fea56215d9e7612ee2ec3ae9178183.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e805060568bc9dd50a4f59f74dc6968c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ce2f89aaeb73b829c9c71ef00b234ab3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -537,15 +537,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="basic-tb-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="basic-tb-simulation">Basic TB simulation</h2>
 <p>The simplest way to run a TB simulation is with <a href="../api/sim.html#tbsim.sim.Sim" title="0"><code>tbsim.Sim</code></a>, an <a href="https://docs.starsim.org/api/sim.html#starsim.sim.Sim" title="0"><code>ss.Sim</code></a> that comes with the TB model. With no contact network, it runs as an ODE:</p>
-<div id="67d9a926" class="cell" data-execution_count="1">
+<div id="5d32323d" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim()</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sim.plot()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>()</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Sim: tb, 100,000 people, as an ODE, 2000-01-01 to 2009-12-26 (the last whole step before 2010-01-01)
-  Done in 0.0048 s; tb: 8,580 infections; at most 116 infectious, on 2009-12-26</code></pre>
+  Done in 0.0047 s; tb: 8,580 infections; at most 116 infectious, on 2009-12-26</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
@@ -559,86 +559,86 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="tb-with-interventions" class="level2">
 <h2 class="anchored" data-anchor-id="tb-with-interventions">TB with interventions</h2>
 <p>Interventions are Starsim deliveries of TB products. Here, BCG vaccination reaches 80% of children as they are born (and before age 5), and TB preventive therapy (TPT) is offered every year to 30% of people with a latent infection. Since BCG depends on age, the TB model is stratified by age, at 5 years:</p>
-<div id="2f7f9b9e" class="cell" data-execution_count="2">
+<div id="3208736f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB().stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">5</span>])</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>bcg <span class="op">=</span> ss.vaccinate(tbsim.BCG(), who<span class="op">=</span>ss.person.age <span class="op">&lt;</span> <span class="dv">5</span>, coverage<span class="op">=</span><span class="fl">0.8</span>, start<span class="op">=</span><span class="st">'1980'</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>tpt <span class="op">=</span> ss.treat(tbsim.TPT(), who<span class="op">=</span>tb.infection, coverage<span class="op">=</span><span class="fl">0.3</span>, when<span class="op">=</span>ss.schedule(every<span class="op">=</span>ss.years(<span class="dv">1</span>), start<span class="op">=</span><span class="st">'1990'</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.<span class="fu">TB</span>().<span class="fu">stratify</span>(<span class="va">age</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">5</span>])</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>bcg <span class="op">=</span> ss.<span class="fu">vaccinate</span>(tbsim.<span class="fu">BCG</span>(), <span class="va">who</span><span class="op">=</span>ss.person.age <span class="op">&lt;</span> <span class="dv">5</span>, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.8</span>, <span class="va">start</span><span class="op">=</span><span class="st">'1980'</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>tpt <span class="op">=</span> ss.<span class="fu">treat</span>(tbsim.<span class="fu">TPT</span>(), <span class="va">who</span><span class="op">=</span>tb.infection, <span class="va">coverage</span><span class="op">=</span><span class="fl">0.3</span>, <span class="va">when</span><span class="op">=</span>ss.<span class="fu">schedule</span>(<span class="va">every</span><span class="op">=</span>ss.<span class="fu">years</span>(<span class="dv">1</span>), <span class="va">start</span><span class="op">=</span><span class="st">'1990'</span>))</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>[bcg, tpt], start<span class="op">=</span><span class="dv">1975</span>, stop<span class="op">=</span><span class="dv">2030</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">tb</span><span class="op">=</span>tb, <span class="va">interventions</span><span class="op">=</span>[bcg, tpt], <span class="va">start</span><span class="op">=</span><span class="dv">1975</span>, <span class="va">stop</span><span class="op">=</span><span class="dv">2030</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Diagnosis and treatment are the care cascade, <a href="../api/interventions.care.html#tbsim.interventions.care" title="0"><code>tbsim.care()</code></a>: people with symptomatic TB seek care, are tested (by default with Xpert), and start treatment if they test positive.</p>
-<div id="9cd55712" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB(<span class="op">**</span>tbsim.regimen(<span class="st">'dots'</span>)).stratify(age<span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>]) <span class="co"># Xpert's sensitivity differs for children and adults</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tb, interventions<span class="op">=</span>tbsim.care(tb), verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d99c6ab7" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.<span class="fu">TB</span>(<span class="op">**</span>tbsim.<span class="fu">regimen</span>(<span class="st">'dots'</span>)).<span class="fu">stratify</span>(<span class="va">age</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">15</span>]) <span class="co"># Xpert's sensitivity differs for children and adults</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">tb</span><span class="op">=</span>tb, <span class="va">interventions</span><span class="op">=</span>tbsim.<span class="fu">care</span>(tb), <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="tb-hiv-comorbidity" class="level2">
 <h2 class="anchored" data-anchor-id="tb-hiv-comorbidity">TB-HIV comorbidity</h2>
 <p>Modeling TB and HIV together: people are infected with HIV at a given incidence and start ART at a given rate, and <code>tbsim.hiv_effects()</code> makes progression to active TB faster for people with HIV. With no network, the simulation runs as an ODE, with TB and HIV tracked jointly:</p>
-<div id="094647a8" class="cell" data-execution_count="4">
+<div id="6d1475e4" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.TB()</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>hiv <span class="op">=</span> tbsim.HIV(incidence<span class="op">=</span><span class="fl">0.01</span>, init_prev<span class="op">=</span><span class="fl">0.1</span>, art_start<span class="op">=</span><span class="fl">0.2</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(tb<span class="op">=</span>tb, diseases<span class="op">=</span>hiv, connectors<span class="op">=</span>tbsim.hiv_effects(tb, hiv), verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>tb <span class="op">=</span> tbsim.<span class="fu">TB</span>()</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>hiv <span class="op">=</span> tbsim.<span class="fu">HIV</span>(<span class="va">incidence</span><span class="op">=</span><span class="fl">0.01</span>, <span class="va">init_prev</span><span class="op">=</span><span class="fl">0.1</span>, <span class="va">art_start</span><span class="op">=</span><span class="fl">0.2</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">tb</span><span class="op">=</span>tb, <span class="va">diseases</span><span class="op">=</span>hiv, <span class="va">connectors</span><span class="op">=</span>tbsim.<span class="fu">hiv_effects</span>(tb, hiv), <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="household-networks" class="level2">
 <h2 class="anchored" data-anchor-id="household-networks">Household networks</h2>
 <p>Using household-based contact networks, as agents. With a network, <code>beta</code> is the transmission rate per contact per year:</p>
-<div id="f33162ba" class="cell" data-execution_count="5">
+<div id="fc781226" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sciris <span class="im">as</span> sc</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim <span class="im">as</span> ss</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> starsim.library <span class="im">as</span> ssl</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Synthetic DHS-style household data (household ID, and the ages of its members)</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>dhs_data <span class="op">=</span> sc.dataframe(</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    hh_id <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    ages <span class="op">=</span> [<span class="st">'72, 17, 30'</span>, <span class="st">'37'</span>, <span class="st">'13, 55, 36'</span>],</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>dhs_data <span class="op">=</span> sc.<span class="fu">dataframe</span>(</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="va">hh_id</span> <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">2</span>],</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>    <span class="va">ages</span> <span class="op">=</span> [<span class="st">'72, 17, 30'</span>, <span class="st">'37'</span>, <span class="st">'13, 55, 36'</span>],</span>
 <span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Static households, so no pregnancy module is needed</span></span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>households <span class="op">=</span> ssl.HouseholdNet(dhs_data<span class="op">=</span>dhs_data, dynamic<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(networks<span class="op">=</span>households, beta<span class="op">=</span><span class="dv">3</span>, n_agents<span class="op">=</span><span class="dv">1000</span>, verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>sim.run()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>households <span class="op">=</span> ssl.<span class="fu">HouseholdNet</span>(<span class="va">dhs_data</span><span class="op">=</span>dhs_data, <span class="va">dynamic</span><span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">networks</span><span class="op">=</span>households, <span class="va">beta</span><span class="op">=</span><span class="dv">3</span>, <span class="va">n_agents</span><span class="op">=</span><span class="dv">1000</span>, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="advanced-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="advanced-analysis">Advanced analysis</h2>
 <p>Using the built-in analyzers, e.g.&nbsp;the dwell time in each TB state. The analyzer follows individual agents, so the simulation runs with agents:</p>
-<div id="a3fc1e7e" class="cell" data-execution_count="6">
+<div id="60f9477f" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.Sim(analyzers<span class="op">=</span>tbsim.DwellTime(scenario_name<span class="op">=</span><span class="st">'Baseline'</span>), solver<span class="op">=</span><span class="st">'abm'</span>, n_agents<span class="op">=</span><span class="dv">2000</span>)</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>sim.run()</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">analyzers</span><span class="op">=</span>tbsim.<span class="fu">DwellTime</span>(<span class="va">scenario_name</span><span class="op">=</span><span class="st">'Baseline'</span>), <span class="va">solver</span><span class="op">=</span><span class="st">'abm'</span>, <span class="va">n_agents</span><span class="op">=</span><span class="dv">2000</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>sim.<span class="fu">run</span>()</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Create plots from the analyzer</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>dwell <span class="op">=</span> sim.analyzers[<span class="dv">0</span>]</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>dwell.plot(<span class="st">'histogram'</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>dwell.plot(<span class="st">'kaplan_meier'</span>)</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>dwell.plot(<span class="st">'network'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>dwell.<span class="fu">plot</span>(<span class="st">'histogram'</span>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>dwell.<span class="fu">plot</span>(<span class="st">'kaplan_meier'</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>dwell.<span class="fu">plot</span>(<span class="st">'network'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="parameter-sweeps" class="level2">
 <h2 class="anchored" data-anchor-id="parameter-sweeps">Parameter sweeps</h2>
 <p>Running several values of a parameter, here the transmission rate (contacts per person per year), and comparing the prevalence of infectious TB at the end:</p>
-<div id="9b746b62" class="cell" data-execution_count="7">
+<div id="5cc1e5a5" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tbsim</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>betas <span class="op">=</span> np.linspace(<span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">5</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>betas <span class="op">=</span> np.<span class="fu">linspace</span>(<span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">5</span>)</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>prevalence <span class="op">=</span> []</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> beta <span class="kw">in</span> betas:</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.Sim(beta<span class="op">=</span>beta, verbose<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    sim.run()</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    prevalence.append(sim.results.tb.prevalence_active[<span class="op">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    sim <span class="op">=</span> tbsim.<span class="fu">Sim</span>(<span class="va">beta</span><span class="op">=</span>beta, <span class="va">verbose</span><span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    sim.<span class="fu">run</span>()</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    prevalence.<span class="fu">append</span>(sim.results.tb.prevalence_active[<span class="op">-</span><span class="dv">1</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="script-examples" class="level2">
@@ -781,6 +781,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var opensNewContext = (link) => {
+        var target = (link.getAttribute("target") || "").toLowerCase();
+        return target !== "" && !["_self", "_parent", "_top"].includes(target);
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -797,6 +819,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           }
           if (!link.classList.contains('no-external-icon')) {
           }
+        }
+        if (opensNewContext(link)) {
+          describeNewWindow(link);
         }
       }
       };
